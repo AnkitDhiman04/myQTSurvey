@@ -1,0 +1,90 @@
+.second_section {
+  background: linear-gradient(
+    45deg,
+    rgb(210, 8, 161) 1%,
+    rgb(234, 44, 93) 17%,
+    rgb(240, 54, 88) 78%,
+    rgb(255, 141, 0) 96%
+  );
+  padding: 64px 0;
+}
+.second_section > div {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(1036px);
+  align-items: center;
+}
+
+.second_section h2 {
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 100%;
+  text-align: center;
+  margin-bottom: 16px;
+  color: rgb(255, 255, 255);
+}
+
+.second_section p {
+  font-family: __circularSpotify_c6e08c, __circularSpotify_Fallback_c6e08c;
+  line-height: 1.2;
+  margin: 0px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 450;
+  color: rgb(255, 255, 255);
+}
+
+.second_section_cards {
+  display: flex;
+  justify-content: space-between !important;
+  flex-wrap:wrap;
+  gap: 25px;
+  width: 100%;
+  margin: 48px 0px;
+}
+
+.second_section_card img {
+  width: 104px;
+  height: 100px;
+}
+
+.second_section_card h5 {
+  font-size: 28px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.second_section_card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  align-items: center;
+  color: rgb(255, 255, 255);
+  max-width: 320px;
+}
+
+.second_section_btn {
+  background: rgb(255, 255, 255);
+  color: rgb(236, 42, 77);
+  padding: 12px 40px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.42;
+  border-radius: 32px;
+}
+
+.second_section_btn:hover {
+  color: rgb(236, 42, 77) !important;
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 0px
+  ) !important;
+}
+
+@media screen and (max-width:600px){
+  .second_section_cards{
+    flex-direction:column;
+  }
+}
