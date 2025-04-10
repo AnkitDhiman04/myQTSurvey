@@ -1,0 +1,101 @@
+
+
+.main_header {
+  position: fixed;
+  z-index: 1000;
+  width: 100%;
+  background: rgb(26, 26, 26);
+  color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 72px;
+  padding: 0 70px;
+}
+
+.immlogo {
+  margin-right: 46px;
+  width: 164px;
+}
+
+.serv_rew {
+  display: flex;
+  gap: 8px;
+}
+
+.linkComp {
+  padding: 12px;
+  border-radius: 16px;
+  transition: color 0.3s ease-in, fill 0.3s ease-in;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255, 255, 255) !important;
+}
+
+.log_sign {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 15px;
+}
+
+.logIn {
+  border: 1px solid rgb(255, 255, 255);
+  background: transparent;
+  color: rgb(255, 255, 255);
+  border-radius: 16px;
+  padding: 12px 16px;
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logOut {
+  color: rgb(255, 255, 255);
+  border-radius: 16px;
+  padding: 12px 16px;
+  outline: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgb(236, 42, 77);
+}
+
+.logOut:hover {
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 0px
+  ) !important;
+}
+
+
+
+@media screen and (max-width:820px) {
+    .main_header {
+        padding: 0 10px;
+    }
+}
+
+
+@media screen and (max-width:768px) {
+
+    .logIn>i, .logOut>i{display: none;}
+
+    .logIn, .logOut{
+        padding: 8px 12px;
+        border-radius: 32px;
+    }
+
+    .serv_rew, .linkComp{display: none;}
+    .main_header {
+        padding: 0 20px;
+    }
+
+}
+
+@media screen and (max-width:600px) {
+    
+}

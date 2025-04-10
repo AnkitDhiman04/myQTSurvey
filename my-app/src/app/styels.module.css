@@ -1,0 +1,135 @@
+
+.first_sec{
+    padding-top: 160px !important;
+    padding-bottom: 80px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 0px;
+    padding: 80px 100px;
+    width: 100%;
+}
+
+
+.firstimg{
+    position: absolute;
+    height: 110%;
+    left: -25%;
+    top: -5%;
+    z-index: -1;
+}
+
+.left{
+    display: flex;
+    flex-direction: column;
+    margin-top: 60px;
+    flex: 1 1 0px;
+}
+
+.left > .get_paid_title {
+    font-weight: 600;
+    margin-bottom: 2px;
+    letter-spacing: -2.24px;
+    line-height: 114%;
+    font-size: 56px;
+}
+
+.info {
+    max-width: 542px;
+    font-weight: 500;
+    color: rgb(92, 93, 93);
+    margin-top: 32px;
+    line-height: 1.2;
+    font-size: 20px;
+}
+
+.servImg{
+    margin: 0;
+    width: 32px;
+    height: 32px;
+}
+
+
+.right >div{
+    font-weight: bold;
+}
+
+.stats {
+    margin-top: 40px;
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat_item {
+    display: flex;
+    gap: 12px;
+}
+
+.stat_item > .right {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats > .stat_item > .right > div:nth-child(1) {
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: -0.32px;
+    color: #101010;
+}
+
+.stats > .stat_item > .right > div:nth-child(2) {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.42;
+    color: #101010;
+}
+
+.stat_item > i{font-size: 33px; margin-top: 4px;}
+
+.trustpilot {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    opacity: 1;
+}
+
+.trustpilot>p {
+    margin-left: -20px;
+    font-weight: 600;
+    padding-top: 20px;
+}
+
+.starTxtImg{
+    display: inline-block;
+    margin-top: -10px;
+    margin-left: 5px;
+}
+
+.right_inner_section{
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 10px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 24px;
+    align-items: center;
+    padding: 24px 20px;
+    width: 360px;
+    background: rgb(255, 255, 255);
+    gap: 15px;
+    z-index: 1;
+    position: relative;
+}
+
+@media screen and (max-width:600px){
+    .first_sec {
+        padding: 50px 20px;
+        text-align:center;
+    }
+    .firstimg {display:none;}
+    .get_paid_title{
+        font-size:40px;
+    }
+}
