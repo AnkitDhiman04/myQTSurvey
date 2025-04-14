@@ -1,8 +1,21 @@
+'use client';
+
+
 import "./globals.css";
 import Header from "./header/header.js";
 import Footer from "./Footer/footer";
+import { usePathname } from 'next/navigation';
 
 export default function RootLayout({ children }) {
+
+  const pathname = usePathname();
+  const forLg = pathname === "/login";
+  const forSu = pathname === "/signup";
+  const forCnt = pathname === "/contact";
+  const forfaq = pathname === "/faqpage";
+  const forfaqpage = pathname === "/account";
+  const forearn = pathname === "/earn";
+
   return (
     <html lang="en">
       <head>
@@ -16,11 +29,13 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Header />
+        {/* Header */}
+        {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn) && <Header />} 
 
         {children}
 
-        <Footer />
+        {/* Footer  */}
+        {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn) && <Footer />} 
       </body>
     </html>
   );

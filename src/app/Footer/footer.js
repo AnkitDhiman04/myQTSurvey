@@ -19,7 +19,7 @@ export default function Footer() {
             <img
               src="https://flagcdn.com/w40/gb.png"
               alt="English"
-              className="w-5 h-5 rounded-sm"
+              className="w-6 h-6 rounded-full"
             />
             <span>English</span>
             <span className="text-xs">▼</span>
@@ -28,16 +28,16 @@ export default function Footer() {
 
         {/* Support */}
         <div>
-          <h3 className="font-semibold mb-3">Support</h3>
-          <ul className="space-y-1 text-gray-300">
-            <li><a href="#" className="hover:underline">FAQ</a></li>
-            <li><a href="#" className="hover:underline">Contact</a></li>
+          <h3 className="text-lg font-semibold mb-3">Support</h3>
+          <ul className="space-y-1 text-white">
+            <li><a href="/faqpage" className="hover:underline">FAQ</a></li>
+            <li><a href="/contact" className="hover:underline">Contact</a></li>
           </ul>
         </div>
 
         {/* Connect */}
         <div>
-          <h3 className="font-semibold mb-3">Connect</h3>
+          <h3 className="text-lg font-semibold mb-3">Connect</h3>
           <div className="flex items-center gap-4 text-xl">
             <a href="#"><FaXTwitter /></a>
             <a href="#"><FaFacebookF /></a>
@@ -46,17 +46,18 @@ export default function Footer() {
 
         {/* Network */}
         <div>
-          <h3 className="font-semibold mb-3">Our Network</h3>
-          <a href="#" className="text-blue-400 hover:underline">ZoomBucks</a>
+          <h3 className="text-lg font-semibold mb-3">Our Network</h3>
+          <a href="#" className="text-white hover:underline">ZoomBucks</a>
         </div>
 
         <div></div>
       </div>
 
-      <div className="max-w-[68rem] mx-auto mt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 space-y-2 md:space-y-0">
-        <div className="flex space-x-4">
-          <a href="#" className="hover:underline">Privacy Policy</a>
-          <a href="#" className="hover:underline">Terms of Service</a>
+      <div className="max-w-[68rem] mx-auto mt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-300 space-y-2 md:space-y-0">
+        <div className="flex space-x-1">
+          <a href="/privacy" className=" hover:underline">Privacy Policy</a>
+          <span>|</span>
+           <a href="/terms" className="hover:underline">Terms of Service</a>
         </div>
         <div>Copyright © 2025 Reward Holdings Ltd.</div>
       </div>

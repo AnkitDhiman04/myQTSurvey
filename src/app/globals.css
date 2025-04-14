@@ -1,8 +1,22 @@
 @import "tailwindcss";
 
 :root {
+  --primary-bg-red: #ec2a4d;  /* Background color */
+  --primary-bg-white: #f9f9f9;  /* Background color */
   --background: #ffffff;
   --foreground: #171717;
+  --text-color-red: #ec2a4d;
+  --text-color-black: #171717;
+  --text-color-black: #5c5d5d;
+  --text-color-white: #fff;
+  --text-color-white: rgb(27, 131, 255);
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem;    /* 16px */
+  --font-size-lg: 1.25rem;   /* 20px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --max-width-67: 67rem;
+  --max-width-68: 68rem;
+  --max-width-70: 70rem;
 }
 
 @theme inline {
@@ -34,7 +48,6 @@ body {
 
 .faq_sec h2{
   font-weight: 600;
-    font-size: 40px;
     line-height: 100%;
     text-align: center;
     margin-bottom: 40px;
@@ -48,3 +61,32 @@ body {
   font-size: 16px;
   padding: 15px 16px;
 }
+
+/* leaderboard csss */
+.customShadow {
+  box-shadow: rgba(236, 42, 77, 0.08) 0px 4px 20px 0px;
+}
+
+
+/* table */
+.bg-top-yellow {
+  background: linear-gradient(
+      0deg,
+      rgba(246, 191, 71, 0.15) 0%,
+      rgba(246, 191, 71, 0.15) 100%
+    ),
+    #fff;
+}
+
+.bg-top-gray {
+  background: linear-gradient(0deg, rgba(204, 207, 213, 0.15) 0%, rgba(204, 207, 213, 0.15) 100%), rgb(255, 255, 255);
+}
+
+.bg-top-red {
+  background: linear-gradient(0deg, rgba(205, 144, 127, 0.15) 0%, rgba(205, 144, 127, 0.15) 100%), rgb(255, 255, 255);
+}
+
+
+
+
+

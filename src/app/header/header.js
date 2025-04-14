@@ -1,13 +1,25 @@
+'use client';
+
+
 import Link from "next/link";
 import styles from "./styles.module.css";
-import { FaPoll, FaGift, FaTrophy } from "react-icons/fa";
+import { FaTrophy } from "react-icons/fa";
+import { usePathname } from 'next/navigation';
+import { MdAssignment,MdShoppingCart } from 'react-icons/md';
+
+
 
 export default function Header() {
+
+  const pathname = usePathname();
+  const isActive1 = pathname === "/offers/complete_serveys";
+  const isActive2 = pathname === "/rewards";
+
   return (
     <>
       <div className={` ${styles.main_header} `}>
         <div
-          className={`container mx-auto flex items-center `}
+          className={`container mx-auto flex items-center gap-12`}
         >
           <Link href="/">
             <img
@@ -15,38 +27,38 @@ export default function Header() {
               alt="Logo"
               width={150}
               height={50}
-              className={styles.immlogo}
+              className={`md:w-[164px] ${styles.immlogo}`}
             />
           </Link>
           <div className={styles.serv_rew}>
             <div>
               <div>
-                <Link href="/" className={styles.linkComp}>
-                  <img src="/serveys.svg" alt="Logo" />
-                  <span>Surveys</span>
+                <Link href="/offers/complete_serveys" className={styles.linkComp}>
+                  <MdAssignment className={`${isActive1? 'text-red-500': 'text-white'} text-xl`} />
+                  <span className={`${isActive1?' text-red-500': 'text-white'}`}>Surveys</span>
                 </Link>
               </div>
             </div>
             <div>
               <div>
-                <Link href="/" className={styles.linkComp}>
-                  <FaGift className="text-white text-l" />
-                  <span>Rewards</span>
+                <Link href="/rewards" className={styles.linkComp}>
+                  <MdShoppingCart className={`${isActive2? 'text-red-500': 'text-white'} text-xl`} />
+                  <span className={`${isActive2?' text-red-500': 'text-white'}`}>Rewards</span>
                 </Link>
               </div>
             </div>
           </div>
           <div className={styles.log_sign}>
-            <Link href="/" className={styles.linkComp}>
+            <Link href="/leaderboard" className={styles.linkComp}>
               <span>Top 100</span>
               <FaTrophy className="text-yellow-500 text-xl" />
             </Link>
-            <Link href="/" className={styles.logIn}>
-              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <Link href="/login" className={styles.logIn}>
+              <i className="fa-solid fa-arrow-right-to-bracket"></i>
               <span>Sign In</span>
             </Link>
-            <Link href="/" className={styles.logOut}>
-              <i class="fa-solid fa-user-plus"></i>
+            <Link href="/signup" className={styles.logOut}>
+              <i className="fa-solid fa-user-plus"></i>
               <span>Sign Up</span>
             </Link>
           </div>

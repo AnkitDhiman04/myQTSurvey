@@ -53,7 +53,7 @@
 }
 
 .rewardSection h2{
-    font-weight: 500;
+    font-weight: 600;
     font-size: 40px;
     line-height: 100%;
     text-align: center;
@@ -72,10 +72,10 @@
     color: rgb(136, 136, 136);
 }
 
-.rewardSection>button{
+.rewardSection>Link{
     font-weight: 600;
     margin: 0px;
     line-height: 100%;
-    font-size: 20px;
+    /* font-size: 20px; */
     color: #101010;
 }

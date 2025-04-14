@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function SignupCard() {
   const [agree, setAgree] = useState(false);
 
   return (
-    <div className="max-w-md mx-auto bg-white rounded-2xl ">
+    <div className="max-w-md mx-auto bg-white rounded-2xl px-[20px] py-[24px]">
       <div className="bg-[rgba(236,42,77,0.05)] text-[rgb(236,42,77)] text-[12px] p-2 rounded-md flex gap-[8px] items-center justify-center mb-4 font-medium">
         <Image src="/form-reward.svg" alt="Google" width={20} height={20} />
         Sign Up now and claim your $1 FREE BONUS
@@ -16,19 +17,19 @@ export default function SignupCard() {
       <h2 className="text-xl font-semibold text-center mb-4">Join for Free</h2>
 
       <div className="space-y-3 mb-4">
-        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
+        <Link href="#" className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
           <Image src="/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Google
           </span>
-        </button>
+        </Link>
 
-        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
+        <Link href="#" className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
           <Image src="/facebook.png" alt="Facebook" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Facebook
           </span>
-        </button>
+        </Link>
       </div>
 
       <div className="flex items-center mb-4">
@@ -68,15 +69,15 @@ export default function SignupCard() {
             onChange={() => setAgree(!agree)}
             className="mt-1"
           />
-          <span className="text-[#5c5d5d]">
+          <span className="text-[#5c5d5d] text-xs font-medium">
             By signing up, you are agreeing to our{" "}
-            <a href="#" class="underline underline-offset-2">
+            <Link href="/privacy" className="underline underline-offset-2">
               Privacy Policy
-            </a>{" "}
+            </Link>{" "}
             and{" "}
-            <a href="#" class="underline underline-offset-2">
+            <Link href="/terms" className="underline underline-offset-2">
               Terms of Services
-            </a>
+            </Link>
             .
           </span>
         </label>

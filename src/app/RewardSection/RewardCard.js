@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export default function RewardCard({ img, name, range }) {
   return (
-    <Link href="#" style={{borderColor:"rgb(234, 234, 234)",minHeight:"265px",width:"100%"}} className="bg-white p-3 rounded-xl shadow border hover:shadow-md transition duration-200 w-[230px]">
+    <Link href="#" style={{borderColor:"rgb(234, 234, 234)",minHeight:"265px",width:"100%"}} className="bg-white p-3 rounded-3xl shadow border hover:shadow-md transition duration-200 w-[230px]">
       <div className={`w-full h-[145.59px] relative mb-4 ${third.cardImg}`}>
         <Image
           src={img}
