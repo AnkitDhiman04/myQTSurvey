@@ -1,14 +1,12 @@
+// FAQ.jsx
 "use client";
 
-import { useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import Typography from "@mui/material/Typography";
 
-export default function FAQ({ faqQus, faqAns,numbers }) {
-  const [expanded, setExpanded] = useState(null);
-
+export default function FAQ({ faqQus, faqAns, panelId, expanded, setExpanded }) {
   const handleChange = (panel) => (event, isExpanded) => {
     setExpanded(isExpanded ? panel : null);
   };
@@ -18,23 +16,21 @@ export default function FAQ({ faqQus, faqAns,numbers }) {
   );
 
   return (
-    <>
-      <Accordion
-        className="faq_qustion"
-        expanded={expanded === `panel${numbers}`}
-        onChange={handleChange( `panel${numbers}`)}
+    <Accordion
+      className="faq_qustion"
+      expanded={expanded === panelId}
+      onChange={handleChange(panelId)}
+    >
+      <AccordionSummary
+        expandIcon={getIcon(panelId)}
+        aria-controls={`${panelId}-content`}
+        id={`${panelId}-header`}
       >
-        <AccordionSummary
-          expandIcon={getIcon( `panel${numbers}`)}
-          aria-controls="panel1-content"
-          id={`panel${numbers}-header`}
-        >
-          <Typography component="span" className="font-medium">
-            <strong>{faqQus}</strong>
-          </Typography>
-        </AccordionSummary>
-        <AccordionDetails>{faqAns}</AccordionDetails>
-      </Accordion>
-    </>
+        <Typography component="span" className="font-medium">
+          <strong>{faqQus}</strong>
+        </Typography>
+      </AccordionSummary>
+      <AccordionDetails>{faqAns}</AccordionDetails>
+    </Accordion>
   );
 }

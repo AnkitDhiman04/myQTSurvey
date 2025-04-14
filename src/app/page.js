@@ -7,6 +7,8 @@ import SecondSection from "./SecondSection/SecondSection";
 import RewardsSection from "./RewardSection/RewardsSection";
 import FaqSection from "./Components/FaqSection";
 import LiveCashouts from "./LiveCashout/LiveCashOut";
+import { useState } from "react";
+
 
 export default function Home() {
   const faqData = [
@@ -219,9 +221,22 @@ export default function Home() {
           <h2 className="text-[32px] md:text-[40px] font-bold mb-6 ">
             Frequently Asked Questions
           </h2>
-          {faqData.map((item, idx) => (
-            <FaqSection key={idx} numbers={idx} faqQus={item.question} faqAns={item.answer} />
-          ))}
+          {faqData.map((item, idx) => {
+            // <FaqSection key={idx} numbers={idx} faqQus={item.question} faqAns={item.answer} />
+            const [expanded, setExpanded] = useState(null); // lifted state
+
+            return(<FaqSection
+          key={idx}
+          numbers={idx}
+          faqQus={item.question}
+          faqAns={item.answer}
+          panelId={`panel${idx}`} 
+          expanded={expanded}      
+          setExpanded={setExpanded} 
+        />
+          )
+})}
+          
         </div>
       </div>
     </>

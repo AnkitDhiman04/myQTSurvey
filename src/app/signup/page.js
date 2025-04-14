@@ -28,9 +28,9 @@ const LogIn = () => {
       </div>
       </div>
 
-      <div className="fi">
+      {/* <div className="fi">
 
-      </div>
+      </div> */}
 
     </section>
   );
