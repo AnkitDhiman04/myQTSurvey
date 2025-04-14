@@ -6,7 +6,7 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import Typography from "@mui/material/Typography";
 
-export default function FAQ({ faqQus, faqAns }) {
+export default function FAQ({ faqQus, faqAns,numbers }) {
   const [expanded, setExpanded] = useState(null);
 
   const handleChange = (panel) => (event, isExpanded) => {
@@ -21,13 +21,13 @@ export default function FAQ({ faqQus, faqAns }) {
     <>
       <Accordion
         className="faq_qustion"
-        expanded={expanded === "panel1"}
-        onChange={handleChange("panel1")}
+        expanded={expanded === `panel${numbers}`}
+        onChange={handleChange( `panel${numbers}`)}
       >
         <AccordionSummary
-          expandIcon={getIcon("panel1")}
+          expandIcon={getIcon( `panel${numbers}`)}
           aria-controls="panel1-content"
-          id="panel1-header"
+          id={`panel${numbers}-header`}
         >
           <Typography component="span" className="font-medium">
             <strong>{faqQus}</strong>

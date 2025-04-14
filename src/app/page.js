@@ -220,7 +220,7 @@ export default function Home() {
             Frequently Asked Questions
           </h2>
           {faqData.map((item, idx) => (
-            <FaqSection key={idx} faqQus={item.question} faqAns={item.answer} />
+            <FaqSection key={idx} numbers={idx} faqQus={item.question} faqAns={item.answer} />
           ))}
         </div>
       </div>
