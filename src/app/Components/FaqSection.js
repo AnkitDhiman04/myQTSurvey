@@ -15,7 +15,7 @@ export default function FAQ({ question, answer, isOpen, onClick }) {
   // );
 
   return (
-    <div className="border-b border-gray-300 py-4">
+    <div className="w-full border-b border-gray-300 py-4">
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={onClick}
