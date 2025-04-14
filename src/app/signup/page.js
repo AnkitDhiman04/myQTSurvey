@@ -28,6 +28,10 @@ const LogIn = () => {
       </div>
       </div>
 
+      <div className="fi">
+
+      </div>
+
     </section>
   );
 };

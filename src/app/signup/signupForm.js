@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
+
 
 export default function SignupForm() {
   const [agree, setAgree] = useState(false);
@@ -68,15 +70,15 @@ export default function SignupForm() {
             onChange={() => setAgree(!agree)}
             className="mt-1"
           />
-          <span className="text-[#5c5d5d]">
+         <span className="text-[#5c5d5d] text-xs font-medium">
             By signing up, you are agreeing to our{" "}
-            <a href="#" class="underline underline-offset-2">
+            <Link href="/privacy" className="underline underline-offset-2">
               Privacy Policy
-            </a>{" "}
+            </Link>{" "}
             and{" "}
-            <a href="#" class="underline underline-offset-2">
+            <Link href="/terms" className="underline underline-offset-2">
               Terms of Services
-            </a>
+            </Link>
             .
           </span>
         </label>
