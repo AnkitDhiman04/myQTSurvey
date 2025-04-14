@@ -1,36 +1,29 @@
 // FAQ.jsx
-"use client";
+'use client';
 
-import Accordion from "@mui/material/Accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import Typography from "@mui/material/Typography";
+import { useState } from 'react';
 
-export default function FAQ({ faqQus, faqAns, panelId, expanded, setExpanded }) {
-  const handleChange = (panel) => (event, isExpanded) => {
-    setExpanded(isExpanded ? panel : null);
-  };
 
-  const getIcon = (panel) => (
-    <span className="text-2xl font-bold">{expanded === panel ? "−" : "+"}</span>
-  );
+
+export default function FAQ({ question, answer, isOpen, onClick }) {
+  // const handleChange = (panel) => (event, isExpanded) => {
+  //   setExpanded(isExpanded ? panel : null);
+  // };
+
+  // const getIcon = (panel) => (
+  //   <span className="text-2xl font-bold">{expanded === panel ? "−" : "+"}</span>
+  // );
 
   return (
-    <Accordion
-      className="faq_qustion"
-      expanded={expanded === panelId}
-      onChange={handleChange(panelId)}
-    >
-      <AccordionSummary
-        expandIcon={getIcon(panelId)}
-        aria-controls={`${panelId}-content`}
-        id={`${panelId}-header`}
+    <div className="border-b border-gray-300 py-4">
+      <div
+        className="flex justify-between items-center cursor-pointer"
+        onClick={onClick}
       >
-        <Typography component="span" className="font-medium">
-          <strong>{faqQus}</strong>
-        </Typography>
-      </AccordionSummary>
-      <AccordionDetails>{faqAns}</AccordionDetails>
-    </Accordion>
+        <h3 className="text-lg font-semibold text-gray-800">{question}</h3>
+        <span className="text-xl font-bold">{isOpen ? '-' : '+'}</span>
+      </div>
+      {isOpen && <p className="mt-2 text-gray-600">{answer}</p>}
+    </div>
   );
 }
