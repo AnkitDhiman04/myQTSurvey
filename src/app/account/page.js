@@ -65,19 +65,19 @@ export default function Account() {
           
           <div className="">
             <div className="border border-gray-400 p-7 rounded-t-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 rounded-b-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
           </div>
 
@@ -89,19 +89,19 @@ export default function Account() {
           
           <div className="mb-8">
             <div className="border border-gray-400 p-7 rounded-t-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 rounded-b-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
           </div>
 
@@ -110,19 +110,19 @@ export default function Account() {
           
           <div className="mb-8">
             <div className="border border-gray-400 p-7 rounded-t-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 rounded-b-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
           </div>
 
@@ -131,19 +131,19 @@ export default function Account() {
           
           <div className="mb-8">
             <div className="border border-gray-400 p-7 rounded-t-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 rounded-b-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
           </div>
 
@@ -152,19 +152,19 @@ export default function Account() {
           
           <div className="mb-8">
             <div className="border border-gray-400 p-7 rounded-t-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 ">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
             <div className="border border-gray-400 p-7 rounded-b-2xl">
-              I can't log in, what should I do?
+              I can&apos;t log in, what should I do?
             </div>
           </div>
         </div>
