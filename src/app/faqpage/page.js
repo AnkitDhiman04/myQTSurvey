@@ -87,16 +87,16 @@ export default function SupportRequestPage() {
     },
   ];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData({ ...formData, [name]: value });
+  // };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Add form submission logic
-  };
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   console.log("Form submitted:", formData);
+  //   // Add form submission logic
+  // };
 
   return (
     <>
@@ -104,7 +104,7 @@ export default function SupportRequestPage() {
 
      
 
-      <div className="container max-w-[74rem] mx-auto flex flex-wrap justify-center items-center py-15">
+      <div className="container max-w-[74rem] md:px-5 mx-auto flex flex-wrap justify-center items-center py-15">
         <div className="flex flex-wrap justify-center items-center gap-10 ">
           {/* <Card logoImg={} tittle={} subTittle={}/> */}
           {faqCardData.map((item, idx) => (

@@ -37,7 +37,7 @@ export default function SupportRequestPage() {
     <>
       <SupportHeader />
 
-      <div className="container max-w-[74rem] mx-auto mt-5 flex gap-2 items-center">
+      <div className="container max-w-[74rem] mx-auto mt-5 md:px-5 flex gap-2 items-center">
         <Link
           href="/"
           className="text-sm underline underline-offset-4 text-black"
