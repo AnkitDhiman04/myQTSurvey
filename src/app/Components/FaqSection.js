@@ -23,7 +23,13 @@ export default function FAQ({ question, answer, isOpen, onClick }) {
         <h3 className="text-lg font-semibold text-gray-800">{question}</h3>
         <span className="text-xl font-bold">{isOpen ? '-' : '+'}</span>
       </div>
-      {isOpen && <p className="mt-2 text-gray-600">{answer}</p>}
+      // {isOpen && <p className="mt-2 text-gray-600">{answer}</p>}
+        {isOpen && (
+        <div
+          className="mt-2 text-gray-600"
+          dangerouslySetInnerHTML={{ __html: answer }}
+        />
+      )}
     </div>
   );
 }
