@@ -11,6 +11,13 @@ import { useState } from "react";
 
 
 export default function Home() {
+
+const [openIndex, setOpenIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    setOpenIndex(prev => (prev === index ? null : index));
+  };
+  
   const faqData = [
     {
       question: "How do surveys work?",
@@ -226,13 +233,11 @@ export default function Home() {
             const [expanded, setExpanded] = useState(null); // lifted state
 
             return(<FaqSection
-          key={idx}
-          numbers={idx}
-          faqQus={item.question}
-          faqAns={item.answer}
-          panelId={`panel${idx}`} 
-          expanded={expanded}      
-          setExpanded={setExpanded} 
+          key={index}
+            question={item.question}
+            answer={item.answer}
+            isOpen={openIndex === index}
+            onClick={() => handleToggle(index)}
         />
           )
 })}
