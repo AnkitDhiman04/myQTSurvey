@@ -19,14 +19,14 @@ export default function SignupForm() {
 
       <div className="space-y-3 mb-4">
         <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
-          <Image src="/google.png" alt="Google" width={20} height={20} />
+          <Image src="/images/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Google
           </span>
         </button>
 
         <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
-          <Image src="/facebook.png" alt="Facebook" width={20} height={20} />
+          <Image src="/images/facebook.png" alt="Facebook" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Facebook
           </span>

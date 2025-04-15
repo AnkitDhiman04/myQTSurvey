@@ -23,7 +23,7 @@ export default function Header() {
         >
           <Link href="/">
             <img
-              src="/logo.webp"
+              src="/images/logo.webp"
               alt="Logo"
               width={150}
               height={50}

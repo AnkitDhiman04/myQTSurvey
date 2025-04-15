@@ -1,22 +1,22 @@
 // components/RewardsSection.js
 
 import Link from "next/link";
-import RewardCard from "./RewardCard";
+import RewardCard from "./RewardCard.js";
 import third from "./RewardSection.module.css";
 
 const rewards = [
-  { name: "PayPal", img: "/paypal.jpg", range: "$3 – $200" },
-  { name: "Amazon Pay India", img: "/amazon.jpg", range: "₹400 – ₹10,000" },
-  { name: "Flipkart", img: "/flipkart.jpg", range: "₹400 – ₹10,000" },
+  { name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
+  { name: "Amazon Pay India", img: "/images/amazon.jpg", range: "₹400 – ₹10,000" },
+  { name: "Flipkart", img: "/images/flipkart.jpg", range: "₹400 – ₹10,000" },
   {
     name: "Amazon Shopping Voucher",
-    img: "/amazon-voucher.jpg",
+    img: "/images/amazon-voucher.jpg",
     range: "₹400 – ₹10,000",
   },
-  { name: "Myntra", img: "/myntra.webp", range: "₹400 – ₹10,000" },
-  { name: "Google Play IN", img: "/playStore.webp", range: "₹400 – ₹5,000" },
-  { name: "Zepto", img: "/zepto.webp", range: "₹400 – ₹10,000" },
-  { name: "BookMyShow", img: "/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { name: "Myntra", img: "/images/myntra.webp", range: "₹400 – ₹10,000" },
+  { name: "Google Play IN", img: "/images/playStore.webp", range: "₹400 – ₹5,000" },
+  { name: "Zepto", img: "/images/zepto.webp", range: "₹400 – ₹10,000" },
+  { name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
 ];
 
 export default function RewardsSection() {

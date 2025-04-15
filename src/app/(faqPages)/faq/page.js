@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import SupportHeader from "../Components/supportHeader";
-import Footer from "../Components/supportFooter";
-import Card from "../Components/FaqpageCard";
+import SupportHeader from "../../../Components/commonComponents/supportHeader";
+import Footer from "../../../Components/commonComponents/supportFooter";
+import Card from "../../../Components/commonComponents/FaqpageCard";
 import Link from "next/link";
-import FAQ from "../Components/FaqSection";
+import FAQ from "../../../Components/commonComponents/FaqSection";
 
 export default function SupportRequestPage() {
   const [formData, setFormData] = useState({
@@ -15,44 +15,49 @@ export default function SupportRequestPage() {
     category: "",
   });
 
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
   const faqCardData = [
     {
-      urls:"account",
-      logoImg: "/account-icon.png",
+      urls: "account",
+      logoImg: "/images/account-icon.png",
       title: "Account",
       subTittle:
         "Email, passwords, deactivations, and other account-related answers.",
     },
     {
-      urls:"earn",
-      logoImg: "/earn-icon1.png",
+      urls: "earn",
+      logoImg: "/images/earn-icon1.png",
       title: "Earn",
       subTittle:
         "Surveys, offers, videos, miscredits, and answers to other earning-related questions.",
     },
     {
-      urls:"#",
-      logoImg: "/referrals-icon.png",
+      urls: "#",
+      logoImg: "/images/referrals-icon.png",
       title: "Referrals",
       subTittle:
         "Referring friends, invite links, and how much you earn from referrals.",
     },
     {
-      urls:"#",
-      logoImg: "/cart-icon.png",
+      urls: "#",
+      logoImg: "/images/cart-icon.png",
       title: "Rewards",
       subTittle:
         "Rewards store, specific reward questions, troubleshooting, and other reward inquiries.",
     },
     {
-      urls:"general",
-      logoImg: "/general-icon1.png",
+      urls: "general",
+      logoImg: "/images/general-icon1.png",
       title: "General",
       subTittle:
         "Tips, how it works, notifications, technical questions and everything else.",
     },
   ];
-
 
   const faqData = [
     {
@@ -102,8 +107,6 @@ export default function SupportRequestPage() {
     <>
       <SupportHeader />
 
-     
-
       <div className="container max-w-[74rem] md:px-5 mx-auto flex flex-wrap justify-center items-center py-15">
         <div className="flex flex-wrap justify-center items-center gap-10 ">
           {/* <Card logoImg={} tittle={} subTittle={}/> */}
@@ -125,9 +128,17 @@ export default function SupportRequestPage() {
       >
         <div className="w-full max-w-[1300px] mx-auto flex flex-col items-center py-8 px-4">
           <h2 className="text-4xl font-bold mb-10">Rewards FAQ</h2>
-          {faqData.map((item, idx) => (
-            <FAQ key={idx} faqQus={item.question} faqAns={item.answer} />
-          ))}
+          {faqData.map((item, index) => {
+            return (
+              <FAQ
+                key={index}
+                question={item.question}
+                answer={item.answer}
+                isOpen={openIndex === index}
+                onClick={() => handleToggle(index)}
+              />
+            );
+          })}
         </div>
       </div>
 

@@ -2,41 +2,46 @@
 
 import Link from "next/link";
 import main from "./styels.module.css";
-import SignUp from "./SignUpForm/SignUp.js";
-import SecondSection from "./SecondSection/SecondSection";
-import RewardsSection from "./RewardSection/RewardsSection";
-import FaqSection from "./Components/FaqSection";
-import LiveCashouts from "./LiveCashout/LiveCashOut";
+import SignUp from "./(auth)/SignUpForm/SignUp.js";
+import SecondSection from "../Components/homeSection/SecondSection/SecondSection";
+import RewardsSection from "../Components/homeSection/RewardSection/RewardsSection";
+import FaqSection from "../Components/commonComponents/FaqSection";
+import LiveCashouts from "../Components/homeSection/LiveCashout/LiveCashOut";
 import { useState } from "react";
 
-
 export default function Home() {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
   const faqData = [
     {
       question: "How do surveys work?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "Earn points each time you take a survey. You can use these points to claim various types of digital rewards such as gift cards. ",
     },
     {
       question:
         "Missing Survey Points? Here's How to Contact Survey Providers and Get Help",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "It can be frustrating to complete a survey and not receive the promised points or rewards. This may occur due to technical issues, incomplete survey responses, or delayed processing times. If this happens, it's best to reach out to the survey company's customer service and provide proof of completion to resolve the issue.",
     },
     {
       question: "How many points can you earn in 1 day?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "The possibilities are limitless as long as you persevere completing tasks! We have active members earning up to 20,000 points per day! Check out the 'Leaderboard' and 'Live Feed' section to get an idea of how much users are earning.",
     },
     {
       question: "How do I convert points into cash?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "Follow this step-by-step process to convert your points into cash.",
     },
     {
       question: "When will I receive my reward?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "Majority of the rewards are sent within 1-3 business days (excluding holidays and weekends). However, there are some rewards that may take up to 4 business days. If there are cases wherein there is a change in the availability of the requested reward, you will definitely be notified via email.",
     },
   ];
 
@@ -45,49 +50,37 @@ export default function Home() {
       user: "PayPal Inter..",
       amount: "$5.00",
       method: "PayPal",
-      flag: "/paypal.jpg",
-      // icon: '/icons/paypal.png',
-      // time: 'a few seconds ago',
+      flag: "/images/paypal.jpg",
     },
     {
       user: "Amazon..",
       amount: "$10.00",
       method: "Amazon",
-      flag: "/amazon.jpg",
-      // icon: '/icons/amazon.png',
-      // time: '1 minute ago',
+      flag: "/images/amazon.jpg",
     },
     {
       user: "Paytm..",
       amount: "$3.00",
       method: "Paytm",
-      flag: "/gift-card.jpg",
-      // icon: '/icons/paytm.png',
-      // time: '3 minutes ago',
+      flag: "/images/gift-card.jpg",
     },
     {
       user: "Flipkart",
       amount: "$3.00",
       method: "Flipkart..",
-      flag: "/flipkart.jpg",
-      // icon: '/icons/paytm.png',
-      // time: '3 minutes ago',
+      flag: "/images/flipkart.jpg",
     },
     {
       user: "Lazada..",
       amount: "$3.00",
       method: "Paytm",
-      flag: "/lazada.webp",
-      // icon: '/icons/paytm.png',
-      // time: '3 minutes ago',
+      flag: "/images/lazada.webp",
     },
     {
       user: "Visa..",
       amount: "$3.00",
       method: "Paytm",
-      flag: "/visa.webp",
-      // icon: '/icons/paytm.png',
-      // time: '3 minutes ago',
+      flag: "/images/visa.webp",
     },
   ];
 
@@ -106,10 +99,8 @@ export default function Home() {
               </span>
             </div>
             <div className="flex items-center font-medium gap-2 text-sm text-black">
-              {/* <img src={item.icon} alt={item.method} className="w-5 h-5" /> */}
               <span>{item.amount}</span>
             </div>
-            {/* <p className="text-xs text-gray-400 mt-1">{item.time}</p> */}
           </div>
         ))}
       </LiveCashouts>
@@ -117,7 +108,11 @@ export default function Home() {
       <div
         className={`container mx-auto flex flex-col lg:flex-row items-center ${main.first_sec}`}
       >
-        <img src="/bg-opaque.webp" alt="Logo" className={main.firstimg} />
+        <img
+          src="/images/bg-opaque.webp"
+          alt="Logo"
+          className={main.firstimg}
+        />
 
         <div className={main.left}>
           <h1
@@ -132,7 +127,7 @@ export default function Home() {
           <div className={` ${main.stats} ${main.desktop}`}>
             <div className={main.stat_item}>
               <img
-                src="/earn-servey.svg"
+                src="/images/earn-servey.svg"
                 alt="Logo"
                 width={50}
                 height={10}
@@ -141,9 +136,7 @@ export default function Home() {
               <div className={main.right}>
                 <div>
                   Earn up to
-                  <span
-                    className="text-[var(--text-color-red)] font-bold"
-                  >
+                  <span className="text-[var(--text-color-red)] font-bold">
                     {" "}
                     ₹430{" "}
                   </span>
@@ -154,7 +147,7 @@ export default function Home() {
             </div>
             <div className={main.stat_item}>
               <img
-                src="/avg-earn.svg"
+                src="/images/avg-earn.svg"
                 alt="Logo"
                 width={50}
                 height={10}
@@ -163,9 +156,7 @@ export default function Home() {
               <div className={main.right}>
                 <div>
                   Average user earnings yesterday:
-                  <span
-                    className="text-[var(--text-color-red)] font-bold"
-                  >
+                  <span className="text-[var(--text-color-red)] font-bold">
                     {" "}
                     ₹1,040{" "}
                   </span>
@@ -177,7 +168,7 @@ export default function Home() {
               className={`items-center md:items-start ${main.trustpilot} ${main.desktop}`}
             >
               <img
-                src="/trustpilot-stars.webp"
+                src="/images/trustpilot-stars.webp"
                 alt="Logo"
                 width={150}
                 height={50}
@@ -190,7 +181,7 @@ export default function Home() {
                     See our <strong>5,118</strong> reviews on
                   </span>
                   <img
-                    src="/star-text.svg"
+                    src="/images/star-text.svg"
                     alt="Logo"
                     width={80}
                     height={20}
@@ -217,26 +208,21 @@ export default function Home() {
 
       {/* FAQ section its css in global */}
       <div className="faq_sec">
-        <div className="container w-full max-w-[1400px] mx-auto flex flex-col items-center py-8 px-4">
-          <h2 className="text-[32px] md:text-[40px] font-bold mb-6 ">
+        <div className="container w-full max-w-[1400px] mx-auto flex flex-col items-center px-4">
+          <h2 className="text-[32px] md:text-[40px] font-bold mb-20 mt-5">
             Frequently Asked Questions
           </h2>
-          {faqData.map((item, idx) => {
-            // <FaqSection key={idx} numbers={idx} faqQus={item.question} faqAns={item.answer} />
-            const [expanded, setExpanded] = useState(null); // lifted state
-
-            return(<FaqSection
-          key={idx}
-          numbers={idx}
-          faqQus={item.question}
-          faqAns={item.answer}
-          panelId={`panel${idx}`} 
-          expanded={expanded}      
-          setExpanded={setExpanded} 
-        />
-          )
-})}
-          
+          {faqData.map((item, index) => {
+            return (
+              <FaqSection
+                key={index}
+                question={item.question}
+                answer={item.answer}
+                isOpen={openIndex === index}
+                onClick={() => handleToggle(index)}
+              />
+            );
+          })}
         </div>
       </div>
     </>

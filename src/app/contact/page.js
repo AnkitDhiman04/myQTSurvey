@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import SupportHeader from "../Components/supportHeader";
-import Footer from "../Components/supportFooter";
+import SupportHeader from "../../Components/commonComponents/supportHeader";
+import Footer from "../../Components/commonComponents/supportFooter";
 import Link from "next/link";
 
 export default function SupportRequestPage() {

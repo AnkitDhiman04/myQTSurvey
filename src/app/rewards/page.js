@@ -1,23 +1,42 @@
 "use client";
 
 // import { useState } from "react";
-import FAQ from "../Components/FaqSection";
-import RewardCard from "../RewardSection/RewardCard";
+import FAQ from "../../Components/commonComponents/FaqSection";
+import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
+import { useState } from "react";
 
 export default function RewardPage() {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
   const rewards = [
-    { name: "PayPal", img: "/paypal.jpg", range: "$3 – $200" },
-    { name: "Amazon Pay India", img: "/amazon.jpg", range: "₹400 – ₹10,000" },
-    { name: "Flipkart", img: "/flipkart.jpg", range: "₹400 – ₹10,000" },
+    { name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
     {
-      name: "Amazon Shopping Voucher",
-      img: "/amazon-voucher.jpg",
+      name: "Amazon Pay India",
+      img: "/images/amazon.jpg",
       range: "₹400 – ₹10,000",
     },
-    { name: "Myntra", img: "/myntra.webp", range: "₹400 – ₹10,000" },
-    { name: "Google Play IN", img: "/playStore.webp", range: "₹400 – ₹5,000" },
-    { name: "Zepto", img: "/zepto.webp", range: "₹400 – ₹10,000" },
-    { name: "BookMyShow", img: "/bookmyshow.webp", range: "₹300 – ₹1,000" },
+    { name: "Flipkart", img: "/images/flipkart.jpg", range: "₹400 – ₹10,000" },
+    {
+      name: "Amazon Shopping Voucher",
+      img: "/images/amazon-voucher.jpg",
+      range: "₹400 – ₹10,000",
+    },
+    { name: "Myntra", img: "/images/myntra.webp", range: "₹400 – ₹10,000" },
+    {
+      name: "Google Play IN",
+      img: "/images/playStore.webp",
+      range: "₹400 – ₹5,000",
+    },
+    { name: "Zepto", img: "/images/zepto.webp", range: "₹400 – ₹10,000" },
+    {
+      name: "BookMyShow",
+      img: "/images/bookmyshow.webp",
+      range: "₹300 – ₹1,000",
+    },
   ];
 
   const faqData = [
@@ -29,27 +48,27 @@ export default function RewardPage() {
     {
       question: "How many points do I need to claim a reward?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "You need at least 1,000 points to redeem a reward. For 1,000 points, you can redeem a $1 Amazon.com gift code, or $1 in PayPal cash.",
     },
     {
       question: "Why do I receive an error message when redeeming a reward?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "You will not be able to redeem a reward if our security system finds suspicious behavior such as the usage of proxy servers and VPN. If this is the case, kindly submit a ticket.",
     },
     {
       question: "Why have I not received an approved rewards?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "In cases like this, there's a big chance that the email is in your Junk or Spam folder. Kindly check. If so, mark the email as safe, so this does not occur in the future.",
     },
     {
       question: "Can I cancel my redemption?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "If your reward has not been delivered yet, you may cancel your redemption. To cancel your reward, please submit a ticket.",
     },
     {
       question: "What was my reward disapproved?",
       answer:
-        "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
+        "You will receive an email from our security team if your account is under review. Kindly check your junk/spam folder as well if the email is not in your inbox. If you are still unable to find the email, please submit a ticket.",
     },
   ];
 
@@ -67,7 +86,7 @@ export default function RewardPage() {
             }}
           >
             <div className="flex gap-2 items-center">
-              <img src="/proTip.svg" className="w-4 h-4" />
+              <img src="/images/proTip.svg" className="w-4 h-4" />
               <h2
                 className="text-base font-semibold"
                 style={{ color: "rgb(27, 131, 255)" }}
@@ -89,7 +108,7 @@ export default function RewardPage() {
           <div className="pro_tip_section flex gap-2 items-center justify-center md:justify-start">
             <h1 className="text-[28px] md:text-4xl font-semibold">Rewards</h1>
             <span>
-              <img src="/Qmark.svg" className="w-7 h-7" />
+              <img src="/images/Qmark.svg" className="w-7 h-7" />
             </span>
           </div>
           <div className="flex gap-3 flex-wrap justify-center md:justify-start">
@@ -113,7 +132,7 @@ export default function RewardPage() {
             style={{ backgroundColor: "rgb(234, 235, 237)" }}
           >
             <img
-              src="/leftArrow.svg"
+              src="/images/leftArrow.svg"
               className="w-[20] h-[20]"
               style={{ color: "rgb(188, 195, 200)" }}
             />
@@ -123,7 +142,7 @@ export default function RewardPage() {
             style={{ backgroundColor: "rgb(243, 53, 82)" }}
           >
             <img
-              src="/rightArrow.svg"
+              src="/images/rightArrow.svg"
               className="w-[20] h-[20]"
               style={{ color: "rgb(188, 195, 200)" }}
             />
@@ -180,9 +199,17 @@ export default function RewardPage() {
       >
         <div className="w-full max-w-[1300px] mx-auto flex flex-col items-center py-8 px-4">
           <h2 className="text-4xl font-bold mb-10">Rewards FAQ</h2>
-          {faqData.map((item, idx) => (
-            <FAQ key={idx} faqQus={item.question} faqAns={item.answer} />
-          ))}
+          {faqData.map((item, index) => {
+            return (
+              <FAQ
+                key={index}
+                question={item.question}
+                answer={item.answer}
+                isOpen={openIndex === index}
+                onClick={() => handleToggle(index)}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

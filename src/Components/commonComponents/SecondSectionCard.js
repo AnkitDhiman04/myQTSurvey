@@ -1,5 +1,5 @@
 import Link from "next/link";
-import second from "../SecondSection/second.module.css"
+import second from "../homeSection/SecondSection/second.module.css"
 
 export default function SecondSectionCard({logoImg,tittle,subTittle}) {
   return (

@@ -1,8 +1,8 @@
 "use client";
 
 // import { useState } from "react";
-import FAQ from "../Components/FaqSection";
-import RewardCard from "../RewardSection/RewardCard";
+import FAQ from "../../Components/commonComponents/FaqSection";
+import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
 
 export default function Leaderboard() {
   const leaderboardData = [
@@ -132,7 +132,7 @@ export default function Leaderboard() {
                       <td className={`border-t border-gray-300 ${isLast ? " border-b" : ""}`}>
                         <button className="flex flex-row gap-2">
                           <img
-                            src="/us.svg"
+                            src="/images/us.svg"
                             className="w-[20px] h-[20px] rounded-md"
                           />
                           <div className="flex flex-row gap-1">

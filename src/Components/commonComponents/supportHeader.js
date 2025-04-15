@@ -5,19 +5,19 @@ import { Search } from "lucide-react";
 export default function SupportHeader() {
   return (
     <section
-      className=" text-white pb-14 pt-4 px-4 relative overflow-hidden bg-[url(/gpv5-heading.jpg)] bg-no-repeat bg-cover bg-top-right"
+      className=" text-white pb-14 pt-4 px-4 relative overflow-hidden bg-[url(/images/gpv5-heading.jpg)] bg-no-repeat bg-cover bg-top-right"
     >
       <div className="container max-w-[74rem] mx-auto">
         {/* Top left logo and Support */}
         <div className="flex items-center space-x-2 text-white">
-          <img src="/SupportLogo.svg" className="w-[150px] h-[41.59px]" />
+          <img src="/images/SupportLogo.svg" className="w-[150px] h-[41.59px]" />
           
         </div>
 
         {/* Content */}
         <div className=" pt-[85px] pb-[15px] mx-auto text-center">
           <img
-            src="/bg-tilt-light.webp"
+            src="/images/bg-tilt-light.webp"
             className="absolute h-[250px] md:h-[500px] left-[210px] md:left-[940px] top-[10px] md:top-[-50px] z-[1] opacity-8"
             alt="Background"
           />

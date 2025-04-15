@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import SortDropdown from "@/app/Components/SortDropdown";
-import ServeyImgCard from "@/app/Components/serveyimgcard";
-import PriceCard from "@/app/Components/pricecard";
+import SortDropdown from "@/Components/commonComponents/SortDropdown";
+import ServeyImgCard from "@/Components/commonComponents/serveyimgcard";
+import PriceCard from "@/Components/commonComponents/pricecard";
 
 export default function Servey() {
   const [selected, setSelected] = useState("Featured");
@@ -55,7 +55,7 @@ export default function Servey() {
               Hot Surveys
             </h1>
             <span>
-              <img src="/Qmark.svg" className="w-7 h-7" />
+              <img src="/images/Qmark.svg" className="w-7 h-7" />
             </span>
           </div>
           <div
@@ -66,7 +66,7 @@ export default function Servey() {
             }}
           >
             <div className="flex gap-2 items-center">
-              <img src="/proTip.svg" className="w-4 h-4" />
+              <img src="/images/proTip.svg" className="w-4 h-4" />
               <h2
                 className="text-base font-semibold"
                 style={{ color: "rgb(27, 131, 255)" }}
@@ -91,7 +91,7 @@ export default function Servey() {
             style={{ backgroundColor: "rgb(234, 235, 237)" }}
           >
             <img
-              src="/leftArrow.svg"
+              src="/images/leftArrow.svg"
               className="w-[20] h-[20]"
               style={{ color: "rgb(188, 195, 200)" }}
             />
@@ -101,7 +101,7 @@ export default function Servey() {
             style={{ backgroundColor: "rgb(234, 235, 237)" }}
           >
             <img
-              src="/rightArrow.svg"
+              src="/images/rightArrow.svg"
               className="w-[20] h-[20]"
               style={{ color: "rgb(188, 195, 200)" }}
             />
@@ -124,7 +124,7 @@ export default function Servey() {
             style={{ backgroundColor: "rgb(234, 235, 237)" }}
           >
             <img
-              src="/leftArrow.svg"
+              src="/images/leftArrow.svg"
               className="w-[20] h-[20]"
               style={{ color: "rgb(188, 195, 200)" }}
             />
@@ -134,7 +134,7 @@ export default function Servey() {
             style={{ backgroundColor: "rgb(234, 235, 237)" }}
           >
             <img
-              src="/rightArrow.svg"
+              src="/images/rightArrow.svg"
               className="w-[20] h-[20]"
               style={{ color: "rgb(188, 195, 200)" }}
             />
@@ -149,16 +149,16 @@ export default function Servey() {
               Survey Partners
             </h1>
             <span>
-              <img src="/Qmark.svg" className="w-7 h-7" />
+              <img src="/images/Qmark.svg" className="w-7 h-7" />
             </span>
           </div>
           <div className="flex gap-3 flex-wrap justify-center md:justify-start">
-            <ServeyImgCard logoImg={"/cpx-research.webp"} tittle={"Earn"} />
-            <ServeyImgCard logoImg={"/theorm.webp"} tittle={"Earn"} />
-            <ServeyImgCard logoImg={"/bitlab.webp"} tittle={"Earn"} />
-            <ServeyImgCard logoImg={"/prive_servey.webp"} tittle={"Earn"} />
-            <ServeyImgCard logoImg={"/yourserveys.webp"} tittle={"Earn"} />
-            <ServeyImgCard logoImg={"/inbrain.webp"} tittle={"Earn"} />
+            <ServeyImgCard logoImg={"/images/cpx-research.webp"} tittle={"Earn"} />
+            <ServeyImgCard logoImg={"/images/theorm.webp"} tittle={"Earn"} />
+            <ServeyImgCard logoImg={"/images/bitlab.webp"} tittle={"Earn"} />
+            <ServeyImgCard logoImg={"/images/prive_servey.webp"} tittle={"Earn"} />
+            <ServeyImgCard logoImg={"/images/yourserveys.webp"} tittle={"Earn"} />
+            <ServeyImgCard logoImg={"/images/inbrain.webp"} tittle={"Earn"} />
           </div>
         </div>
 

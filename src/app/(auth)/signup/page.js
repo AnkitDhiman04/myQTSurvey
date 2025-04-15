@@ -14,7 +14,7 @@ const LogIn = () => {
 
       <div className="relative z-10  mx-auto pt-2">
       <img
-        src="/bg-tilt-light.webp"
+        src="/images/bg-tilt-light.webp"
         className="absolute h-[800px] left-[-200px] top-[-60px] z-[1] opacity-6"
         alt="Background"
       />
