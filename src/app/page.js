@@ -7,6 +7,7 @@ import SecondSection from "../Components/homeSection/SecondSection/SecondSection
 import RewardsSection from "../Components/homeSection/RewardSection/RewardsSection";
 import FaqSection from "../Components/commonComponents/FaqSection";
 import LiveCashouts from "../Components/homeSection/LiveCashout/LiveCashOut";
+import MobileSlider from "../Components/homeSection/mobileSlider/slider";
 import { useState } from "react";
 
 export default function Home() {
@@ -206,8 +207,33 @@ export default function Home() {
 
       <RewardsSection />
 
+      <div className="md:hidden">
+        <MobileSlider>
+          {fakeCashouts.map((item, index) => (
+            <div
+              key={index}
+              className="min-w-[200px] mx-[3px] px-2 py-1 flex justify-between  bg-gray-50 rounded-xl shadow-sm border border-gray-200"
+            >
+              <div className="flex items-center justify-center gap-3 ">
+                <img
+                  src={item.flag}
+                  alt="flag"
+                  className="w-8 h-6 rounded-md"
+                />
+                <span className="text-sm font-semibold text-gray-800">
+                  {item.user}
+                </span>
+              </div>
+              <div className="flex items-center font-medium gap-2 text-sm text-black">
+                <span>{item.amount}</span>
+              </div>
+            </div>
+          ))}
+        </MobileSlider>
+      </div>
+
       {/* FAQ section its css in global */}
-      <div className="faq_sec">
+      <div className="faq_sec px-2 md:px-0">
         <div className="container w-full max-w-[1400px] mx-auto flex flex-col items-center px-4">
           <h2 className="text-[32px] md:text-[40px] font-bold mb-20 mt-5">
             Frequently Asked Questions

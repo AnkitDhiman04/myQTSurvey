@@ -419,7 +419,7 @@ export default function Account() {
     <>
       <SupportHeader />
 
-      <div className="container max-w-[67rem] mx-auto mt-5 flex gap-2 items-center">
+      <div className="container max-w-[67rem] mx-auto mt-5 flex gap-2 items-center justify-center md:justify-start">
         <Link
           href="/"
           className="text-sm underline underline-offset-4 text-black"

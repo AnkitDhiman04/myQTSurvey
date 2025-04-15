@@ -6,9 +6,9 @@ export default function SecondSectionCard({logoImg,tittle,subTittle}) {
     <>
       <div className={`container-fluid mx-auto flex flex-col items-center  ${second.second_section_card}`}>
 
-        <img src={logoImg} name={logoImg}/>
+        <img src={logoImg} name={logoImg} className="h-[125] w-[125]"/>
 
-        <h5>{tittle}</h5>
+        <h5 className="font-bold">{tittle}</h5>
         <p>{subTittle}</p>
 
       </div>

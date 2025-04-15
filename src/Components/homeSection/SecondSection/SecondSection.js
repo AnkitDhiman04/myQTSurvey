@@ -13,13 +13,14 @@ export default function Second() {
 
         <div className={` ${second.second_section_cards}`}>
                 <SecondSectionCard logoImg={"./images/Group1.svg"} tittle={"Sign Up"} subTittle={"Create an account and complete your profile to earn your first reward."}/>
-                <SecondSectionCard logoImg={"./images/Group3.svg"} tittle={"Earn Points"} subTittle={"Participate in paid surveys and share your opinion through market research to earn points."}/>
-                <SecondSectionCard logoImg={"./images/Group2.svg"} tittle={"Cash Out"} subTittle={"Choose from a wide selection of cash and gift cards from the Rewards shop."}/>
+                <SecondSectionCard logoImg={"./images/Group2.svg"} tittle={"Earn Points"} subTittle={"Participate in paid surveys and share your opinion through market research to earn points."}/>
+                <SecondSectionCard logoImg={"./images/Group3.svg"} tittle={"Cash Out"} subTittle={"Choose from a wide selection of cash and gift cards from the Rewards shop."}/>
         </div>
         
-        <Link href="#" className={`${second.second_section_btn}`}>Get Started</Link>
+        <Link href="#" className={`${second.second_section_btn} font-bold`}>Get Started</Link>
       </div>
       </div>
+      
     </>
   );
 }

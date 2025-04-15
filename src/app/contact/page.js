@@ -37,7 +37,7 @@ export default function Contact() {
     <>
       <SupportHeader />
 
-      <div className="container max-w-[74rem] mx-auto mt-5 md:px-5 flex gap-2 items-center">
+      <div className="container max-w-[74rem] mx-auto mt-5 md:px-5 flex gap-2 items-center justify-center md:justify-start">
         <Link
           href="/"
           className="text-sm underline underline-offset-4 text-black"
@@ -46,7 +46,7 @@ export default function Contact() {
         </Link>
         <span>
           <img
-            src="/rightArrow.svg"
+            src="/images/rightArrow.svg"
             className="w-[15] h-[15]"
             style={{ color: "rgb(188, 195, 200)" }}
           />

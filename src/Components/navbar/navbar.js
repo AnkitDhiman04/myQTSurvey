@@ -6,7 +6,7 @@ import styles from "./styles.module.css";
 import { FaTrophy } from "react-icons/fa";
 import { usePathname } from 'next/navigation';
 import { MdAssignment,MdShoppingCart } from 'react-icons/md';
-
+import Image from 'next/image';
 
 
 export default function Header() {
@@ -17,17 +17,17 @@ export default function Header() {
 
   return (
     <>
-      <div className={` ${styles.main_header} `}>
+      <div className={` ${styles.main_header} px-[20px] md:px-[30px] xl:px-[70px]`}>
         <div
-          className={`container mx-auto flex items-center gap-12`}
+          className={`container mx-auto flex items-center xl:gap-12 md:gap-2 gap-1`}
         >
           <Link href="/">
-            <img
+            <Image
               src="/images/logo.webp"
               alt="Logo"
               width={150}
               height={50}
-              className={`md:w-[164px] ${styles.immlogo}`}
+              className={`md:w-[150px] xl:w-[164px] ${styles.immlogo}`}
             />
           </Link>
           <div className={styles.serv_rew}>

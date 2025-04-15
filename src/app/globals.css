@@ -87,6 +87,29 @@ body {
 }
 
 
+/* mobile slider */
+@keyframes scroll-up {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+.vertical-marquee-wrapper {
+  height: 200px; /* Adjust as needed */
+  overflow: hidden;
+  position: relative;
+}
+
+.vertical-marquee-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: scroll-up 10s linear infinite;
+}
+
 
 
 
