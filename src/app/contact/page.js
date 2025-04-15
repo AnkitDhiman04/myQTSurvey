@@ -5,7 +5,7 @@ import SupportHeader from "../../Components/commonComponents/supportHeader";
 import Footer from "../../Components/commonComponents/supportFooter";
 import Link from "next/link";
 
-export default function SupportRequestPage() {
+export default function Contact() {
   const [formData, setFormData] = useState({
     email: "",
     subject: "",
@@ -30,7 +30,7 @@ export default function SupportRequestPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Form submitted:", formData);
-    // Add form submission logic
+   
   };
 
   return (
