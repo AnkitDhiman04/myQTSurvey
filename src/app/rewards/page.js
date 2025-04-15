@@ -75,7 +75,6 @@ export default function RewardPage() {
   return (
     <section className={` pt-30 md:px-5`}>
       <div className="w-full max-w-[67rem] mx-auto p-5 md:p-0">
-        
         {/* first section */}
         <div className="pro_tip_section flex flex-col gap-7">
           <div

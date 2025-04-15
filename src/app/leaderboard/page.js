@@ -41,7 +41,7 @@ export default function Leaderboard() {
             }}
           >
             <div className="flex gap-2 items-center">
-              <img src="/proTip.svg" className="w-4 h-4" />
+              <img src="/images/proTip.svg" className="w-4 h-4" />
               <h2
                 className="text-base font-semibold"
                 style={{ color: "rgb(27, 131, 255)" }}
@@ -64,7 +64,7 @@ export default function Leaderboard() {
             <h1 className="text-[28px] md:text-3xl font-semibold flex gap-3 items-center">
               Weekly Leaderboard{" "}
               <span>
-                <img src="/Qmark.svg" className="w-7 h-7" />
+                <img src="/images/Qmark.svg" className="w-7 h-7" />
               </span>
             </h1>
 
@@ -85,7 +85,7 @@ export default function Leaderboard() {
               </div>
               <div className="flex gap-1 items-center text-xl font-bold">
                 <span>231,060</span>
-                <img src="/redserveylog.svg" className="w-[15px] h-[15px]" />
+                <img src="/images/redserveylog.svg" className="w-[15px] h-[15px]" />
               </div>
             </div>
           </div>
