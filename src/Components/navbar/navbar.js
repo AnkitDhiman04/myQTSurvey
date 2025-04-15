@@ -76,12 +76,12 @@ export default function Header() {
                 <path
                   fill="currentColor"
                   d="M28 4H12a2 2 0 0 0-2 2h18v24H12v-9.8h-2V30a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"
-                  class="signinIcon_svg__clr-i-outline signinIcon_svg__clr-i-outline-path-1"
+                  className="signinIcon_svg__clr-i-outline signinIcon_svg__clr-i-outline-path-1"
                 ></path>
                 <path
                   fill="currentColor"
                   d="M15.12 18.46a1 1 0 1 0 1.41 1.41l5.79-5.79-5.78-5.79a1 1 0 0 0-1.41 1.41L18.5 13H4a1 1 0 0 0-1 1 1 1 0 0 0 1 1h14.5Z"
-                  class="signinIcon_svg__clr-i-outline signinIcon_svg__clr-i-outline-path-2"
+                  className="signinIcon_svg__clr-i-outline signinIcon_svg__clr-i-outline-path-2"
                 ></path>
                 <path fill="none" d="M0 0h36v36H0z"></path>
               </svg>
@@ -91,7 +91,7 @@ export default function Header() {
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 16 16"
                 height="1em"
                 width="1em"

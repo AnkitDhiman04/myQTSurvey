@@ -10,10 +10,6 @@ export default function SignupForm() {
 
   return (
     <div className="max-w-md mx-auto bg-white rounded-2xl px-[20px] py-[24px]">
-      {/* <div className="bg-[rgba(236,42,77,0.05)] text-[rgb(236,42,77)] text-[12px] p-2 rounded-md flex gap-[8px] items-center justify-center mb-4 font-medium">
-        <Image src="/form-reward.svg" alt="Google" width={20} height={20} />
-        Sign Up now and claim your $1 FREE BONUS
-      </div> */}
 
       <h2 className="text-xl font-semibold text-center mb-4">Sign up and earn</h2>
 
