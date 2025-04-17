@@ -8,11 +8,19 @@ import Link from "next/link";
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("Profile");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [preferences, setPreferences] = useState({
+    promotional: false,
+    monthlyStatements: false,
+    coFounder: false,
+    pointsNotification: false,
+    surveyInvite: false,
+  });
   const [copied, setCopied] = useState(false);
+  
   const number = "39375231";
 
   const handleCopy = () => {
-    // Try the modern Clipboard API
+    
     if (navigator?.clipboard?.writeText) {
       navigator.clipboard
         .writeText(number)
@@ -50,13 +58,6 @@ const Profile = () => {
 
   const tabs = ["Profile", "Wallets", "Notifications"];
 
-  const [preferences, setPreferences] = useState({
-    promotional: false,
-    monthlyStatements: false,
-    coFounder: false,
-    pointsNotification: false,
-    surveyInvite: false,
-  });
 
   const handleToggle = (key) => {
     setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));

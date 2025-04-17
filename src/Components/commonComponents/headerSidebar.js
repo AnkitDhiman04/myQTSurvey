@@ -75,7 +75,7 @@ const headerSidebar = () => {
               style={{ borderColor: "rgb(234, 234, 234)" }}
             >
               <Link
-                href="#"
+                href="/about-me"
                 className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
               >
                 <svg
@@ -284,7 +284,7 @@ const headerSidebar = () => {
               onClick={() => {
                 setIsOpen(!isOpen); // Toggle sidebar state
               }}
-              className=" text-white bg-black rounded-4xl flex justify-center items-center border p-[2px] hover:bg-gray-200"
+              className=" text-white bg-black rounded-4xl flex justify-center items-center border p-[2px] hover:bg-gray-200 hover:text-black"
               style={{ borderColor: "rgb(234, 234, 234)" }}
             >
               <Link href="#" className="flex items-center p-2 font-bold ">
