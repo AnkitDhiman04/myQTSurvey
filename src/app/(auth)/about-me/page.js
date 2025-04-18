@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 
 const quesData = [
@@ -296,61 +296,115 @@ const quesData = [
 ];
 
 const AboutMe = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-  let current = quesData[currentIndex];
-  const currentQuestion = current.questions[0];
+  const current = quesData[currentIndex];
 
-  // const [isOpen, setIsOpen] = useState(
-  //   Array(current.questions.length).fill(false)
-  // );
+  const [dropdownOpen, setDropdownOpen] = useState([]);
+  const [selectedAnswers, setSelectedAnswers] = useState({});
+  const [textAnswers, setTextAnswers] = useState({});
+  const [totalScore, setTotalScore] = useState(0);
 
-  const [selected, setSelected] = useState();
-  const [textAnswer, setTextAnswer] = useState(""); 
+  useEffect(() => {
+    setDropdownOpen(Array(current.questions.length).fill(false));
+  }, [currentIndex]);
+
+  const toggleDropdown = (idx) => {
+    setDropdownOpen((prev) => prev.map((val, i) => (i === idx ? !val : false)));
+  };
+
+  const handleSelect = (index, value, name) => {
+    const isAlreadyAnswered = selectedAnswers.hasOwnProperty(name);
+
+    setSelectedAnswers((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    if (!isAlreadyAnswered) {
+      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
+    }
+
+    toggleDropdown(index);
+  };
+
+  const handleTextChange = (name, value) => {
+    setTextAnswers((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    if (value.length > 0 && !textAnswers[name]) {
+      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
+    }
+  };
+
+  const getTransform = (score) => {
+    if (score === 0) return "translateX(-10%)";
+    if (score >= 100) return "translateX(-60%)";
+
+    // b/w -10% and -60%
+    const min = -10;
+    const max = -60;
+    const transformValue = min + (score / 100) * (max - min);
+    return `translateX(${transformValue}%)`;
+  };
+
+  const total = current.questions.length;
+
+  const completed = current.questions.filter(
+    (q) => selectedAnswers[q.name] || textAnswers[q.name]
+  ).length;
+
+  const isAllComplete = completed === total;
+  const label = total === 1 && completed === 0 ? "Complete" : "Completed";
 
   const goPrevious = () => {
     if (currentIndex > 0) setCurrentIndex((prev) => prev - 1);
-    setSelected(null);
   };
 
   const goNext = () => {
     if (currentIndex < quesData.length - 1) setCurrentIndex((prev) => prev + 1);
-    setSelected(null);
   };
 
   return (
     <>
-      <div className="w-full max-w-[67rem] mx-auto pt-25 pb-10 flex flex-col gap-10">
-        <div className="flex flex-col gap-6">
+      <div className="w-full max-w-[67rem] mx-auto pt-25 pb-10 flex flex-col gap-8">
+        <div className="flex flex-col gap-8">
           <div className="border border-gray-200 rounded-3xl p-6 flex flex-col gap-5 bg-gray-50">
             <div className="flex justify-between items-center">
               <img
-                
                 src={current.titleImg}
                 alt="Card cap"
                 className="category-image border border-gray-300 rounded-2xl w-[56px] h-[56px]"
               />
 
               <div className="text-sm text-gray-400 font-semibold">
-                <span>0</span>
-                <span>/</span>
-                <span>1</span>
-                <span> Completed</span>
+                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>{completed}</span>
+                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>/</span>
+                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>{total}</span>
+                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>{label}</span>
               </div>
             </div>
-            
+
             <h6 className="text-2xl font-bold">{current.title}</h6>
-            <div className="flex gap-3 items-center">
+            <div className="flex gap-8 items-center">
               <div className="h-[8px] bg-gray-200 rounded-2xl w-full progress-bar">
                 <div
-                  className="h-[8px] w-0 relative rounded-2xl transition-[width] duration-[600ms] ease-in-out"
+                  className={`h-[8px] relative rounded-2xl transition-[width] duration-[600ms] ease-in-out`}
                   style={{
+                    width: `${Math.min(Math.floor(totalScore), 300)}%`,
                     background:
                       "linear-gradient(90deg, rgb(187, 41, 151) 0%, rgb(255, 56, 92) 50%, rgb(243, 145, 34) 100%)",
                   }}
                 >
-                  <div className="absolute top-[-5] right-[-30] text-sm text-white font-bold bg-black py-0 px-2 rounded-md">
-                    0%
+                  <div
+                    style={{
+                      left: "100%",
+                      transform: getTransform(totalScore),
+                    }}
+                    className={`absolute top-[-8] text-xs text-white font-bold bg-black py-1 px-2 rounded-md`}
+                  >
+                    {Math.floor(totalScore)}%
                   </div>
                 </div>
               </div>
@@ -373,49 +427,50 @@ const AboutMe = () => {
             </div>
           </div>
 
+          <div
+           className="p-[24px] border shadow-md border-gray-200 flex flex-col rounded-3xl bg-gray-50 "
+          >
           {current.questions.map((item, index) => (
-            <div
-              key={index}
-              className="p-[24px] border shadow-md border-gray-200 flex flex-col rounded-3xl bg-gray-50 mb-6"
-            >
-              <div className="flex items-start flex-col gap-2">
+              <div key={index} className="flex items-start flex-col gap-2 mb-8">
                 <div className="flex justify-center items-center gap-3 ">
                   <div className="flex justify-center items-center h-[20px] w-[20px] bg-red-500 rounded-full">
-                    <svg
-                      stroke="currentColor"
-                      fill="#ffff"
-                      strokeWidth="0"
-                      viewBox="0 0 512 512"
-                      height="1em"
-                      width="1em"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="text-2xl h-[50%]"
-                    >
-                      <path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path>
-                    </svg>
+                    {selectedAnswers[item.name] || textAnswers[item.name] ? (
+                      <svg
+                        stroke="currentColor"
+                        fill="#ffff"
+                        strokeWidth="0"
+                        viewBox="0 0 512 512"
+                        height="1em"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="text-2xl h-[50%]"
+                      >
+                        <path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path>
+                      </svg>
+                    ) : (
+                      <div className="bg-gray-500 text-white rounded-full min-w-[20px] h-[20px] flex justify-center items-center">
+                        <span className="font-semibold">{index + 1}</span>
+                      </div>
+                    )}
                   </div>
-
                   <h6 className="font-semibold text-base ">{item.question}</h6>
                 </div>
 
-                
                 {item.input === "dropdown" ? (
                   <div className="w-full relative mt-4">
                     <button
-                      onClick={() => setIsOpen(!isOpen)}
+                      // onClick={() => setIsOpen(!isOpen)}
+                      onClick={() => toggleDropdown(index)}
                       className="w-full flex justify-between items-center border border-gray-300 px-[12px] py-[16px] rounded-xl bg-white shadow-sm"
                     >
                       <span>
-                        {selected || (
-                          <span className="text-sm font-bold text-gray-500">
-                            Please select one answer
-                          </span>
-                        )}
+                        {selectedAnswers[item.name] ||
+                          "Please select one answer"}
                       </span>
                       <ChevronDown className="w-4 h-4" />
                     </button>
 
-                    {isOpen && (
+                    {dropdownOpen[index] && (
                       <div className="absolute w-full bg-white border border-gray-200 rounded-md shadow-lg max-h-64 overflow-y-auto z-10 mt-1">
                         <input
                           type="text"
@@ -426,10 +481,9 @@ const AboutMe = () => {
                         {item.options.map((option, idx) => (
                           <button
                             key={idx}
-                            onClick={() => {
-                              setSelected(option);
-                              setIsOpen(false);
-                            }}
+                            onClick={() =>
+                              handleSelect(index, option, item.name)
+                            }
                             className="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm"
                           >
                             {option}
@@ -442,15 +496,16 @@ const AboutMe = () => {
                   <textarea
                     cols="30"
                     rows="5"
-                    onChange={(e) => setTextAnswer(e.target.value)}
+                    value={textAnswers[item.name] || ""}
+                    onChange={(e) =>
+                      handleTextChange(item.name, e.target.value)
+                    }
                     className="w-full mt-4 p-3 border border-gray-300 rounded-xl"
-                    placeholder="Type your answer here..."
                   ></textarea>
                 ) : null}
               </div>
-            </div>
           ))}
-          
+          </div>
         </div>
 
         {/* right left btn */}
@@ -458,14 +513,14 @@ const AboutMe = () => {
           <div className="flex gap-3">
             <button
               onClick={goPrevious}
-              className="bg-red-500 rounded-full text-white h-[44px] w-[44px] flex justify-center items-center"
+              className="rounded-full bg-[#f33552] hover:bg-red-500 text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
             >
               <svg
                 stroke="currentColor"
                 fill="none"
                 strokeWidth="0"
                 viewBox="0 0 24 24"
-                className="pagination-icon"
+                className="pagination-icon text-[20px]"
                 height="1em"
                 width="1em"
                 xmlns="http://www.w3.org/2000/svg"
@@ -479,14 +534,14 @@ const AboutMe = () => {
 
             <button
               onClick={goNext}
-              className="bg-red-500 rounded-full text-white h-[44px] w-[44px] flex justify-center items-center"
+              className="rounded-full bg-[#f33552] hover:bg-red-500 text-white h-[45px] w-[45px] flex justify-center items-center"
             >
               <svg
                 stroke="currentColor"
                 fill="none"
                 strokeWidth="0"
                 viewBox="0 0 24 24"
-                className="pagination-icon"
+                className="pagination-icon text-[20px]"
                 height="1em"
                 width="1em"
                 xmlns="http://www.w3.org/2000/svg"

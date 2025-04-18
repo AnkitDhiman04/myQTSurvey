@@ -16,6 +16,7 @@ export default function RootLayout({ children }) {
   const forfaqpage = pathname === "/account";
   const forearn = pathname === "/earn";
   const forgeneral = pathname === "/general";
+  const forwelcome = pathname === "/welcome-page";
 
   return (
     <html lang="en">
@@ -26,12 +27,12 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {/* Header */}
-        {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn&&!forgeneral) && <Header />} 
+        {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn&&!forgeneral&&!forwelcome) && <Header />} 
 
         {children}
 
         {/* Footer  */}
-        {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn&&!forgeneral) && <Footer />} 
+        {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn&&!forgeneral&&!forwelcome) && <Footer />} 
       </body>
     </html>
   );

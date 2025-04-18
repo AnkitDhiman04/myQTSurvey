@@ -11,7 +11,6 @@ export default function SupportHeader() {
         {/* Top left logo and Support */}
         <div className="flex items-center space-x-2 text-white">
           <img src="/images/SupportLogo.svg" className="w-[150px] h-[41.59px]" />
-          
         </div>
 
         {/* Content */}
