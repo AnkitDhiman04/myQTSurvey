@@ -115,44 +115,9 @@ export default function RewardPage() {
   };
 
 
-  // useEffect(() => {
-  //   const trimmed = searchValue.trim().toLowerCase();
-
-  //   if (!rewards || rewards.length === 0) return;
-
-  //   let updated = rewards;
-
-  //   // Search filter
-  //   if (trimmed) {
-  //     updated = updated.filter((item) =>
-  //       item.name.toLowerCase().includes(trimmed)
-  //     );
-  //   }
-
-
-  // const min = Number(priceRange.min) || 0;
-  // const max = Number(priceRange.max) || 1000;
-
-
-  //   // Price range filter
-  //   if (min !== 0 || max !== 1000) {
-  //     updated = updated.filter((item) => {
-  //       const itemRange = Number(item.range); // convert to number for safety
-  //       return itemRange >= min && itemRange <= max;
-  //     });
-  //   }
-
-  //   console.log(updated);
-
-
-  //   setFilteredRewards(updated);
-  //   setCurrentPage(1); 
-  // }, [searchValue, priceRange,rewards]);
-
 
   const handleApplyFilters = (min, max) => {
     setPriceRange({ min, max });
-    // console.log("Filter Applied: ", min, max);
   };
 
 

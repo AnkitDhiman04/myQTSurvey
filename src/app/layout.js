@@ -6,6 +6,9 @@ import Header from "../Components/navbar/navbar.js";
 import Footer from "../Components/footer/footer";
 import { usePathname } from 'next/navigation';
 
+import { Provider } from "react-redux";
+import {store} from "../lib/store"
+
 export default function RootLayout({ children }) {
 
   const pathname = usePathname();
@@ -18,6 +21,7 @@ export default function RootLayout({ children }) {
   const forgeneral = pathname === "/general";
   const forwelcome = pathname === "/welcome-page";
 
+
   return (
     <html lang="en">
       <head>
@@ -27,12 +31,15 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {/* Header */}
+        <Provider store={store}>
         {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn&&!forgeneral&&!forwelcome) && <Header />} 
 
-        {children}
+        
+          {children}
 
         {/* Footer  */}
         {(!forLg&&!forSu&&!forCnt&&!forfaq&&!forfaqpage&&!forearn&&!forgeneral&&!forwelcome) && <Footer />} 
+        </Provider>
       </body>
     </html>
   );

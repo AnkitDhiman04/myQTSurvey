@@ -7,13 +7,17 @@ import { usePathname } from "next/navigation";
 import { MdAssignment, MdShoppingCart } from "react-icons/md";
 import Image from "next/image";
 import HeaderSidebar from "../commonComponents/headerSidebar";
+import { useSelector } from 'react-redux';
+
 
 export default function Header() {
+
   const pathname = usePathname();
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
+  const { isAuthenticated } = useSelector((state) => state.user);
 
-  const isAuthenticated = true;
+  // const isAuthenticated = true;
   // const isAuthenticated = false;
 
   return (
