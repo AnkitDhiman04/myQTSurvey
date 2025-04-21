@@ -9,31 +9,25 @@ import { useState } from 'react';
 export default function SignupCard() {
   const dispatch = useDispatch();
   const router = useRouter();
-  const { user, isAuthenticated } = useSelector((state) => state.user);
+  const { user, isAuthenticated } = useSelector((state) => state.user); 
   const [error, setError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const email = e.target.email.value;
-    const password = e.target.password.value;
+    const email = e.target.email.value.trim();
+    const password = e.target.password.value.trim();
 
     if (!email || !password) {
       setError('Please enter both email and password.');
       return;
     }
 
-    
-    dispatch(login({  email , password}));
-    
-    if (email==="dhiaman@gmail.com" && password==="54321") {
+    if (email === "dhiaman@gmail.com" && password === "54321") {
+      dispatch(login({ email, password }));
       router.push('/offers/complete_serveys');
+    } else {
+      setError('Incorrect email or password.');
     }
-    else{
-      router.push('/login');
-      alert('Please enter correct email and password.');
-    }
-   
-    
   };
 
   return (
@@ -61,7 +55,7 @@ export default function SignupCard() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           name="email"
-          type="email"
+          type="text"
           placeholder="Email Address"
           className="w-full border rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
           style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -84,10 +78,6 @@ export default function SignupCard() {
           Continue
         </button>
       </form>
-
-      {/* {isAuthenticated && (
-        <p className="text-green-600 mt-4 text-center">Logged in as {user.name}</p>
-      )} */}
     </div>
   );
 }

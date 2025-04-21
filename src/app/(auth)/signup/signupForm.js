@@ -1,31 +1,55 @@
-"use client";
+'use client';
 
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
-
+import { useDispatch, useSelector } from 'react-redux';
+import { storeTempUser } from '../../../lib/features/auth/signupSlice'; 
+import { useRouter } from 'next/navigation';
 
 export default function SignupForm() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [agree, setAgree] = useState(false);
+  // const [error, setError] = useState('');
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  const { user, isAuthenticated, loading } = useSelector((state) => state.newUser);
+  
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+  
+    // if (!email || !password) {
+    //   setError('Please fill in both email and password');
+    //   return;
+    // }
+  
+    // Store to Redux
+    dispatch(storeTempUser({ email, password }));
+  
+    // Optionally persist it
+    sessionStorage.setItem('tempSignup', JSON.stringify({ email, password }));
+  
+    // Redirect to welcome page
+    router.push('/welcome');
+  };
+  
 
   return (
     <div className="max-w-md mx-auto bg-white rounded-2xl px-[20px] py-[24px]">
-
       <h2 className="text-xl font-semibold text-center mb-4">Sign up and earn</h2>
 
       <div className="space-y-3 mb-4">
-        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
+        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{ borderColor: "rgb(234, 234, 234)" }}>
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
-          <span className="mx-auto text-sm font-medium">
-            Sign up with Google
-          </span>
+          <span className="mx-auto text-sm font-medium">Sign up with Google</span>
         </button>
 
-        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{borderColor:"rgb(234, 234, 234)"}}>
+        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{ borderColor: "rgb(234, 234, 234)" }}>
           <Image src="/images/facebook.png" alt="Facebook" width={20} height={20} />
-          <span className="mx-auto text-sm font-medium">
-            Sign up with Facebook
-          </span>
+          <span className="mx-auto text-sm font-medium">Sign up with Facebook</span>
         </button>
       </div>
 
@@ -35,30 +59,36 @@ export default function SignupForm() {
         <div className="flex-grow h-px bg-gray-200" />
       </div>
 
-      <form className="space-y-4">
+      <form className="space-y-4" onSubmit={handleSubmit}>
         <input
+          name="email"
           type="email"
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="Email Address"
           className="w-full border rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
-          style={{borderColor:"rgb(234, 234, 234)"}}
+          style={{ borderColor: "rgb(234, 234, 234)" }}
         />
         <input
+          name="password"
           type="password"
+          onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
           className="w-full border rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
-          style={{borderColor:"rgb(234, 234, 234)"}}
+          style={{ borderColor: "rgb(234, 234, 234)" }}
         />
+
+        {/* {error && <p className="text-sm text-center text-red-600">{error}</p>} */}
+        {/* {signupError && <p className="text-sm text-center text-red-600">{signupError}</p>} */}
 
         <button
           type="submit"
-          disabled={!agree}
+          disabled={!agree || loading}
           className="w-full text-white font-semibold py-2 rounded-full transition"
-          style={{ backgroundColor: "rgb(236, 42, 77)" }}
+          style={{ backgroundColor: loading ? "#ccc" : "rgb(236, 42, 77)" }}
         >
-          Create account
+          {loading ? 'Creating account...' : 'Create account'}
         </button>
 
-        {/* Checkbox + Agreement Text */}
         <label className="flex items-start space-x-2 text-xs text-gray-500">
           <input
             type="checkbox"
@@ -66,16 +96,10 @@ export default function SignupForm() {
             onChange={() => setAgree(!agree)}
             className="mt-1"
           />
-         <span className="text-[#5c5d5d] text-xs font-medium">
+          <span className="text-[#5c5d5d] text-xs font-medium">
             By signing up, you are agreeing to our{" "}
-            <Link href="/privacy" className="underline underline-offset-2">
-              Privacy Policy
-            </Link>{" "}
-            and{" "}
-            <Link href="/terms" className="underline underline-offset-2">
-              Terms of Services
-            </Link>
-            .
+            <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link> and{" "}
+            <Link href="/terms" className="underline underline-offset-2">Terms of Services</Link>.
           </span>
         </label>
       </form>

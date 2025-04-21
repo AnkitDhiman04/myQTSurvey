@@ -1,22 +1,56 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { completeSignup } from '../../../lib/features/auth/signupSlice'; 
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/navigation';
 
 export default function WelcomePage() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [error, setError] = useState('');
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const { loading,isAuthenticated } = useSelector((state) => state.newUser);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("First Name:", firstName);
-    console.log("Last Name:", lastName);
+
+    if (!firstName || !lastName) {
+      setError("Please enter your name.");
+      return;
+    }
+
+    
+    const temp = JSON.parse(sessionStorage.getItem('tempSignup'));
+
+    if (!temp?.email || !temp?.password) {
+      setError("Session expired. Please start over.");
+      router.push('/signup');
+      return;
+    }
+
+  
+    dispatch(completeSignup({
+      email: temp.email,
+      password: temp.password,
+      firstName,
+      lastName
+    }));
+
+   
+    sessionStorage.removeItem('tempSignup');
   };
 
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push('/login');
+    }
+  }, [isAuthenticated]);
+
   return (
-    <>
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pink-600 via-red-500 to-yellow-500">
       <div className="text-center">
-      
         <h1 className="text-white text-3xl md:text-4xl font-bold mb-8">Welcome to GrabPoints!</h1>
         <form
           onSubmit={handleSubmit}
@@ -44,15 +78,19 @@ export default function WelcomePage() {
               onChange={(e) => setLastName(e.target.value)}
             />
           </div>
+
+          {error && <p className="text-red-600 text-sm mb-2">{error}</p>}
+          {/* {signupError && <p className="text-red-600 text-sm mb-2">{signupError}</p>} */}
+
           <button
             type="submit"
             className="w-full mt-5 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 rounded-full transition duration-200"
+            disabled={loading}
           >
-            Continue
+            {loading ? "Submitting..." : "Continue"}
           </button>
         </form>
       </div>
     </div>
-    </>
   );
 }

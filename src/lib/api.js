@@ -1,21 +1,51 @@
 import axios from 'axios';
 
-const API_URL = 'https://....';
+const USER_API_URL = 'https://dummyjson.com';
 
-export async function loginUser() {
+// Login user
+export async function loginUser({ username, password }) {
   try {
-    const response = await axios.post(`${API_URL}/login`);
-    return response.data;  
+    const response = await axios.post(`${USER_API_URL}/user/login`, {
+      username,
+      password,
+    });
+    return response.data;
   } catch (error) {
     throw new Error(error.response?.data?.message || 'Login failed');
   }
 }
 
-export async function signUpUser() {
+// Sign up user
+export async function signUpUser({ firstName, lastName, email, password }) {
   try {
-    const response = await axios.post(`${API_URL}/signup`);
-    return response.data;  
+    const response = await axios.post(`${USER_API_URL}/users/add`, {
+      firstName,
+      lastName,
+      email,
+      password,
+    });
+    return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || 'SignUp failed');
+    throw new Error(error.response?.data?.message || 'Sign Up failed');
+  }
+}
+
+// Get all users
+export async function allUsers() {
+  try {
+    const response = await axios.get(`${USER_API_URL}/users`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || 'Fetching users failed');
+  }
+}
+
+// Get a single user (by ID)
+export async function singleUser(id) {
+  try {
+    const response = await axios.get(`${USER_API_URL}/user/${id}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || 'Fetching user failed');
   }
 }
