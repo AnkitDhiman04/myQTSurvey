@@ -1,36 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import FAQ from "../../Components/commonComponents/FaqSection";
 import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
 import FilterModal from "@/Components/homeSection/RewardSection/FilterModal";
 
 const rewards = [
-  { name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
+  { id: "1", name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
   {
+    id: "2",
     name: "Amazon Pay India",
     img: "/images/amazon.jpg",
     range: "₹400 – ₹10,000",
   },
-  { name: "Flipkart", img: "/images/flipkart.jpg", range: "₹400 – ₹10,000" },
+  { id: "3", name: "Flipkart", img: "/images/flipkart.jpg", range: "₹400 – ₹10,000" },
   {
+    id: "4",
     name: "Amazon Shopping Voucher",
     img: "/images/amazon-voucher.jpg",
     range: "₹400 – ₹10,000",
   },
-  { name: "Myntra", img: "/images/myntra.webp", range: "₹400 – ₹10,000" },
+  { id: "5", name: "Myntra", img: "/images/myntra.webp", range: "₹400 – ₹10,000" },
   {
+    id: "6",
     name: "Google Play IN",
     img: "/images/playStore.webp",
     range: "₹400 – ₹5,000",
   },
-  { name: "Zepto", img: "/images/zepto.webp", range: "₹400 – ₹10,000" },
+  { id: "7", name: "Zepto", img: "/images/zepto.webp", range: "₹400 – ₹10,000" },
   {
+    id: "8",
     name: "BookMyShow",
     img: "/images/bookmyshow.webp",
     range: "₹300 – ₹1,000",
   },
+  { id: "9", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "10", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "11", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "12", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "13", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "14", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "15", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "16", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "17", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "18", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "19", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  { id: "20", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
 ];
+
+
 
 const faqData = [
   {
@@ -68,29 +86,97 @@ const faqData = [
 export default function RewardPage() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 200 });
+
+
   const [searchValue, setSearchValue] = useState("");
+  const [filteredRewards, setFilteredRewards] = useState(rewards);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 9;
+
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentRewards = filteredRewards.slice(indexOfFirstItem, indexOfLastItem);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (searchValue.trim() !== "") {
-      onSearch(searchValue);
+    const trimmed = searchValue.trim();
+
+    if (trimmed === "") {
+      setFilteredRewards(rewards);
+    } else {
+      const filtered = rewards.filter((item) =>
+        item.name.toLowerCase().includes(trimmed.toLowerCase())
+      );
+      setFilteredRewards(filtered);
     }
+
+    setCurrentPage(1);
   };
+
+
+  // useEffect(() => {
+  //   const trimmed = searchValue.trim().toLowerCase();
+
+  //   if (!rewards || rewards.length === 0) return;
+
+  //   let updated = rewards;
+
+  //   // Search filter
+  //   if (trimmed) {
+  //     updated = updated.filter((item) =>
+  //       item.name.toLowerCase().includes(trimmed)
+  //     );
+  //   }
+
+
+  // const min = Number(priceRange.min) || 0;
+  // const max = Number(priceRange.max) || 1000;
+
+
+  //   // Price range filter
+  //   if (min !== 0 || max !== 1000) {
+  //     updated = updated.filter((item) => {
+  //       const itemRange = Number(item.range); // convert to number for safety
+  //       return itemRange >= min && itemRange <= max;
+  //     });
+  //   }
+
+  //   console.log(updated);
+
+
+  //   setFilteredRewards(updated);
+  //   setCurrentPage(1); 
+  // }, [searchValue, priceRange,rewards]);
+
+
+  const handleApplyFilters = (min, max) => {
+    setPriceRange({ min, max });
+    // console.log("Filter Applied: ", min, max);
+  };
+
 
   const handleToggle = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
-  const getTransform = (score) => {
-    if (score === 0) return "translateX(-10%)";
-    if (score >= 100) return "translateX(-60%)";
 
-    // b/w -10% and -60%
-    const min = -10;
-    const max = -60;
-    const transformValue = min + (score / 100) * (max - min);
-    return `translateX(${transformValue}%)`;
+
+
+  const totalPages = Math.ceil(filteredRewards.length / itemsPerPage);
+
+  const handleNext = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
   };
+
+  const handlePrev = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
 
   const user = true;
 
@@ -240,6 +326,7 @@ export default function RewardPage() {
                 tabIndex={0}
                 style={{ transform: "none" }}
               >
+
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -252,6 +339,7 @@ export default function RewardPage() {
                   />
                 </svg>
               </button>
+              <FilterModal show={showModal} onClose={() => setShowModal(false)} onApply={handleApplyFilters} />
             </div>
           </div>
           <div className="w-full p-[3px] sm:block md:hidden bg-gray-100 flex items-center rounded-xl border border-gray-200">
@@ -288,9 +376,10 @@ export default function RewardPage() {
           </div>
           <div className="flex gap-3 flex-wrap justify-center md:justify-start">
             <div className="w-full max-w-[1400px] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 my-[10px]">
-              {rewards.map((item, idx) => (
+              {currentRewards.map((item, idx) => (
                 <RewardCard
                   key={idx}
+                  id={item.id}
                   img={item.img}
                   name={item.name}
                   range={item.range}
@@ -303,23 +392,28 @@ export default function RewardPage() {
         {/* third section right and left button */}
         <div className="flex justify-end gap-3 items-center pt-5">
           <button
-            className="w-[44px] h-[44px] rounded-full flex justify-center items-center disabled"
-            style={{ backgroundColor: "rgb(234, 235, 237)" }}
+            className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
+            onClick={handlePrev}
+            disabled={currentPage === 1}
+            style={{ backgroundColor: currentPage === 1 ? "rgb(234, 235, 237)" : "#f33552" }}
           >
             <img
               src="/images/leftArrow.svg"
-              className="w-[20] h-[20]"
-              style={{ color: "rgb(188, 195, 200)" }}
+              className="w-[20px] h-[20px]"
+              style={{ opacity: currentPage === 1 ? 0.4 : 1 }}
             />
           </button>
+
           <button
-            className="w-[44px] h-[44px] rounded-full flex justify-center items-center disabled"
-            style={{ backgroundColor: "rgb(243, 53, 82)" }}
+            className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
+            onClick={handleNext}
+            disabled={currentPage === totalPages}
+            style={{ backgroundColor: currentPage === totalPages ? "rgb(234, 235, 237)" : "#f33552" }}
           >
             <img
               src="/images/rightArrow.svg"
-              className="w-[20] h-[20]"
-              style={{ color: "rgb(188, 195, 200)" }}
+              className="w-[20px] h-[20px]"
+              style={{ opacity: currentPage === totalPages ? 0.4 : 1 }}
             />
           </button>
         </div>
