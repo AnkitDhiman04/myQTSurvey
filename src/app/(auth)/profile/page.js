@@ -4,6 +4,7 @@ import Image from "next/image";
 import React from "react";
 import { useState } from "react";
 import Link from "next/link";
+import { useSelector } from 'react-redux';
 
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("Profile");
@@ -16,6 +17,15 @@ const Profile = () => {
     surveyInvite: false,
   });
   const [copied, setCopied] = useState(false);
+  const { user } = useSelector((state) => state.LoadUser);
+  
+  if (user) {
+    const { firstName, email, age } = user;
+    console.log(firstName);   
+    console.log(email);  
+    console.log(age);    
+  }
+
   
   const number = "39375231";
 
@@ -62,11 +72,11 @@ const Profile = () => {
   const handleToggle = (key) => {
     setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
 
-    // Wait 5 seconds, then show the message
+    
     setTimeout(() => {
       setShowSuccessMessage(true);
 
-      // Then hide it after 5 more seconds
+      
       setTimeout(() => {
         setShowSuccessMessage(false);
       }, 3000);

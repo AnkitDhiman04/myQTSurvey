@@ -1,22 +1,34 @@
-import axios from 'axios';
+import axios from "axios";
+import cookies from "js-cookie";
+import { getCookie } from "./cookieUtils";
 
-const USER_API_URL = 'https://dummyjson.com';
+const USER_API_URL = "https://dummyjson.com";
 
 // Login user
-export async function loginUser({ username, password }) {
+export async function login({ username, password }) {
   try {
-    const response = await axios.post(`${USER_API_URL}/user/login`, {
-      username,
-      password,
-    });
-    return response.data;
+    const response = await axios.post(
+      "https://dummyjson.com/user/login",
+      {
+        username,
+        password,
+      },
+      {
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+
+    const { token,...user } = response.data;
+    // const token = user.accessToken;
+    // cookies.set("access_token", token, { expires: 7 });
+    return { token, user };
   } catch (error) {
-    throw new Error(error.response?.data?.message || 'Login failed');
+    throw new Error(error.response?.data?.message || "Login failed");
   }
 }
 
 // Sign up user
-export async function signUpUser({ firstName, lastName, email, password }) {
+export async function signup({ firstName, lastName, email, password }) {
   try {
     const response = await axios.post(`${USER_API_URL}/users/add`, {
       firstName,
@@ -24,9 +36,22 @@ export async function signUpUser({ firstName, lastName, email, password }) {
       email,
       password,
     });
-    return response.data;
+
+    const user = response.data;
+    console.log(user);
+
+    // const token = user.accessToken;
+
+    if (!token) {
+      throw new Error("Token not received");
+    }
+
+    // localStorage.setItem("token", token);
+
+    return { token, user };
   } catch (error) {
-    throw new Error(error.response?.data?.message || 'Sign Up failed');
+    console.error("Signup error:", error);
+    throw new Error(error.response?.data?.message || "Sign Up failed");
   }
 }
 
@@ -36,16 +61,38 @@ export async function allUsers() {
     const response = await axios.get(`${USER_API_URL}/users`);
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || 'Fetching users failed');
+    throw new Error(error.response?.data?.message || "Fetching users failed");
   }
 }
 
-// Get a single user (by ID)
-export async function singleUser(id) {
+
+// load user
+export async function loadUser() {
   try {
-    const response = await axios.get(`${USER_API_URL}/user/${id}`);
-    return response.data;
+    const token = cookies.get('access_token');
+    
+    
+    if (!token) throw new Error('Token not found');
+
+    const response = await axios.get('https://dummyjson.com/auth/me', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    const user = response.data;
+
+    
+    return { token, user };
   } catch (error) {
-    throw new Error(error.response?.data?.message || 'Fetching user failed');
+    console.error(error);  
+    throw new Error('LoadUser Request failed');
   }
+}
+
+// logout
+function logout() {
+  localStorage.removeItem("token");
+
+  // window.location.href = '/login';
 }

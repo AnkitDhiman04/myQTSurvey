@@ -1,48 +1,70 @@
 "use client";
 
-import { useDispatch, useSelector } from 'react-redux';
-import { login } from '../../../lib/features/auth/loginAndLogoutSlice';
-import { useRouter } from 'next/navigation';
+import { useDispatch, useSelector } from "react-redux";
+import {
+  login,
+  clearError,
+} from "../../../lib/features/auth/loginAndLogoutSlice";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useState } from 'react';
+import { useEffect } from "react";
 
-export default function SignupCard() {
+export default function LoginCard() {
   const dispatch = useDispatch();
   const router = useRouter();
-  const { user, isAuthenticated } = useSelector((state) => state.user); 
-  const [error, setError] = useState('');
+  const { isAuthenticated, error: loginError } = useSelector((state) => state.user);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const email = e.target.email.value.trim();
+    const username = e.target.username.value.trim();
     const password = e.target.password.value.trim();
-
-    if (!email || !password) {
-      setError('Please enter both email and password.');
+  
+    if (!username || !password) {
+      alert("Please enter both username and password.");
       return;
     }
-
-    if (email === "dhiaman@gmail.com" && password === "54321") {
-      dispatch(login({ email, password }));
-      router.push('/offers/complete_serveys');
-    } else {
-      setError('Incorrect email or password.');
-    }
+  
+    dispatch(login({ username, password }))
+      
   };
+  
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(clearError());
+      router.push("/offers/complete_serveys");
+    }
+  }, [isAuthenticated, router]);
+
 
   return (
     <div className="max-w-md w-[360px] p-4 mx-auto bg-white rounded-3xl z-[1]">
       <h2 className="text-2xl font-semibold text-center mb-4">Welcome back!</h2>
 
       <div className="space-y-3 mb-4">
-        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{ borderColor: "rgb(234, 234, 234)" }}>
+        <button
+          className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50"
+          style={{ borderColor: "rgb(234, 234, 234)" }}
+        >
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
-          <span className="mx-auto text-sm font-medium">Sign up with Google</span>
+          <span className="mx-auto text-sm font-medium">
+            Sign up with Google
+          </span>
         </button>
 
-        <button className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50" style={{ borderColor: "rgb(234, 234, 234)" }}>
-          <Image src="/images/facebook.png" alt="Facebook" width={20} height={20} />
-          <span className="mx-auto text-sm font-medium">Sign up with Facebook</span>
+        <button
+          className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50"
+          style={{ borderColor: "rgb(234, 234, 234)" }}
+        >
+          <Image
+            src="/images/facebook.png"
+            alt="Facebook"
+            width={20}
+            height={20}
+          />
+          <span className="mx-auto text-sm font-medium">
+            Sign up with Facebook
+          </span>
         </button>
       </div>
 
@@ -54,7 +76,7 @@ export default function SignupCard() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
-          name="email"
+           name="username"
           type="text"
           placeholder="Email Address"
           className="w-full border rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
@@ -68,11 +90,13 @@ export default function SignupCard() {
           style={{ borderColor: "rgb(234, 234, 234)" }}
         />
 
-        {error && <p className="text-sm text-center text-red-600">{error}</p>}
+        {loginError && (
+          <p className="text-sm text-center text-red-600">{loginError}</p>
+        )}
 
         <button
           type="submit"
-          className="w-full text-white font-semibold py-3 mt-5 rounded-full transition"
+          className="w-full text-white font-semibold py-3 mt-5 rounded-full transition cursor-pointer"
           style={{ backgroundColor: "rgb(236, 42, 77)" }}
         >
           Continue

@@ -15,10 +15,8 @@ export default function Header() {
   const pathname = usePathname();
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
-  const { user, isAuthenticated } = useSelector((state) => state.user);
-
-  // const isAuthenticated = true;
-  // const isAuthenticated = false;
+  const { user, isAuthenticated } = useSelector((state) => state.LoadUser);
+  
 
   return (
     <>

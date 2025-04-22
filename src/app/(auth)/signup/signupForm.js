@@ -11,28 +11,23 @@ export default function SignupForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [agree, setAgree] = useState(false);
-  // const [error, setError] = useState('');
   const dispatch = useDispatch();
   const router = useRouter();
 
-  const { user, isAuthenticated, loading } = useSelector((state) => state.newUser);
+    const { loading } = useSelector((state) => state.newUser);
   
 
   const handleSubmit = (e) => {
     e.preventDefault();
-  
-    // if (!email || !password) {
-    //   setError('Please fill in both email and password');
-    //   return;
-    // }
-  
-    // Store to Redux
+    
+    
     dispatch(storeTempUser({ email, password }));
+  console.log(email,password);
   
-    // Optionally persist it
+   
     sessionStorage.setItem('tempSignup', JSON.stringify({ email, password }));
   
-    // Redirect to welcome page
+   
     router.push('/welcome');
   };
   

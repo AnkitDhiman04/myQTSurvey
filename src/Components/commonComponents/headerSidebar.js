@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,12 +7,27 @@ const headerSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
 
+  useEffect(() => {
+    const handleBodyClick = (e) => {
+      
+      if (!e.target.closest('.sidebar') && !e.target.closest('.sidebar-toggle')) {
+        setIsOpen(false);
+      }
+    };
+
+    document.body.addEventListener('click', handleBodyClick);
+
+   
+    return () => {
+      document.body.removeEventListener('click', handleBodyClick);
+    };
+  }, []);
 
   return (
     <>
       <button
         onClick={() => {
-          setIsOpen(!isOpen); // Toggle sidebar state
+          setIsOpen(!isOpen); 
         }}
         data-drawer-target="sidebar-multi-level-sidebar"
         data-drawer-toggle="sidebar-multi-level-sidebar"

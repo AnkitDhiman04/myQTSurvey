@@ -20,6 +20,7 @@ export default function WelcomePage() {
       setError("Please enter your name.");
       return;
     }
+    console.log(firstName,lastName);
 
     
     const temp = JSON.parse(sessionStorage.getItem('tempSignup'));
@@ -30,23 +31,29 @@ export default function WelcomePage() {
       return;
     }
 
-  
-    dispatch(completeSignup({
-      email: temp.email,
-      password: temp.password,
-      firstName,
-      lastName
-    }));
+    try {
+     
+      dispatch(completeSignup({
+        email: temp.email,
+        password: temp.password,
+        firstName,
+        lastName
+      }));
+      
+      sessionStorage.removeItem('tempSignup');
 
-   
-    sessionStorage.removeItem('tempSignup');
+      router.push('/login');
+    } catch (err) {
+      setError("Something went wrong. Please try again.");
+    }
   };
 
   useEffect(() => {
+ 
     if (isAuthenticated) {
-      router.push('/login');
+      router.push('/offers/complete_serveys');
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pink-600 via-red-500 to-yellow-500">
