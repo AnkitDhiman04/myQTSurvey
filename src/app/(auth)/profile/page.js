@@ -19,13 +19,6 @@ const Profile = () => {
   const [copied, setCopied] = useState(false);
   const { user } = useSelector((state) => state.LoadUser);
   
-  if (user) {
-    const { firstName, email, age } = user;
-    console.log(firstName);   
-    console.log(email);  
-    console.log(age);    
-  }
-
   
   const number = "39375231";
 

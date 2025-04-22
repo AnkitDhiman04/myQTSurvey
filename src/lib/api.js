@@ -92,7 +92,7 @@ export async function loadUser() {
 
 // logout
 function logout() {
-  localStorage.removeItem("token");
+  
 
-  // window.location.href = '/login';
+  
 }

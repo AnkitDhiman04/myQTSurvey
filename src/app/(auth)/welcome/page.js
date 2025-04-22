@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { completeSignup } from '../../../lib/features/auth/signupSlice'; 
+import { completeSignup } from '../../../lib/reducers/auth/signupSlice'; 
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 

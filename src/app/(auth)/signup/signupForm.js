@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from 'react-redux';
-import { storeTempUser } from '../../../lib/features/auth/signupSlice'; 
+import { storeTempUser } from '../../../lib/reducers/auth/signupSlice'; 
 import { useRouter } from 'next/navigation';
 
 export default function SignupForm() {

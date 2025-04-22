@@ -2,9 +2,12 @@ import React, { useEffect } from "react";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useSelector } from 'react-redux';
 
 const headerSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
+
+  const { user } = useSelector((state) => state.LoadUser);
 
 
   useEffect(() => {
@@ -71,7 +74,7 @@ const headerSidebar = () => {
                   height={32}
                   className={`rounded-lg md:w-[32px] xl:w-[32px]`}
                 />
-                <span className="text-base font-bold">Hi, Ankit!</span>
+                <span className="text-base font-bold">Hi, {user.firstName}!</span>
               </div>
               <div className="flex flex-col">
                 <span className="text-[10px] font-bold">USER ID</span>
@@ -84,7 +87,7 @@ const headerSidebar = () => {
           <ul className="space-y-2 font-medium">
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen); 
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}

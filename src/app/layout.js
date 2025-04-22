@@ -9,7 +9,7 @@ import { Provider } from "react-redux";
 import { store } from "../lib/store";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { loadUserThunk } from "../lib/features/auth/loadUserSlice";
+import { loadUserThunk } from "../lib/reducers/auth/loadUserSlice";
 import AppInitializer from "./AppInitializer";
 
 export default function RootLayout({ children }) {

@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { login as loginApi } from '../../../lib/api'; 
+import { login as loginApi } from '../../api'; 
 import Cookies from 'js-cookie';
 
 

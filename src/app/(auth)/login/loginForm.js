@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   login,
   clearError,
-} from "../../../lib/features/auth/loginAndLogoutSlice";
+} from "../../../lib/reducers/auth/loginAndLogoutSlice";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";

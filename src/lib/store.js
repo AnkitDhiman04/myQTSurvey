@@ -1,8 +1,8 @@
 // redux/store.js
 import { configureStore } from '@reduxjs/toolkit';
-import loginAndLogoutSlice from "../lib/features/auth/loginAndLogoutSlice"
-import signupSlice from "../lib/features/auth/signupSlice"
-import loadUserSlice from "../lib/features/auth/loadUserSlice"
+import loginAndLogoutSlice from "./reducers/auth/loginAndLogoutSlice"
+import signupSlice from "./reducers/auth/signupSlice"
+import loadUserSlice from "./reducers/auth/loadUserSlice"
 
 export const store = configureStore({
   reducer: {
