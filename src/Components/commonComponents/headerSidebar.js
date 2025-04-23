@@ -2,35 +2,48 @@ import React, { useEffect } from "react";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
+import cookies from "js-cookie";
+import { loadUserThunk } from "../../lib/reducers/auth/loadUserSlice";
 
 const headerSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
   const { user } = useSelector((state) => state.LoadUser);
 
+  const logoutUser = () => {
+    cookies.remove("access_token");
+
+    router.push("/");
+
+    dispatch(loadUserThunk());
+  };
 
   useEffect(() => {
     const handleBodyClick = (e) => {
-      
-      if (!e.target.closest('.sidebar') && !e.target.closest('.sidebar-toggle')) {
+      if (
+        !e.target.closest(".sidebar") &&
+        !e.target.closest(".sidebar-toggle")
+      ) {
         setIsOpen(false);
       }
     };
 
-    document.body.addEventListener('click', handleBodyClick);
+    document.body.addEventListener("click", handleBodyClick);
 
-   
     return () => {
-      document.body.removeEventListener('click', handleBodyClick);
+      document.body.removeEventListener("click", handleBodyClick);
     };
-  }, []);
+  }, [dispatch]);
 
   return (
     <>
       <button
         onClick={() => {
-          setIsOpen(!isOpen); 
+          setIsOpen(!isOpen);
         }}
         data-drawer-target="sidebar-multi-level-sidebar"
         data-drawer-toggle="sidebar-multi-level-sidebar"
@@ -74,7 +87,9 @@ const headerSidebar = () => {
                   height={32}
                   className={`rounded-lg md:w-[32px] xl:w-[32px]`}
                 />
-                <span className="text-base font-bold">Hi, {user.firstName}!</span>
+                <span className="text-base font-bold">
+                  Hi, {user.firstName}!
+                </span>
               </div>
               <div className="flex flex-col">
                 <span className="text-[10px] font-bold">USER ID</span>
@@ -87,7 +102,7 @@ const headerSidebar = () => {
           <ul className="space-y-2 font-medium">
             <li
               onClick={() => {
-                setIsOpen(!isOpen); 
+                setIsOpen(!isOpen);
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -120,7 +135,7 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen); 
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -146,7 +161,7 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen); 
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -300,14 +315,20 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen);
               }}
               className=" text-white bg-black rounded-4xl flex justify-center items-center border p-[2px] hover:bg-gray-200 hover:text-black"
               style={{ borderColor: "rgb(234, 234, 234)" }}
             >
-              <Link href="#" className="flex items-center p-2 font-bold ">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  logoutUser();
+                }}
+                className="flex items-center p-2 font-bold cursor-pointer"
+              >
                 <span className="">Sign out</span>
-              </Link>
+              </button>
             </li>
           </ul>
         </div>

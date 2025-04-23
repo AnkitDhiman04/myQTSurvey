@@ -15,7 +15,7 @@ export const loadUserThunk = createAsyncThunk(
       }
     
       const { user } = await loadUser();
-      
+       
       return { token, user };
     } catch (error) {
       return rejectWithValue(error.message);

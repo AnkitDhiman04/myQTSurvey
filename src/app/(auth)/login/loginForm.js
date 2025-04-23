@@ -8,11 +8,16 @@ import {
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";
+import cookies from 'js-cookie';
+import {loadUserThunk} from '../../../lib/reducers/auth/loadUserSlice'
+
 
 export default function LoginCard() {
   const dispatch = useDispatch();
   const router = useRouter();
   const { isAuthenticated, error: loginError } = useSelector((state) => state.user);
+  
+  
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -32,9 +37,12 @@ export default function LoginCard() {
   useEffect(() => {
     if (isAuthenticated) {
       dispatch(clearError());
+      
       router.push("/offers/complete_serveys");
+
+      dispatch(loadUserThunk())
     }
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, dispatch, router]);
 
 
   return (

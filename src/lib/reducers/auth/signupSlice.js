@@ -7,16 +7,24 @@ export const signupThunk = createAsyncThunk(
   'signup/signupThunk',
   async ({ firstName, lastName, email, password }, { rejectWithValue }) => {
     try {
+     
+      const existingToken = cookies.get('access_token');
       
+      if (existingToken) {
+        return rejectWithValue('User is already authenticated');
+      }
+      
+    
       const { user } = await signup({ firstName, lastName, email, password });
-      console.log("---->"+user);
       
-      const token = user.accessToken;
-      cookies.set('access_token', user.accessToken, { expires: 7 });
+      const token = cookies.get('access_token');
+      console.log(token);
+      
+      cookies.set('access_token', token, { expires: 7 });  
 
       return { token, user }; 
     } catch (error) {
-      return rejectWithValue(error.message); 
+      return rejectWithValue(error.message);  
     }
   }
 );

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { completeSignup } from '../../../lib/reducers/auth/signupSlice'; 
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
+import cookies from "js-cookie";
+
 
 export default function WelcomePage() {
   const [firstName, setFirstName] = useState('');
@@ -41,7 +43,7 @@ export default function WelcomePage() {
       }));
       
       sessionStorage.removeItem('tempSignup');
-
+      
       router.push('/login');
     } catch (err) {
       setError("Something went wrong. Please try again.");
@@ -51,7 +53,15 @@ export default function WelcomePage() {
   useEffect(() => {
  
     if (isAuthenticated) {
-      router.push('/offers/complete_serveys');
+      if(cookies.get("access_token")!==""){
+        
+        router.push('/offers/complete_serveys');
+      }
+      else {
+
+        router.push('/signup');
+        alert("please signup agin")
+      }
     }
   }, [isAuthenticated, router]);
 

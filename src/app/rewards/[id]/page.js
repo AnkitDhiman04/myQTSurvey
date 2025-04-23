@@ -124,6 +124,7 @@ const rewards = [
 export default function RewardDetails() {
   const { id } = useParams();
   const [reward, setReward] = useState(null);
+  
 
   useEffect(() => {
     const found = rewards.find((r) => r.id === id);

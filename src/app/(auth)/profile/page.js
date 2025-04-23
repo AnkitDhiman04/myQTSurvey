@@ -4,7 +4,9 @@ import Image from "next/image";
 import React from "react";
 import { useState } from "react";
 import Link from "next/link";
-import { useSelector } from 'react-redux';
+import { useSelector,useEffect } from 'react-redux';
+import {loadUserThunk} from '../../lib/reducers/auth/loadUserSlice'
+
 
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("Profile");

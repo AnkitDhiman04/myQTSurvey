@@ -9,13 +9,13 @@ export const login = createAsyncThunk(
   async ({ username, password }, { rejectWithValue }) => {
     try {
       const {token, user } = await loginApi({ username, password });
-      
-    
+          
       Cookies.set('token', token, {
         expires: 7,
         secure: true,
       });  
       return { token, user };
+      
     } catch (err) {
       return rejectWithValue(err.message);
     }
