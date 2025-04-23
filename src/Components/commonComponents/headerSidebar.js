@@ -108,18 +108,17 @@ const headerSidebar = () => {
 
           <p className="text-xs text-gray-500 font-bold py-2">My account</p>
           <ul className="space-y-2 font-medium">
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="/about-me"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="/about-me"
-                onClick={closeSidebar}
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black  flex justify-between items-center "
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -140,20 +139,20 @@ const headerSidebar = () => {
                   </defs>
                 </svg>
                 <span className="ms-3">About Me</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
 
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="/achievements"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="/achievements"
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black rounded-xl flex justify-between items-center "
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -167,20 +166,20 @@ const headerSidebar = () => {
                   ></path>
                 </svg>
                 <span className="ms-3">Achievements</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
 
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="#"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="#"
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black rounded-xl flex justify-between"
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -194,20 +193,20 @@ const headerSidebar = () => {
                   ></path>
                 </svg>
                 <span className="ms-3">Referrals</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
 
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="#"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="#"
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black rounded-xl flex justify-between items-center "
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -228,23 +227,23 @@ const headerSidebar = () => {
                   <path fill="none" d="M0 0h36v36H0z"></path>
                 </svg>
                 <span className="ms-3">History</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
           </ul>
 
           <p className="text-xs text-gray-500 font-bold py-2">Others</p>
           <ul className="space-y-2 font-medium">
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="/profile"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="/profile"
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black rounded-xl flex justify-between items-center"
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -258,20 +257,20 @@ const headerSidebar = () => {
                   ></path>
                 </svg>
                 <span className="ms-3">Settings</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
 
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="#"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="#"
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black rounded-xl flex justify-between items-center "
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   stroke="currentColor"
@@ -298,20 +297,20 @@ const headerSidebar = () => {
                   ></path>
                 </svg>
                 <span className="ms-3">Language</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
 
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
-                closeSidebar();
-              }}
-              className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+            <Link
+              href="#"
+              className="flex items-center border border-gray-200 p-2 hover:bg-gray-200 text-gray-950 font-bold rounded-xl dark:text-white dark:hover:bg-gray-700 group"
             >
-              <Link
-                href="#"
-                className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
+                  closeSidebar();
+                }}
+                className="text-black rounded-xl flex justify-between items-center "
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <svg
                   stroke="currentColor"
@@ -326,28 +325,29 @@ const headerSidebar = () => {
                   <path d="M623.6 316.7C593.6 290.4 554 276 512 276s-81.6 14.5-111.6 40.7C369.2 344 352 380.7 352 420v7.6c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V420c0-44.1 43.1-80 96-80s96 35.9 96 80c0 31.1-22 59.6-56.1 72.7-21.2 8.1-39.2 22.3-52.1 40.9-13.1 19-19.9 41.8-19.9 64.9V620c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8v-22.7a48.3 48.3 0 0 1 30.9-44.8c59-22.7 97.1-74.7 97.1-132.5.1-39.3-17.1-76-48.3-103.3zM472 732a40 40 0 1 0 80 0 40 40 0 1 0-80 0z"></path>
                 </svg>
                 <span className="ms-3">Support</span>
-              </Link>
-            </li>
+              </li>
+            </Link>
 
-            <li
-              onClick={() => {
-                setIsOpen(!isOpen);
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                logoutUser();
                 closeSidebar();
               }}
-              className=" text-white bg-black rounded-4xl flex justify-center items-center border p-[2px] hover:bg-gray-200 hover:text-black"
-              style={{ borderColor: "rgb(234, 234, 234)" }}
+              // className="flex items-center p-2 font-bold cursor-pointer"
+              className="w-full font-bold cursor-pointer text-white bg-black rounded-4xl flex justify-center items-center border border-gray-300 p-2 hover:bg-gray-200 hover:text-black"
             >
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  logoutUser();
+              <li
+                onClick={() => {
+                  setIsOpen(!isOpen);
                   closeSidebar();
                 }}
-                className="flex items-center p-2 font-bold cursor-pointer"
+                className=" flex justify-center items-center "
+                style={{ borderColor: "rgb(234, 234, 234)" }}
               >
                 <span className="">Sign out</span>
-              </button>
-            </li>
+              </li>
+            </button>
           </ul>
         </div>
       </aside>

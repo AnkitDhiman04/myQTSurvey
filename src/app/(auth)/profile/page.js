@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import React,{useEffect} from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import Link from "next/link";
 import { useSelector } from "react-redux";
-
 
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("Profile");
@@ -18,16 +17,45 @@ const Profile = () => {
     surveyInvite: false,
   });
   const [copied, setCopied] = useState(false);
-  
-  const { user,loading } = useSelector((state) => state.LoadUser);
 
-  // console.log(user.email);
-  
-  
+  const { user, loading } = useSelector((state) => state.LoadUser);
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    age: "",
+    gender: "",
+    address: {
+      address: "",
+      city: "",
+      country: "",
+    },
+    birthDate: "",
+  });
+
+  const [year, month, day] = formData.birthDate.split("-");
+
+  useEffect(() => {
+    if (user) {
+      setFormData((prev) => ({
+        ...prev,
+        ...user,
+      }));
+    }
+  }, [user]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   const number = "39375231";
 
   const handleCopy = () => {
-    
     if (navigator?.clipboard?.writeText) {
       navigator.clipboard
         .writeText(number)
@@ -65,15 +93,12 @@ const Profile = () => {
 
   const tabs = ["Profile", "Wallets", "Notifications"];
 
-
   const handleToggle = (key) => {
     setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
 
-    
     setTimeout(() => {
       setShowSuccessMessage(true);
 
-      
       setTimeout(() => {
         setShowSuccessMessage(false);
       }, 3000);
@@ -82,7 +107,6 @@ const Profile = () => {
 
   return (
     <>
-    
       <div className="w-full max-w-[640px] mx-auto pt-25 pb-10">
         <div className="flex flex-row justify-between mb-15">
           <div className="flex flex-col">
@@ -134,7 +158,8 @@ const Profile = () => {
                     type="email"
                     className="w-full p-2 border rounded-lg border-gray-300"
                     defaultValue="example@gmail.com"
-                    // value={user.email}
+                    value={formData.email}
+                    onChange={handleChange}
                     disabled
                   />
 
@@ -147,8 +172,9 @@ const Profile = () => {
                         type="text"
                         className="w-full p-2 border rounded-lg border-gray-300"
                         defaultValue="temp"
-                        // value={user.firstName}
-                        />
+                        value={formData.firstName}
+                        onChange={handleChange}
+                      />
                     </div>
                     <div>
                       <label className="block mb-2 text-xs font-bold text-gray-500">
@@ -158,7 +184,8 @@ const Profile = () => {
                         type="text"
                         className="w-full p-2 border rounded-lg border-gray-300"
                         defaultValue="temp"
-                        // value={user.lastName}
+                        value={formData.lastName}
+                        onChange={handleChange}
                       />
                     </div>
                   </div>
@@ -167,11 +194,16 @@ const Profile = () => {
                     <label className="block mb-2 text-xs font-bold text-gray-500">
                       Gender
                     </label>
-                    <select className="w-full p-2 border rounded-lg border-gray-300">
+                    <select
+                      name="gender"
+                      value={formData.gender}
+                      onChange={handleChange}
+                      className="w-full p-2 border rounded-lg border-gray-300"
+                    >
                       <option value="">Select Gender</option>
-                      <option>Male</option>
-                      <option>Female</option>
-                      <option>Other</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
 
@@ -179,47 +211,119 @@ const Profile = () => {
                     <label className="block mb-2 text-xs font-bold text-gray-500">
                       Birthday
                     </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      <select className="p-2 border rounded-lg border-gray-300">
-                        <option disabled>Month</option>
-                        {[
-                          "January",
-                          "February",
-                          "March",
-                          "April",
-                          "May",
-                          "June",
-                          "July",
-                          "August",
-                          "September",
-                          "October",
-                          "November",
-                          "December",
-                        ].map((month, index) => (
-                          <option key={index} value={month}>
-                            {month}
+                    <div className="grid grid-cols-1 gap-2">
+                      <div className="grid grid-cols-3 gap-2">
+                        {/* Month */}
+                        <select
+                          className="p-2 border rounded-lg border-gray-300"
+                          value={
+                            formData.birthDate
+                              ? formData.birthDate.split("-")[1]
+                              : ""
+                          }
+                          onChange={(e) => {
+                            const [y, , d] = formData.birthDate?.split("-") || [
+                              "",
+                              "",
+                              "",
+                            ];
+                            setFormData((prev) => ({
+                              ...prev,
+                              birthDate: `${y || ""}-${e.target.value}-${
+                                d || ""
+                              }`,
+                            }));
+                          }}
+                        >
+                          <option value="" disabled>
+                            Month
                           </option>
-                        ))}
-                      </select>
-                      <select className="p-2 border rounded-lg border-gray-300">
-                        <option disabled>Day</option>
-                        {[...Array(31)].map((_, i) => (
-                          <option key={i} value={i + 1}>
-                            {i + 1}
-                          </option>
-                        ))}
-                      </select>
-                      <select className="p-2 border rounded-lg border-gray-300">
-                        <option disabled>Year</option>
-                        {[...Array(100)].map((_, i) => {
-                          const year = new Date().getFullYear() - i;
-                          return (
-                            <option key={year} value={year}>
-                              {year}
+                          {[
+                            "1",
+                            "2",
+                            "3",
+                            "4",
+                            "5",
+                            "6",
+                            "7",
+                            "8",
+                            "9",
+                            "10",
+                            "11",
+                            "12",
+                          ].map((month) => (
+                            <option key={month} value={month}>
+                              {month}
                             </option>
-                          );
-                        })}
-                      </select>
+                          ))}
+                        </select>
+
+                        {/* Day */}
+                        <select
+                          className="p-2 border rounded-lg border-gray-300"
+                          value={
+                            formData.birthDate
+                              ? formData.birthDate.split("-")[2]
+                              : ""
+                          }
+                          onChange={(e) => {
+                            const [y, m] = formData.birthDate?.split("-") || [
+                              "",
+                              "",
+                            ];
+                            setFormData((prev) => ({
+                              ...prev,
+                              birthDate: `${y || ""}-${m || ""}-${
+                                e.target.value
+                              }`,
+                            }));
+                          }}
+                        >
+                          <option value="" disabled>
+                            Day
+                          </option>
+                          {[...Array(31)].map((_, i) => (
+                            <option key={i + 1} value={i + 1}>
+                              {i + 1}
+                            </option>
+                          ))}
+                        </select>
+
+                        {/* Year */}
+                        <select
+                          className="p-2 border rounded-lg border-gray-300"
+                          value={
+                            formData.birthDate
+                              ? formData.birthDate.split("-")[0]
+                              : ""
+                          }
+                          onChange={(e) => {
+                            const [, m, d] = formData.birthDate?.split("-") || [
+                              "",
+                              "",
+                              "",
+                            ];
+                            setFormData((prev) => ({
+                              ...prev,
+                              birthDate: `${e.target.value}-${m || ""}-${
+                                d || ""
+                              }`,
+                            }));
+                          }}
+                        >
+                          <option value="" disabled>
+                            Year
+                          </option>
+                          {[...Array(100)].map((_, i) => {
+                            const year = new Date().getFullYear() - i;
+                            return (
+                              <option key={year} value={year}>
+                                {year}
+                              </option>
+                            );
+                          })}
+                        </select>
+                      </div>
                     </div>
                   </div>
 
@@ -237,6 +341,8 @@ const Profile = () => {
                       type="tel"
                       className="w-full p-2 border rounded-lg border-gray-300"
                       placeholder="+91"
+                      value={formData.phone}
+                      onChange={handleChange}
                     />
                   </div>
                 </div>
@@ -254,6 +360,13 @@ const Profile = () => {
                         type="text"
                         placeholder="Address Line 1"
                         className="w-full p-2 border rounded-lg border-gray-300"
+                        value={formData.address.address}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            address: JSON.parse(e.target.value),
+                          })
+                        }
                       />
                     </div>
                     <div className="mt-2">
@@ -264,6 +377,13 @@ const Profile = () => {
                         type="text"
                         placeholder="Address Line 2"
                         className="w-full p-2 border rounded-lg border-gray-300"
+                        value={formData.address.address}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            address: JSON.parse(e.target.value),
+                          })
+                        }
                       />
                     </div>
 
@@ -276,6 +396,13 @@ const Profile = () => {
                           type="text"
                           placeholder="City"
                           className="w-full p-2 border rounded-lg border-gray-300"
+                          value={formData.address.city}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              city: JSON.parse(e.target.value),
+                            })
+                          }
                         />
                       </div>
 
@@ -287,6 +414,13 @@ const Profile = () => {
                           type="text"
                           placeholder="State"
                           className="w-full p-2 border rounded-lg border-gray-300"
+                          value={formData.address.state}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              state: JSON.parse(e.target.value),
+                            })
+                          }
                         />
                       </div>
                     </div>
@@ -299,6 +433,8 @@ const Profile = () => {
                           type="text"
                           placeholder="Zip Code"
                           className="w-full p-2 border rounded-lg border-gray-300"
+                          value={formData.ein}
+                          onChange={handleChange}
                         />
                       </div>
                       <div className="mt-2">
@@ -310,6 +446,13 @@ const Profile = () => {
                           placeholder="Country"
                           defaultValue="India"
                           className="w-full p-2 border rounded-lg border-gray-300"
+                          value={formData.address.country}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              country: JSON.parse(e.target.value),
+                            })
+                          }
                         />
                       </div>
                     </div>

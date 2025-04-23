@@ -41,7 +41,7 @@ export default function Header() {
                 <div>
                   <Link
                     href="/offers/complete_serveys"
-                    className={styles.linkComp}
+                    className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}
                   >
                     <MdAssignment
                       className={`${
@@ -60,7 +60,7 @@ export default function Header() {
               </div>
               <div>
                 <div>
-                  <Link href="/rewards" className={styles.linkComp}>
+                  <Link href="/rewards" className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}>
                     <MdShoppingCart
                       className={`${
                         isActive2 ? "text-red-500" : "text-white"
@@ -78,7 +78,7 @@ export default function Header() {
               </div>
             </div>
             <div className={styles.log_sign}>
-              <Link href="/leaderboard" className={styles.linkComp}>
+              <Link href="/leaderboard" className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}>
                 <span>Top 100</span>
                 <FaTrophy className="text-yellow-500 text-xl" />
               </Link>
