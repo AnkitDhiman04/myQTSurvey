@@ -9,6 +9,7 @@ import FaqSection from "../Components/commonComponents/FaqSection";
 import LiveCashouts from "../Components/homeSection/LiveCashout/LiveCashOut";
 import MobileSlider from "../Components/homeSection/mobileSlider/slider";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 
 export default function Home() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -16,6 +17,9 @@ export default function Home() {
   const handleToggle = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
+
+  const { user,loading } = useSelector((state) => state.LoadUser);
+
 
   const faqData = [
     {

@@ -123,7 +123,7 @@ export default function Header() {
                 <div>
                   <Link
                     href="/offers/complete_serveys"
-                    className={styles.linkComp}
+                    className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}
                   >
                     <MdAssignment
                       className={`${
@@ -131,7 +131,7 @@ export default function Header() {
                       } text-xl`}
                     />
                     <span
-                      className={`${
+                      className={`text-xs xl:text-base ${
                         isActive1 ? " text-red-500" : "text-white"
                       }`}
                     >
@@ -142,14 +142,14 @@ export default function Header() {
               </div>
               <div>
                 <div>
-                  <Link href="/rewards" className={styles.linkComp}>
+                  <Link href="/rewards" className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}>
                     <MdShoppingCart
-                      className={`${
+                      className={` ${
                         isActive2 ? "text-red-500" : "text-white"
                       } text-xl`}
                     />
                     <span
-                      className={`${
+                      className={`text-xs xl:text-base ${
                         isActive2 ? " text-red-500" : "text-white"
                       }`}
                     >
@@ -160,12 +160,12 @@ export default function Header() {
               </div>
             </div>
 
-            <div className={`text-sm flex md:ml-auto items-center gap-7`}>
-              <Link href="/leaderboard" className={`block flex gap-2`}>
+            <div className={`text-sm flex md:ml-auto items-center gap-[24px]`}>
+              <Link href="/leaderboard" className={`cursor-pointer mr-[-22px] hover:bg-[#262626] rounded-2xl p-3 block flex gap-2`}>
                 <span className="">11231</span>
                 <FaTrophy className="text-yellow-500 text-xl" />
               </Link>
-              <Link href="/login" className="flex gap-2">
+              <Link href="/login" className="flex gap-2 cursor-pointer hover:bg-[#262626] rounded-2xl p-3">
                 <span className="font-bold text-base">0</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -182,15 +182,16 @@ export default function Header() {
               <div className="md:block hidden">
                 <Link
                   href="/signup"
-                  className="px-[10px] py-[12px] flex gap-1 rounded-xl"
+                  className="px-[10px] py-[6px] xl:py-[12px] flex items-center gap-1 cursor-pointer rounded-xl "
                   style={{ background: "rgb(236, 42, 77)" }}
                 >
                   <span>20</span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    height="20"
+                    height="16"
                     fill="none"
                     viewBox="0 0 16 16"
+                    
                   >
                     <path
                       fill="#fff"
@@ -198,7 +199,7 @@ export default function Header() {
                     ></path>
                   </svg>
                   <span>≈</span>
-                  <span>INR 1.72</span>
+                  <span>INR 1.71</span>
                 </Link>
               </div>
               <div className="xl:block hidden">

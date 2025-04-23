@@ -113,3 +113,31 @@ body {
 
 
 
+/* loader css */
+/* Global styles for the red line animation */
+.red-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  background-color: #f13458;
+  width: 100%;
+  z-index: 9999;
+}
+
+@keyframes slideRight {
+  0% {
+    width: 0%;
+  }
+  30% {
+    width: 30%;
+    animation-timing-function: ease-out;
+  }
+  
+  100% {
+    width: 100%;
+    animation-timing-function: ease-in;
+  }
+}
+
+

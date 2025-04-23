@@ -38,6 +38,11 @@ const loadUserSlice = createSlice({
       state.token = null;
       state.isAuthenticated = false;
     },
+    resetUser(state) {
+      state.user = null;
+      state.token = null;
+      state.isAuthenticated = false;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -60,5 +65,5 @@ const loadUserSlice = createSlice({
   },
 });
 
-export const { logout } = loadUserSlice.actions;
+export const { logout, resetUser } = loadUserSlice.actions;
 export default loadUserSlice.reducer;

@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import React from "react";
+import React,{useEffect} from "react";
 import { useState } from "react";
 import Link from "next/link";
-import { useSelector,useEffect } from 'react-redux';
-import {loadUserThunk} from '../../lib/reducers/auth/loadUserSlice'
+import { useSelector } from "react-redux";
 
 
 const Profile = () => {
@@ -19,7 +18,10 @@ const Profile = () => {
     surveyInvite: false,
   });
   const [copied, setCopied] = useState(false);
-  const { user } = useSelector((state) => state.LoadUser);
+  
+  const { user,loading } = useSelector((state) => state.LoadUser);
+
+  // console.log(user.email);
   
   
   const number = "39375231";
@@ -80,6 +82,7 @@ const Profile = () => {
 
   return (
     <>
+    
       <div className="w-full max-w-[640px] mx-auto pt-25 pb-10">
         <div className="flex flex-row justify-between mb-15">
           <div className="flex flex-col">
@@ -130,7 +133,8 @@ const Profile = () => {
                   <input
                     type="email"
                     className="w-full p-2 border rounded-lg border-gray-300"
-                    defaultValue="ankitcoder@gmail.com"
+                    defaultValue="example@gmail.com"
+                    // value={user.email}
                     disabled
                   />
 
@@ -142,8 +146,9 @@ const Profile = () => {
                       <input
                         type="text"
                         className="w-full p-2 border rounded-lg border-gray-300"
-                        defaultValue="Ankit"
-                      />
+                        defaultValue="temp"
+                        // value={user.firstName}
+                        />
                     </div>
                     <div>
                       <label className="block mb-2 text-xs font-bold text-gray-500">
@@ -152,7 +157,8 @@ const Profile = () => {
                       <input
                         type="text"
                         className="w-full p-2 border rounded-lg border-gray-300"
-                        defaultValue="Dhiman"
+                        defaultValue="temp"
+                        // value={user.lastName}
                       />
                     </div>
                   </div>

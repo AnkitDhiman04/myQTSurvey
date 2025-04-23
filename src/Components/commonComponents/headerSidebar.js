@@ -5,7 +5,10 @@ import Image from "next/image";
 import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
-import { loadUserThunk } from "../../lib/reducers/auth/loadUserSlice";
+import {
+  loadUserThunk,
+  resetUser,
+} from "../../lib/reducers/auth/loadUserSlice";
 
 const headerSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,8 +17,12 @@ const headerSidebar = () => {
 
   const { user } = useSelector((state) => state.LoadUser);
 
+  const closeSidebar = () => setIsOpen(false);
+
   const logoutUser = () => {
     cookies.remove("access_token");
+
+    dispatch(resetUser());
 
     router.push("/");
 
@@ -49,7 +56,7 @@ const headerSidebar = () => {
         data-drawer-toggle="sidebar-multi-level-sidebar"
         aria-controls="sidebar-multi-level-sidebar"
         type="button"
-        className={`relative inline-flex items-center p-2 text-sm rounded-xl text-gray-500 hover:bg-gray-800 focus:outline-none  focus:ring-gray-200`}
+        className={`cursor-pointer relative inline-flex items-center p-2 text-sm rounded-xl text-gray-500 hover:bg-gray-800 focus:outline-none  focus:ring-gray-200`}
       >
         <span className="sr-only">Open sidebar</span>
         <svg
@@ -76,6 +83,7 @@ const headerSidebar = () => {
           <div className="">
             <Link
               href="/profile"
+              onClick={closeSidebar}
               className="text-black rounded-xl flex justify-between items-center border p-[8px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
             >
@@ -103,12 +111,14 @@ const headerSidebar = () => {
             <li
               onClick={() => {
                 setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
             >
               <Link
                 href="/about-me"
+                onClick={closeSidebar}
                 className="flex items-center p-2 text-gray-950 font-bold rounded-lg dark:text-white dark:hover:bg-gray-700 group"
               >
                 <svg
@@ -135,7 +145,8 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); 
+                setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -161,7 +172,8 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); 
+                setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -187,7 +199,8 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -223,7 +236,8 @@ const headerSidebar = () => {
           <ul className="space-y-2 font-medium">
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -249,7 +263,8 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -288,7 +303,8 @@ const headerSidebar = () => {
 
             <li
               onClick={() => {
-                setIsOpen(!isOpen); // Toggle sidebar state
+                setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className="text-black rounded-xl flex justify-between items-center border p-[2px] hover:bg-gray-200"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -316,6 +332,7 @@ const headerSidebar = () => {
             <li
               onClick={() => {
                 setIsOpen(!isOpen);
+                closeSidebar();
               }}
               className=" text-white bg-black rounded-4xl flex justify-center items-center border p-[2px] hover:bg-gray-200 hover:text-black"
               style={{ borderColor: "rgb(234, 234, 234)" }}
@@ -324,6 +341,7 @@ const headerSidebar = () => {
                 onClick={(e) => {
                   e.preventDefault();
                   logoutUser();
+                  closeSidebar();
                 }}
                 className="flex items-center p-2 font-bold cursor-pointer"
               >
