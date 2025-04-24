@@ -6,7 +6,6 @@ import Footer from "../Components/footer/footer";
 import { usePathname } from "next/navigation";
 import AppInitializer from "./AppInitializer";
 import { ReduxProvider } from "./provider";
-import { useEffect, useState } from "react";
 
 export default function RootLayout({ children }) {
   const pathname = usePathname();
@@ -19,15 +18,7 @@ export default function RootLayout({ children }) {
   const forgeneral = pathname === "/general";
   const forwelcome = pathname === "/welcome-page";
 
-  const [isLoading, setIsLoading] = useState(true);
-
- 
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false); 
-    }, 2000);
-  }, []);
-
+  
   return (
    <ReduxProvider>
   

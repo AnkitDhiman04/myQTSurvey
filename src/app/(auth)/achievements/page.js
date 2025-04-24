@@ -1,33 +1,49 @@
-import React from "react";
+"use client"
+
+import React, { useEffect } from "react";
+import { useRouter } from 'next/navigation';
+import { useSelector } from "react-redux";
 import Image from "next/image";
 
+
+const achieData = [
+  {
+    fiveSerimage: "./images/5Serveys.svg",
+    serName: "Complete 5 Surveys",
+    serNamebtn: "IN PROGRESS",
+    serProgress: "0 of 5",
+  },
+  {
+    fiveSerimage: "./images/5Serveys.svg",
+    serName: "Complete 5 Surveys",
+    serNamebtn: "IN PROGRESS",
+    serProgress: "0 of 5",
+  },
+  {
+    fiveSerimage: "./images/5Serveys.svg",
+    serName: "Complete 5 Surveys",
+    serNamebtn: "IN PROGRESS",
+    serProgress: "0 of 5",
+  },
+  {
+    fiveSerimage: "./images/5Serveys.svg",
+    serName: "Complete 5 Surveys",
+    serNamebtn: "IN PROGRESS",
+    serProgress: "0 of 5",
+  },
+];
+
 const Achievements = () => {
-  const achieData = [
-    {
-      fiveSerimage: "./images/5Serveys.svg",
-      serName: "Complete 5 Surveys",
-      serNamebtn: "IN PROGRESS",
-      serProgress: "0 of 5",
-    },
-    {
-      fiveSerimage: "./images/5Serveys.svg",
-      serName: "Complete 5 Surveys",
-      serNamebtn: "IN PROGRESS",
-      serProgress: "0 of 5",
-    },
-    {
-      fiveSerimage: "./images/5Serveys.svg",
-      serName: "Complete 5 Surveys",
-      serNamebtn: "IN PROGRESS",
-      serProgress: "0 of 5",
-    },
-    {
-      fiveSerimage: "./images/5Serveys.svg",
-      serName: "Complete 5 Surveys",
-      serNamebtn: "IN PROGRESS",
-      serProgress: "0 of 5",
-    },
-  ];
+  
+const router = useRouter();
+
+  const { user } = useSelector((state) => state.LoadUser);
+
+  useEffect(() => {
+    if (!user) {
+      router.push('/login');
+    }
+  }, [user]);
 
   return (
     <div className="w-full max-w-[640px] mx-auto pt-25 pb-10 md:px-0 px-3">

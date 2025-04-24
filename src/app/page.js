@@ -91,7 +91,7 @@ export default function Home() {
 
   return (
     <>
-      <LiveCashouts>
+      {/* <LiveCashouts>
         {fakeCashouts.map((item, index) => (
           <div
             key={index}
@@ -108,16 +108,16 @@ export default function Home() {
             </div>
           </div>
         ))}
-      </LiveCashouts>
-
+      </LiveCashouts> */}
+      <div className="w-full bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">
       <div
-        className={`container mx-auto flex flex-col lg:flex-row items-center ${main.first_sec}`}
+        className={`w-full max-w-[1080px] mx-auto flex flex-col lg:flex-row items-center  ${main.first_sec}`}
       >
-        <img
+        {/* <img
           src="/images/bg-opaque.webp"
           alt="Logo"
           className={main.firstimg}
-        />
+        /> */}
 
         <div className={main.left}>
           <h1
@@ -132,10 +132,10 @@ export default function Home() {
           <div className={` ${main.stats} ${main.desktop}`}>
             <div className={main.stat_item}>
               <img
-                src="/images/earn-servey.svg"
+                src="/images/Frame.svg"
                 alt="Logo"
-                width={50}
-                height={10}
+                width={32}
+                height={32}
                 className={main.servImg}
               />
               <div className={main.right}>
@@ -152,10 +152,10 @@ export default function Home() {
             </div>
             <div className={main.stat_item}>
               <img
-                src="/images/avg-earn.svg"
+                src="/images/Group4.svg"
                 alt="Logo"
-                width={50}
-                height={10}
+                width={32}
+                height={32}
                 className={main.servImg}
               />
               <div className={main.right}>
@@ -173,7 +173,7 @@ export default function Home() {
               className={`items-center md:items-start ${main.trustpilot} ${main.desktop}`}
             >
               <img
-                src="/images/trustpilot-stars.webp"
+                src="/images/stars.png"
                 alt="Logo"
                 width={150}
                 height={50}
@@ -186,7 +186,7 @@ export default function Home() {
                     See our <strong>5,118</strong> reviews on
                   </span>
                   <img
-                    src="/images/star-text.svg"
+                    src="/images/single-star.png"
                     alt="Logo"
                     width={80}
                     height={20}
@@ -206,7 +206,7 @@ export default function Home() {
 
         <div className={`${main.stats} ${main.mobile}`}></div>
       </div>
-
+      </div>
       <SecondSection />
 
       <RewardsSection />

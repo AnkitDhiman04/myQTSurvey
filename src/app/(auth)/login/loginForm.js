@@ -47,7 +47,7 @@ export default function LoginCard() {
 
   return (
     <div className="max-w-md w-[360px] p-4 mx-auto bg-white rounded-3xl z-[1]">
-      <h2 className="text-2xl font-semibold text-center mb-4">Welcome back!</h2>
+      <h2 className="text-2xl font-semibold text-center mb-4 text-[#293072]">Welcome back!</h2>
 
       <div className="space-y-3 mb-4">
         <button

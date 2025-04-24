@@ -29,28 +29,34 @@ export default function Header() {
           >
             <Link href="/">
               <Image
-                src="/images/logo.webp"
+                src="/images/QTSURVEY_LOGO_LIGHT.svg"
                 alt="Logo"
                 width={150}
                 height={50}
                 className={`md:w-[150px] xl:w-[164px] ${styles.immlogo}`}
               />
             </Link>
-            <div className={styles.serv_rew}>
+            
+            <div className={styles.log_sign}>
+              {/* <Link href="/leaderboard" className={`cursor-pointer text-black hover:bg-[#f1f1f1] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}>
+                <span>Top 100</span>
+                <FaTrophy className="text-yellow-500 text-xl" />
+              </Link> */}
+              <div className={styles.serv_rew}>
               <div>
                 <div>
                   <Link
                     href="/offers/complete_serveys"
-                    className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}
+                    className={`cursor-pointer hover:bg-[#f1f1f1] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}
                   >
                     <MdAssignment
                       className={`${
-                        isActive1 ? "text-red-500" : "text-white"
+                        isActive1 ? "text-red-500" : "text-var(--text-color-black)"
                       } text-xl`}
                     />
                     <span
                       className={`${
-                        isActive1 ? " text-red-500" : "text-white"
+                        isActive1 ? " text-red-500" : "text-var(--text-color-black)"
                       }`}
                     >
                       Surveys
@@ -60,15 +66,15 @@ export default function Header() {
               </div>
               <div>
                 <div>
-                  <Link href="/rewards" className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}>
+                  <Link href="/rewards" className={`cursor-pointer hover:bg-[#f1f1f1] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}>
                     <MdShoppingCart
                       className={`${
-                        isActive2 ? "text-red-500" : "text-white"
+                        isActive2 ? "text-red-500" : "text-var(--text-color-black)"
                       } text-xl`}
                     />
                     <span
                       className={`${
-                        isActive2 ? " text-red-500" : "text-white"
+                        isActive2 ? " text-red-500" : "text-var(--text-color-black)"
                       }`}
                     >
                       Rewards
@@ -77,12 +83,7 @@ export default function Header() {
                 </div>
               </div>
             </div>
-            <div className={styles.log_sign}>
-              <Link href="/leaderboard" className={`cursor-pointer hover:bg-[#262626] rounded-2xl p-3 ${styles.linkComp}`}>
-                <span>Top 100</span>
-                <FaTrophy className="text-yellow-500 text-xl" />
-              </Link>
-              <Link href="/login" className={styles.logIn}>
+              <Link href="/login" className={` ${styles.logIn}`}>
                 <svg width="20" height="20" viewBox="0 0 36 36">
                   <path
                     fill="currentColor"
@@ -98,7 +99,7 @@ export default function Header() {
                 </svg>
                 <span>Sign In</span>
               </Link>
-              <Link href="/signup" className={styles.logOut}>
+              <Link href="/signup" className={`hover:shadow-[2px_4px_10px_rgba(33,0,150,0.2)] ${styles.logOut}`}>
                 <svg
                   stroke="currentColor"
                   fill="currentColor"

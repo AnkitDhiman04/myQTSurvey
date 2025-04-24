@@ -1,19 +1,26 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { completeSignup } from '../../../lib/reducers/auth/signupSlice'; 
-import { useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'next/navigation';
+import { completeSignup } from "../../../lib/reducers/auth/signupSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
 
-
 export default function WelcomePage() {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [error, setError] = useState('');
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const router = useRouter();
-  const { loading,isAuthenticated } = useSelector((state) => state.newUser);
+
+  const { user, loading, isAuthenticated } = useSelector(
+    (state) => state.newUser
+  );
+  useEffect(() => {
+    if (!user) {
+      router.push("/signup");
+    }
+  }, [user]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,45 +29,41 @@ export default function WelcomePage() {
       setError("Please enter your name.");
       return;
     }
-    console.log(firstName,lastName);
+    console.log(firstName, lastName);
 
-    
-    const temp = JSON.parse(sessionStorage.getItem('tempSignup'));
+    const temp = JSON.parse(sessionStorage.getItem("tempSignup"));
 
     if (!temp?.email || !temp?.password) {
       setError("Session expired. Please start over.");
-      router.push('/signup');
+      router.push("/signup");
       return;
     }
 
     try {
-     
-      dispatch(completeSignup({
-        email: temp.email,
-        password: temp.password,
-        firstName,
-        lastName
-      }));
-      
-      sessionStorage.removeItem('tempSignup');
-      
-      router.push('/login');
+      dispatch(
+        completeSignup({
+          email: temp.email,
+          password: temp.password,
+          firstName,
+          lastName,
+        })
+      );
+
+      sessionStorage.removeItem("tempSignup");
+
+      router.push("/login");
     } catch (err) {
       setError("Something went wrong. Please try again.");
     }
   };
 
   useEffect(() => {
- 
     if (isAuthenticated) {
-      if(cookies.get("access_token")!==""){
-        
-        router.push('/offers/complete_serveys');
-      }
-      else {
-
-        router.push('/signup');
-        alert("please signup agin")
+      if (cookies.get("access_token") !== "") {
+        router.push("/offers/complete_serveys");
+      } else {
+        router.push("/signup");
+        alert("please signup agin");
       }
     }
   }, [isAuthenticated, router]);
@@ -68,7 +71,9 @@ export default function WelcomePage() {
   return (
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pink-600 via-red-500 to-yellow-500">
       <div className="text-center">
-        <h1 className="text-white text-3xl md:text-4xl font-bold mb-8">Welcome to GrabPoints!</h1>
+        <h1 className="text-white text-3xl md:text-4xl font-bold mb-8">
+          Welcome to GrabPoints!
+        </h1>
         <form
           onSubmit={handleSubmit}
           className="bg-white relative rounded-3xl p-8 shadow-lg max-w-full"
@@ -78,7 +83,9 @@ export default function WelcomePage() {
             className="absolute overflow-hidden h-[200px] md:h-[500px] left-[200px] md:left-[-600px] top-[10px] md:top-[-150px] z-[1] opacity-8"
             alt="Background"
           />
-          <h2 className="text-lg font-semibold mb-4 text-left">What’s your first name?</h2>
+          <h2 className="text-lg font-semibold mb-4 text-left">
+            What’s your first name?
+          </h2>
           <div className="flex gap-3 mb-6 md:flex-row flex-col">
             <input
               type="text"

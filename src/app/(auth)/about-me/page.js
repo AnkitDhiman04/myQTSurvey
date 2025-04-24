@@ -2,6 +2,8 @@
 
 import React from "react";
 import { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
+import { useSelector } from "react-redux";
 import { ChevronDown } from "lucide-react";
 
 const quesData = [
@@ -296,6 +298,8 @@ const quesData = [
 ];
 
 const AboutMe = () => {
+ const router = useRouter();
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const current = quesData[currentIndex];
 
@@ -303,6 +307,14 @@ const AboutMe = () => {
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [textAnswers, setTextAnswers] = useState({});
   const [totalScore, setTotalScore] = useState(0);
+
+  const { user } = useSelector((state) => state.LoadUser);
+  
+    useEffect(() => {
+      if (!user) {
+        router.push('/login');
+      }
+    }, [user]);
 
   useEffect(() => {
     setDropdownOpen(Array(current.questions.length).fill(false));

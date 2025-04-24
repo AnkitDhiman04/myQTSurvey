@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import React, { useEffect } from "react";
+import { useRouter } from 'next/navigation';
+import { useSelector } from "react-redux";
 import { useState } from "react";
 import Link from "next/link";
-import { useSelector } from "react-redux";
 
 const Profile = () => {
+  const router = useRouter();
+
   const [activeTab, setActiveTab] = useState("Profile");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [preferences, setPreferences] = useState({
@@ -18,7 +21,14 @@ const Profile = () => {
   });
   const [copied, setCopied] = useState(false);
 
-  const { user, loading } = useSelector((state) => state.LoadUser);
+  const { user } = useSelector((state) => state.LoadUser);
+
+  useEffect(() => {
+    if (!user) {
+      router.push('/login');
+    }
+  }, [user]);
+
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -364,9 +374,13 @@ const Profile = () => {
                         onChange={(e) =>
                           setFormData({
                             ...formData,
-                            address: JSON.parse(e.target.value),
+                            address: {
+                              ...formData.address,
+                              address: e.target.value,
+                            },
                           })
                         }
+                        
                       />
                     </div>
                     <div className="mt-2">

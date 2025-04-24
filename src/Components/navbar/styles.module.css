@@ -4,8 +4,8 @@
   position: fixed;
   z-index: 1000;
   width: 100%;
-  background: rgb(26, 26, 26);
-  color: rgb(255, 255, 255);
+  background: #fff;
+  color: #000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -22,11 +22,9 @@
 .linkComp {
   padding: 12px;
   border-radius: 16px;
-  transition: color 0.3s ease-in, fill 0.3s ease-in;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgb(255, 255, 255) !important;
 }
 
 .log_sign {
@@ -37,11 +35,11 @@
 }
 
 .logIn {
-  border: 1px solid rgb(255, 255, 255);
+  border: 1px solid #293072;
   background: transparent;
-  color: rgb(255, 255, 255);
-  border-radius: 16px;
-  padding: 10px 16px;
+  color: #293072;
+  border-radius: 12px;
+  padding: 5px 10px;
   outline: none;
   display: flex;
   align-items: center;
@@ -49,22 +47,23 @@
 }
 
 .logOut {
-  color: rgb(255, 255, 255);
-  border-radius: 16px;
-  padding: 12px 16px;
+  border: 1px solid #293072;
+  color: #fff;
+  border-radius: 12px;
+  padding: 5px 10px;
   outline: none;
-  border: none;
+  /* border: none; */
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgb(236, 42, 77);
+  background: #293072;
 }
 
 .logOut:hover {
-  background-image: linear-gradient(
+  box-shadow: linear-gradient(
     rgba(0, 0, 0, 0.1) 0px,
     rgba(0, 0, 0, 0.1) 0px
-  ) !important;
+  ) ;
 }
 
 

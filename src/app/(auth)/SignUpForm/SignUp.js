@@ -9,8 +9,8 @@ export default function SignupCard() {
 
   return (
     <div className="max-w-md mx-auto bg-white rounded-2xl px-[20px] py-[24px]">
-      <div className="bg-[rgba(236,42,77,0.05)] text-[rgb(236,42,77)] text-[12px] p-2 rounded-md flex gap-[8px] items-center justify-center mb-4 font-medium">
-        <Image src="/images/form-reward.svg" alt="Google" width={20} height={20} className="w-5 h-5" />
+      <div className="bg-[#e1d9ff] text-[#293072] text-[12px] p-2 rounded-md flex gap-[8px] items-center justify-center mb-4 font-medium">
+        <Image src="/images/Group5.svg" alt="Google" width={20} height={20} className="w-5 h-5" />
         
         Sign Up now and claim your $1 FREE BONUS
       </div>
@@ -56,8 +56,7 @@ export default function SignupCard() {
         <button
           type="submit"
           disabled={!agree}
-          className="w-full text-white font-semibold py-2 rounded-full transition"
-          style={{ backgroundColor: "rgb(236, 42, 77)" }}
+          className="w-full text-white font-semibold py-2 rounded-full transition bg-[#293072]"
         >
           Create account
         </button>
