@@ -4,6 +4,7 @@
   --my-gradient: linear-gradient(257.47deg, #E9F8FF 0%, #F3F1FD 100%);  --primary-bg-white: #f9f9f9;  /* Background color */
   /* --background: #ffffff;
   --foreground: #171717; */
+  --primary-bg-red:#293072;
   --text-color-red: #293072;
   --text-color-black: #0000;
   --text-color-black: #5c5d5d;
@@ -16,6 +17,7 @@
   --max-width-67: 67rem;
   --max-width-68: 68rem;
   --max-width-70: 70rem;
+  --border-color-primary: #29307270;
 }
 
 @theme inline {

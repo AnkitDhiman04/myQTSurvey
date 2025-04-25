@@ -13,42 +13,115 @@ const rewards = [
     img: "/images/amazon.jpg",
     range: "₹400 – ₹10,000",
   },
-  { id: "3", name: "Flipkart", img: "/images/flipkart.jpg", range: "₹400 – ₹10,000" },
+  {
+    id: "3",
+    name: "Flipkart",
+    img: "/images/flipkart.jpg",
+    range: "₹400 – ₹10,000",
+  },
   {
     id: "4",
     name: "Amazon Shopping Voucher",
     img: "/images/amazon-voucher.jpg",
     range: "₹400 – ₹10,000",
   },
-  { id: "5", name: "Myntra", img: "/images/myntra.webp", range: "₹400 – ₹10,000" },
+  {
+    id: "5",
+    name: "Myntra",
+    img: "/images/myntra.webp",
+    range: "₹400 – ₹10,000",
+  },
   {
     id: "6",
     name: "Google Play IN",
     img: "/images/playStore.webp",
     range: "₹400 – ₹5,000",
   },
-  { id: "7", name: "Zepto", img: "/images/zepto.webp", range: "₹400 – ₹10,000" },
+  {
+    id: "7",
+    name: "Zepto",
+    img: "/images/zepto.webp",
+    range: "₹400 – ₹10,000",
+  },
   {
     id: "8",
     name: "BookMyShow",
     img: "/images/bookmyshow.webp",
     range: "₹300 – ₹1,000",
   },
-  { id: "9", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "10", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "11", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "12", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "13", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "14", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "15", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "16", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "17", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "18", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "19", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
-  { id: "20", name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+  {
+    id: "9",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "10",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "11",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "12",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "13",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "14",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "15",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "16",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "17",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "18",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "19",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
+  {
+    id: "20",
+    name: "BookMyShow",
+    img: "/images/bookmyshow.webp",
+    range: "₹300 – ₹1,000",
+  },
 ];
-
-
 
 const faqData = [
   {
@@ -88,15 +161,17 @@ export default function RewardPage() {
   const [showModal, setShowModal] = useState(false);
   const [priceRange, setPriceRange] = useState({ min: 0, max: 200 });
 
-
   const [searchValue, setSearchValue] = useState("");
   const [filteredRewards, setFilteredRewards] = useState(rewards);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 9;
+  const itemsPerPage = 8;
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentRewards = filteredRewards.slice(indexOfFirstItem, indexOfLastItem);
+  const currentRewards = filteredRewards.slice(
+    indexOfFirstItem,
+    indexOfLastItem
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -114,19 +189,13 @@ export default function RewardPage() {
     setCurrentPage(1);
   };
 
-
-
   const handleApplyFilters = (min, max) => {
     setPriceRange({ min, max });
   };
 
-
   const handleToggle = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
-
-
-
 
   const totalPages = Math.ceil(filteredRewards.length / itemsPerPage);
 
@@ -142,7 +211,6 @@ export default function RewardPage() {
     }
   };
 
-
   const user = true;
 
   return (
@@ -155,19 +223,8 @@ export default function RewardPage() {
           <div className="rounded-2xl bg-gray-100 border border-gray-200 flex flex-col md:flex-row gap-2 text-black mb-[32px] p-[20px]">
             <div className="text-sm md:text-base w-[100%] xl:w-[40%] font-semibold flex flex-wrap items-center gap-1">
               You need <span>2,250</span>{" "}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                height="16"
-                fill="none"
-                viewBox="0 0 16 16"
-                width="20"
-                className="inline"
-              >
-                <path
-                  fill="#EC2A4D"
-                  d="M8 16A8.001 8.001 0 0 1 8 0a8 8 0 0 1 8 7.999 8 8 0 0 1-8 7.999zm.017-14.882a6.87 6.87 0 0 0-6.738 8.207c.004.026.021.122.057.264.012.047.021.093.035.14h.005c.234.765.97 2.39 3.076 2.39 1.572 0 2.422-1.326 2.688-2.293l1.427-5.177h-.781l-.17.338c-.2-.302-.54-.46-.983-.46-.921 0-1.797.762-2.107 1.88L4.21 7.553c-.3 1.09.159 1.842 1.08 1.842.32 0 .63-.094.908-.254l-.188.685c-.146.533-.634 1.216-1.574 1.216-1.736 0-2.029-1.8-2.029-1.8h-.005A5.75 5.75 0 1 1 6.31 13.48a.562.562 0 1 0-.307 1.077c.636.193 1.312.299 2.012.299a6.867 6.867 0 0 0 6.87-6.87 6.867 6.867 0 0 0-6.867-6.87zm1.819 4.444h-.772l-1.838 6.672h1.081l.524-1.899c.169.206.436.33.755.33.96 0 1.802-.741 2.13-1.936l.365-1.324c.329-1.192-.102-1.944-1.062-1.944-.424 0-.917.254-1.245.565l.062-.46zm.752 3.167c-.167.6-.469.883-.883.883s-.588-.318-.434-.883l.365-1.324c.164-.591.51-.893.924-.893s.559.292.392.893zm-5.26-1.178.317-1.147c.15-.546.448-.809.872-.809.423 0 .585.263.44.79l-.321 1.166c-.146.527-.453.79-.876.79-.424 0-.577-.263-.431-.79"
-                ></path>
-              </svg>{" "}
+              
+              <img src="/images/QT.svg"/>
               to redeem your first reward!
             </div>
             <div className="w-[100%] xl:w-[60%] items-center">
@@ -224,10 +281,7 @@ export default function RewardPage() {
           >
             <div className="flex gap-2 items-center">
               <img src="/images/proTip.svg" className="w-4 h-4" />
-              <h2
-                className="text-base font-semibold"
-                style={{ color: "rgb(27, 131, 255)" }}
-              >
+              <h2 className="text-base font-semibold text-[#5C3BCF]">
                 PRO TIP
               </h2>
             </div>
@@ -253,10 +307,7 @@ export default function RewardPage() {
             </div>
             <div className="flex gap-3 items-center justify-center md:justify-start">
               <div className="w-fit p-[3px] bg-gray-100 hidden md:block flex items-center rounded-xl border border-gray-200">
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex items-center "
-                >
+                <form onSubmit={handleSubmit} className="flex items-center ">
                   <input
                     type="text"
                     name="search"
@@ -291,7 +342,6 @@ export default function RewardPage() {
                 tabIndex={0}
                 style={{ transform: "none" }}
               >
-
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -304,14 +354,15 @@ export default function RewardPage() {
                   />
                 </svg>
               </button>
-              <FilterModal show={showModal} onClose={() => setShowModal(false)} onApply={handleApplyFilters} />
+              <FilterModal
+                show={showModal}
+                onClose={() => setShowModal(false)}
+                onApply={handleApplyFilters}
+              />
             </div>
           </div>
           <div className="w-full p-[3px] sm:block md:hidden bg-gray-100 flex items-center rounded-xl border border-gray-200">
-            <form
-              onSubmit={handleSubmit}
-              className="flex items-center"
-            >
+            <form onSubmit={handleSubmit} className="flex items-center">
               <input
                 type="text"
                 name="search"
@@ -360,26 +411,54 @@ export default function RewardPage() {
             className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
             onClick={handlePrev}
             disabled={currentPage === 1}
-            style={{ backgroundColor: currentPage === 1 ? "rgb(234, 235, 237)" : "#f33552" }}
+            style={{
+              backgroundColor:
+                currentPage === 1 ? "rgb(234, 235, 237)" : "#293072",
+            }}
           >
-            <img
-              src="/images/leftArrow.svg"
-              className="w-[20px] h-[20px]"
-              style={{ opacity: currentPage === 1 ? 0.4 : 1 }}
-            />
+            
+            <svg
+              stroke="currentColor"
+              fill="none"
+              strokeWidth="0"
+              viewBox="0 0 24 24"
+              className="pagination-icon text-[20px] font-bold"
+              height="1em"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
+                fill="#fff"
+              ></path>
+            </svg>{" "}
           </button>
 
           <button
             className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
             onClick={handleNext}
             disabled={currentPage === totalPages}
-            style={{ backgroundColor: currentPage === totalPages ? "rgb(234, 235, 237)" : "#f33552" }}
+            style={{
+              backgroundColor:
+                currentPage === totalPages ? "rgb(234, 235, 237)" : "#293072",
+            }}
           >
-            <img
-              src="/images/rightArrow.svg"
-              className="w-[20px] h-[20px]"
-              style={{ opacity: currentPage === totalPages ? 0.4 : 1 }}
-            />
+            
+            <svg
+              stroke="currentColor"
+              fill="none"
+              strokeWidth="0"
+              viewBox="0 0 24 24"
+              className="pagination-icon text-[20px] font-bold"
+              height="1em"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
+                fill="#fff"
+              ></path>
+            </svg>
           </button>
         </div>
 

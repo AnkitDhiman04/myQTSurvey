@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="bg-[#1A1A1A] text-white py-10 px-6 max-w-8xl">
           <div className="max-w-[68rem] mx-auto gap-8 text-sm">
 
-            <img src="/images/footer-logo.webp" alt="Logo" className="w-[143px] mb-5" />
+            <img src="/images/QTSURVEY_LOGO_DARK.svg" alt="Logo" className="w-[100px] md:w-[200px] mb-5" />
           </div>
       <div className="max-w-[68rem] mx-auto grid grid-cols-2 sm:grid-cols-1 md:grid-cols-5 text-sm">
         {/* Logo + Language */}

@@ -109,7 +109,7 @@ export default function Home() {
           </div>
         ))}
       </LiveCashouts> */}
-      <div className="w-full bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">
+      <div className="w-full px-10 lg:px-0 bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">
       <div
         className={`w-full max-w-[1080px] mx-auto flex flex-col lg:flex-row items-center  ${main.first_sec}`}
       >
@@ -180,7 +180,7 @@ export default function Home() {
                 className={main.starsimg}
               />
 
-              <div className={main.stat_text}>
+              <div className={`pb-10 lg:pb-0 ${main.stat_text}`}>
                 <Link href="/">
                   <span>
                     See our <strong>5,118</strong> reviews on
@@ -190,7 +190,7 @@ export default function Home() {
                     alt="Logo"
                     width={80}
                     height={20}
-                    className={main.starTxtImg}
+                    className={` ${main.starTxtImg}`}
                   />
                 </Link>
               </div>
@@ -237,8 +237,8 @@ export default function Home() {
       </div>
 
       {/* FAQ section its css in global */}
-      <div className="faq_sec px-2 md:px-0">
-        <div className="container w-full max-w-[1400px] mx-auto flex flex-col items-center px-4">
+      <div className="faq_sec">
+        <div className="container w-full max-w-[1400px] mx-auto px-10 lg:px-0 flex flex-col items-center">
           <h2 className="text-[32px] md:text-[40px] font-bold mb-20 mt-5">
             Frequently Asked Questions
           </h2>

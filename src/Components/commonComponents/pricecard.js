@@ -49,14 +49,14 @@ export default function PriceCard({ time, price, pvalue, rating }) {
           <span className="font-semibold text-base text-gray-500">{time} min </span>
         </div>
         <h2 className="text-[22px] font-bold">INR {price}</h2>
-        <div className="pt-0 pb-2 flex gap-1 items-center rounded-2xl bg-white">
+        <div className="pt-0 pb-2 flex gap-2 items-center rounded-2xl bg-white">
           <span className="font-bold">{pvalue}</span>
-          <img src="/images/redserveylog.svg" className="w-[15px] h-[15px]" />
+          <img src="/images/QT.svg" />
         </div>
 
         <div>
           {rating == 0 ? (
-            <p className="text-gray-400">No Ratings Yet</p>
+            <p className="text-[#293072]">No Ratings Yet</p>
           ) : (
             <Stack spacing={1}>
               <Rating
@@ -65,7 +65,7 @@ export default function PriceCard({ time, price, pvalue, rating }) {
                 precision={0.5}
                 sx={{
                   "& .MuiRating-iconFilled": {
-                    color: "#EC2A4D",
+                    color: "#293072",
                   },
                 }}
               />

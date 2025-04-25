@@ -9,7 +9,7 @@ export default function ServeyImgCard({ logoImg, tittle }) {
         <div className="h-[30%] w-full flex justify-center items-center rounded-b-4xl bg-[var(--primary-bg-red)]" >
           <div className="px-6 py-1 flex gap-2 justify-center items-center rounded-2xl bg-white">
             <span className="font-bold">{tittle}</span>
-            <img src="/redserveylog.svg" className="w-[15px] h-[15px]"/>
+            <img src="/images/QT.svg"/>
           </div>
         </div>
       </div>

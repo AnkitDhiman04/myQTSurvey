@@ -136,8 +136,8 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="w-full text-white font-semibold py-2 rounded-full transition"
-            style={{ backgroundColor: "rgb(236, 42, 77)" }}
+            className="w-full text-white font-semibold bg-[#293072] cursor-pointer hover:bg-[#5C3BCF] py-2 rounded-full transition"
+            
           >
             Submit Request
           </button>

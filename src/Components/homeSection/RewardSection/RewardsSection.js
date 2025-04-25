@@ -3,20 +3,28 @@
 import Link from "next/link";
 import RewardCard from "./RewardCard.js";
 import third from "./RewardSection.module.css";
+import PriceCard from "@/Components/commonComponents/pricecard.js";
 
-const rewards = [
-  { name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
-  { name: "Amazon Pay India", img: "/images/amazon.jpg", range: "₹400 – ₹10,000" },
-  { name: "Flipkart", img: "/images/flipkart.jpg", range: "₹400 – ₹10,000" },
-  {
-    name: "Amazon Shopping Voucher",
-    img: "/images/amazon-voucher.jpg",
-    range: "₹400 – ₹10,000",
-  },
-  { name: "Myntra", img: "/images/myntra.webp", range: "₹400 – ₹10,000" },
-  { name: "Google Play IN", img: "/images/playStore.webp", range: "₹400 – ₹5,000" },
-  { name: "Zepto", img: "/images/zepto.webp", range: "₹400 – ₹10,000" },
-  { name: "BookMyShow", img: "/images/bookmyshow.webp", range: "₹300 – ₹1,000" },
+const PriceCardData = [
+  { Time: 17, Price: 2.06, Points: "2055", Ratings: 15 },
+  { Time: 20, Price: 2.95, Points: "2947", Ratings: 25 },
+  { Time: 10, Price: 1.54, Points: "1536", Ratings: 13 },
+  { Time: 16, Price: 1.45, Points: "1449", Ratings: 29 },
+  { Time: 19, Price: 1.44, Points: "1438", Ratings: 11 },
+  { Time: 15, Price: 2.6, Points: "2600", Ratings: 0 },
+  { Time: 19, Price: 2.36, Points: "2364", Ratings: 22 },
+  { Time: 13, Price: 2.26, Points: "2260", Ratings: 26 },
+  { Time: 18, Price: 2.94, Points: "2942", Ratings: 24 },
+  { Time: 15, Price: 1.58, Points: "1578", Ratings: 27 },
+  { Time: 20, Price: 2.93, Points: "2930", Ratings: 0 },
+  { Time: 13, Price: 1.28, Points: "1284", Ratings: 30 },
+  { Time: 17, Price: 2.23, Points: "2232", Ratings: 26 },
+  { Time: 20, Price: 1.67, Points: "1666", Ratings: 14 },
+  { Time: 16, Price: 2.89, Points: "2888", Ratings: 14 },
+  { Time: 20, Price: 2.91, Points: "2910", Ratings: 0 },
+  { Time: 11, Price: 1.14, Points: "1135", Ratings: 24 },
+  { Time: 19, Price: 2.25, Points: "2248", Ratings: 28 },
+  { Time: 20, Price: 0.91, Points: "911", Ratings: 23 },
 ];
 
 export default function RewardsSection() {
@@ -34,20 +42,35 @@ export default function RewardsSection() {
 
       <div
         style={{ width: "85%" }}
-        className="w-full max-w-[1400px] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 my-[40px]"
+        className="w-full max-w-[1400px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 my-[40px]"
       >
-        {rewards.map((item, idx) => (
+        {/* {rewards.map((item, idx) => (
           <RewardCard
             key={idx}
             img={item.img}
             name={item.name}
             range={item.range}
           />
-        ))}
+        ))} */}
+        {PriceCardData.map((item, index) => (
+            <PriceCard
+              key={index}
+              time={item.Time}
+              price={item.Price}
+              pvalue={
+                item.Points.length == 4
+                  ? `${item.Points.charAt(0)},${item.Points.slice(1)}`
+                  : item.Points
+              }
+              rating={item.Ratings}
+            />
+          ))}
       </div>
 
-      <Link href="/rewards" className="text-xl font-bold">
-        View More Rewards <span className="text-red-500"> →</span>
+     
+
+      <Link href="/offers/complete_serveys" className="text-xl font-bold">
+        View More Rewards <span className="text-[#5c3bcf]"> →</span>
       </Link>
     </section>
   );

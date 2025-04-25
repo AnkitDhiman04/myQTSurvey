@@ -460,7 +460,7 @@ export default function Account() {
           <div className="py-5 font-bold text-md flex justify-end pt-12">
             <Link href="#">
               See all 14 articles{" "}
-              <span className="text-red-500 text-xl font-bold"> →</span>
+              <span className="text-[#293072] text-xl font-bold"> →</span>
             </Link>
           </div>
 

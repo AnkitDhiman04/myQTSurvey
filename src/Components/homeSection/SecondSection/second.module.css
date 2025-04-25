@@ -1,6 +1,6 @@
 .second_section {
   background: #fff;
-  padding: 64px 0;
+  /* padding: 64px 0; */
 }
 .second_section > div {
   color: #000;
@@ -11,11 +11,9 @@
 }
 
 .second_section h2 {
-  font-weight: 500;
   line-height: 100%;
   text-align: center;
   margin-bottom: 16px;
-  color: #000;
 }
 
 .second_section p {
@@ -28,12 +26,12 @@
 }
 
 .second_section_cards {
-  display: flex;
-  justify-content: space-between !important;
+  /* display: flex; */
+  /* justify-content: space-between !important; */
   flex-wrap:wrap;
-  gap: 30px;
-  width: 100%;
+  /* width: 100%; */
   margin: 48px 0px;
+  
 }
 
 /* .second_section_card img {
@@ -54,15 +52,13 @@
   flex: 1 1 0%;
   align-items: center;
   color: #000;
-  max-width: 320px;
-  padding: 10px;
-  border: 1px solid #e1d9ff;
-  border-radius: 5px;
+  /* max-width: 320px; */
+  border-radius: 10px;
 }
 
 .second_section_btn {
-  background: #e1d9ff;
-  color: #293072;
+  background: #293072;
+  color: #e1d9ff;
   padding: 12px 40px;
   font-size: 16px;
   line-height: 1.42;
@@ -70,8 +66,8 @@
 }
 
 .second_section_btn:hover {
-  color: #877ab4;
-  background-image: #e1d9ff;
+  color: #ffffff;
+  background-color: #5C3BCF;
 }
 
 @media screen and (max-width:600px){

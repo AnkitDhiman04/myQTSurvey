@@ -21,7 +21,7 @@ const LogIn = () => {
         />
         <div className="relative z-[1]">
           <LoginForm />
-          <div className="pb-2 pt-5 text-white font-bold text-center text-sm">
+          <div className="pb-2 pt-5 text-[#293072] font-bold text-center text-sm">
             <Link href="#">Forgot Password</Link>
           </div>
         </div>

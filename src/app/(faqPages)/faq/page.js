@@ -24,35 +24,35 @@ export default function SupportRequestPage() {
   const faqCardData = [
     {
       urls: "account",
-      logoImg: "/images/account-icon.png",
+      logoImg: "/images/account.png",
       title: "Account",
       subTittle:
         "Email, passwords, deactivations, and other account-related answers.",
     },
     {
       urls: "earn",
-      logoImg: "/images/earn-icon1.png",
+      logoImg: "/images/earnings.png",
       title: "Earn",
       subTittle:
         "Surveys, offers, videos, miscredits, and answers to other earning-related questions.",
     },
     {
       urls: "#",
-      logoImg: "/images/referrals-icon.png",
+      logoImg: "/images/referral.png",
       title: "Referrals",
       subTittle:
         "Referring friends, invite links, and how much you earn from referrals.",
     },
     {
       urls: "#",
-      logoImg: "/images/cart-icon.png",
+      logoImg: "/images/reward.png",
       title: "Rewards",
       subTittle:
         "Rewards store, specific reward questions, troubleshooting, and other reward inquiries.",
     },
     {
       urls: "general",
-      logoImg: "/images/general-icon1.png",
+      logoImg: "/images/general.png",
       title: "General",
       subTittle:
         "Tips, how it works, notifications, technical questions and everything else.",

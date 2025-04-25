@@ -20,8 +20,8 @@
 }
 
 .linkComp {
-  padding: 12px;
-  border-radius: 16px;
+  padding: 6px 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -35,28 +35,27 @@
 }
 
 .logIn {
-  border: 1px solid #293072;
-  background: transparent;
-  color: #293072;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 5px 10px;
   outline: none;
   display: flex;
   align-items: center;
+  transition: 0.1s ease-in;
   gap: 8px;
 }
 
 .logOut {
+  transition: 0.1s ease-in;
   border: 1px solid #293072;
   color: #fff;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 5px 10px;
   outline: none;
   /* border: none; */
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #293072;
+  
 }
 
 .logOut:hover {
@@ -97,10 +96,7 @@
   }
   
   @media screen and (max-width:600px) {
-    .immlogo {
-      margin-right: 30px;
-      width: 125px;
-  }
+    
     .main_header {
     padding: 10px;
 }

@@ -56,7 +56,7 @@ const headerSidebar = () => {
         data-drawer-toggle="sidebar-multi-level-sidebar"
         aria-controls="sidebar-multi-level-sidebar"
         type="button"
-        className={`cursor-pointer relative inline-flex items-center p-2 text-sm rounded-xl text-gray-500 hover:bg-gray-800 focus:outline-none  focus:ring-gray-200`}
+        className={`cursor-pointer relative inline-flex items-center p-2 text-sm rounded-xl text-gray-500 hover:bg-[#e1d9ff] focus:outline-none  focus:ring-gray-200`}
       >
         <span className="sr-only">Open sidebar</span>
         <svg
@@ -66,7 +66,7 @@ const headerSidebar = () => {
           viewBox="0 0 32 32"
         >
           <path
-            fill="#fff"
+            fill="#293072"
             d="M28 16a1 1 0 0 1-1 1H5a1 1 0 0 1 0-2h22a1 1 0 0 1 1 1M5 9h22a1 1 0 1 0 0-2H5a1 1 0 0 0 0 2m22 14H5a1 1 0 0 0 0 2h22a1 1 0 0 0 0-2"
           ></path>
         </svg>

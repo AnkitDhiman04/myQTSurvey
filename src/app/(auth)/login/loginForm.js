@@ -46,13 +46,12 @@ export default function LoginCard() {
 
 
   return (
-    <div className="max-w-md w-[360px] p-4 mx-auto bg-white rounded-3xl z-[1]">
+    <div className="max-w-md w-[360px] p-4 mx-auto bg-[rgba(255,255,255,0.1)] backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-3xl z-[1]">
       <h2 className="text-2xl font-semibold text-center mb-4 text-[#293072]">Welcome back!</h2>
 
       <div className="space-y-3 mb-4">
         <button
-          className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50"
-          style={{ borderColor: "rgb(234, 234, 234)" }}
+          className="flex items-center border-[#29307270] w-full border rounded-md px-4 py-2 hover:bg-gray-50"
         >
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
@@ -61,8 +60,7 @@ export default function LoginCard() {
         </button>
 
         <button
-          className="flex items-center w-full border rounded-md px-4 py-2 hover:bg-gray-50"
-          style={{ borderColor: "rgb(234, 234, 234)" }}
+          className="flex items-center w-full border rounded-md px-4 py-2 border-[#29307270] hover:bg-gray-50"
         >
           <Image
             src="/images/facebook.png"
@@ -77,9 +75,9 @@ export default function LoginCard() {
       </div>
 
       <div className="flex items-center mb-4">
-        <div className="flex-grow h-px bg-gray-200" />
-        <span className="mx-2 text-sm text-gray-400">or</span>
-        <div className="flex-grow h-px bg-gray-200" />
+        <div className="flex-grow h-px bg-[#29307270]" />
+        <span className="mx-2 text-sm text-[#29307270]">or</span>
+        <div className="flex-grow h-px bg-[#29307270]" />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -87,25 +85,23 @@ export default function LoginCard() {
            name="username"
           type="text"
           placeholder="Email Address"
-          className="w-full border rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
-          style={{ borderColor: "rgb(234, 234, 234)" }}
+          className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
+          
         />
         <input
           name="password"
           type="password"
           placeholder="Password"
-          className="w-full border rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
-          style={{ borderColor: "rgb(234, 234, 234)" }}
+          className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
         />
 
         {loginError && (
-          <p className="text-sm text-center text-red-600">{loginError}</p>
+          <p className="text-sm text-center text-var(--text-color-red)">{loginError}</p>
         )}
 
         <button
           type="submit"
-          className="w-full text-white font-semibold py-3 mt-5 rounded-full transition cursor-pointer"
-          style={{ backgroundColor: "rgb(236, 42, 77)" }}
+          className="w-full text-white font-semibold bg-[#293072] hover:bg-[#5c3bcf] py-3 mt-5 rounded-full transition cursor-pointer"
         >
           Continue
         </button>
