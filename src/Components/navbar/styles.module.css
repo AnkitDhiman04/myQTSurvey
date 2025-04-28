@@ -46,7 +46,6 @@
 
 .logOut {
   transition: 0.1s ease-in;
-  border: 1px solid #293072;
   color: #fff;
   border-radius: 8px;
   padding: 5px 10px;

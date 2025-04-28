@@ -436,7 +436,7 @@ const AboutMe = () => {
           {current.questions.map((item, index) => (
               <div key={index} className="flex items-start flex-col gap-2 mb-8">
                 <div className="flex justify-center items-center gap-3 ">
-                  <div className="flex justify-center items-center h-[20px] w-[20px] bg-red-500 rounded-full">
+                  <div className="flex justify-center items-center h-[20px] w-[20px] bg-[#5C3BCF] rounded-full">
                     {selectedAnswers[item.name] || textAnswers[item.name] ? (
                       <svg
                         stroke="currentColor"
@@ -516,7 +516,7 @@ const AboutMe = () => {
           <div className="flex gap-3">
             <button
               onClick={goPrevious}
-              className="rounded-full bg-[#f33552] hover:bg-red-500 text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
+              className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
             >
               <svg
                 stroke="currentColor"
@@ -537,7 +537,7 @@ const AboutMe = () => {
 
             <button
               onClick={goNext}
-              className="rounded-full bg-[#f33552] hover:bg-red-500 text-white h-[45px] w-[45px] flex justify-center items-center"
+              className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white h-[45px] w-[45px] flex justify-center items-center"
             >
               <svg
                 stroke="currentColor"

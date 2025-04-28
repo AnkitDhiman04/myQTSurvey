@@ -1,7 +1,6 @@
 // components/RewardsSection.js
 
 import Link from "next/link";
-import RewardCard from "./RewardCard.js";
 import third from "./RewardSection.module.css";
 import PriceCard from "@/Components/commonComponents/pricecard.js";
 
@@ -25,6 +24,7 @@ const PriceCardData = [
   { Time: 11, Price: 1.14, Points: "1135", Ratings: 24 },
   { Time: 19, Price: 2.25, Points: "2248", Ratings: 28 },
   { Time: 20, Price: 0.91, Points: "911", Ratings: 23 },
+  
 ];
 
 export default function RewardsSection() {
@@ -42,7 +42,7 @@ export default function RewardsSection() {
 
       <div
         style={{ width: "85%" }}
-        className="w-full max-w-[1400px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 my-[40px]"
+        className="w-full max-w-[1400px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-5 my-[40px]"
       >
         {/* {rewards.map((item, idx) => (
           <RewardCard

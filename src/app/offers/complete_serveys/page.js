@@ -27,7 +27,6 @@ const PriceCardData = [
   { Time: 20, Price: 0.91, Points: "911", Ratings: 23 },
 ];
 
-
 export default function Servey() {
   const [selected, setSelected] = useState("Featured");
   const [open, setOpen] = useState(false);
@@ -42,7 +41,6 @@ export default function Servey() {
     indexOfLastItem
   );
 
- 
   const options = [
     "Featured",
     "Fastest",
@@ -71,13 +69,13 @@ export default function Servey() {
     }
   };
 
-  const user=true
+  const user = true;
 
   return (
     <section className={` pt-30 pb-10 md:px-5`}>
       <div className="w-full max-w-[67rem] mx-auto p-5 md:p-0">
         {/* user plan auth section */}
-        {user ? (
+        {/* {user ? (
           <>
             <div className=" flex flex-col gap-[24px] ">
               <h1 className="text-[28px] md:text-[32px] font-semibold">
@@ -86,7 +84,6 @@ export default function Servey() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div className="rounded-3xl flex flex-col gap-[32px] p-[16px] bg-gray-100">
                   <div className="top flex flex-col gap-3">
-                    {/* Checkmark SVG */}
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -110,7 +107,6 @@ export default function Servey() {
                       </span>
                       <div className="points text-xs md:text-sm text-black flex items-center gap-2">
                         <span>Earn $0.02 / 20</span>
-                        {/* Coin SVG */}
                        
                         <img src="/images/QT.svg"/>
                       </div>
@@ -126,38 +122,21 @@ export default function Servey() {
           </>
         ) : (
           ""
-        )}
+        )} */}
+       
 
         {/* first section */}
-        <div className="pro_tip_section flex flex-col gap-7 ">
-          <div className="pro_tip_section mt-[2rem] flex gap-2 items-center">
-            <h2 className="text-[28px] md:text-[32px] font-semibold">
-              Hot Surveys
-            </h2>
-            <span>
-              <img src="/images/Qmark.svg" className="w-7 h-7" />
-            </span>
-          </div>
-          <div
-            className="border border-dashed p-5 rounded-2xl flex flex-col gap-3"
-            style={{
-              backgroundColor: "rgb(244, 249, 255)",
-              borderColor: "rgb(187, 213, 244)",
-            }}
-          >
-            <div className="flex gap-2 items-center">
-              <img src="/images/proTip.svg" className="w-4 h-4" />
-              <h2 className="text-base font-semibold text-[#5C3BCF]">
-                PRO TIP
-              </h2>
-            </div>
-            <p className="text-sm">
-              To earn more from GrabPoints paid surveys, stay honest, don’t rush
-              your responses, and avoid giving fake information. If you don’t
-              qualify for one survey, keep trying—your genuine participation
-              pays off!
-            </p>
-          </div>
+        <div className="py-3">
+          <h2 className="text-[45px] md:text-[50px] text-[#293072] my-[10px] font-bold">
+            India&rsquo;s most popular gift cards
+          </h2>
+          <p className="">
+            At QTSurvey, you&rsquo;ll get rewards and free gift cards across a
+            number of top brands to suit all lifestyles. Whether you&rsquo;re
+            saving on your weekly shopping, earning a free meal or using rewards
+            to pay for a day out, there are so many ways to benefit from being a
+            QTSurvey member. Take a look at the survey rewards you can earn.
+          </p>
         </div>
 
         {/* section section */}
@@ -218,7 +197,7 @@ export default function Servey() {
 
         {/* third section  */}
         <div className="pro_tip_section flex flex-col gap-7 pb-5">
-          <div className="flex gap-3 flex-wrap justify-center md:justify-start">
+          <div className="flex gap-10 flex-wrap justify-center md:justify-start ">
             {currentPriceCard.map((item, index) => (
               <PriceCard
                 key={index}
@@ -301,7 +280,7 @@ export default function Servey() {
               <img src="/images/Qmark.svg" className="w-7 h-7" />
             </span>
           </div>
-          <div className="flex gap-3 flex-wrap justify-center md:justify-start">
+          <div className="flex gap-10 flex-wrap justify-center md:justify-start">
             <ServeyImgCard
               logoImg={"/images/cpx-research.webp"}
               tittle={"Earn"}
@@ -361,7 +340,7 @@ export default function Servey() {
             <li className="py-4">
               <span className="font-bold">Keep Trying</span> <br />
               <p className="pt-1">
-                If you don’t qualify for a particular survey, don’t be
+                If you don&rsquo;t qualify for a particular survey, don&rsquo;t be
                 discouraged. New paid surveys are added regularly, so staying
                 persistent will lead to better results and higher earnings.
               </p>

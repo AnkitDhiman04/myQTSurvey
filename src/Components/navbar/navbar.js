@@ -3,20 +3,27 @@
 import Link from "next/link";
 import styles from "./styles.module.css";
 import { FaTrophy } from "react-icons/fa";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MdAssignment, MdShoppingCart } from "react-icons/md";
 import Image from "next/image";
 import HeaderSidebar from "../commonComponents/headerSidebar";
 import { useSelector } from 'react-redux';
+import { useEffect } from "react";
 
 
 export default function Header() {
+ const router = useRouter();
 
   const pathname = usePathname();
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
   const { user, isAuthenticated } = useSelector((state) => state.LoadUser);
-  
+  useEffect(() => {
+
+        if (!user) {
+          router.push('/');
+        }
+      }, [user]);
 
   return (
     <>
@@ -99,7 +106,7 @@ export default function Header() {
                 </svg>
                 <span>Sign In</span>
               </Link>
-              <Link href="/signup" className={`hover:shadow-[2px_4px_10px_rgba(33,0,150,0.2)] bg-[#293072] hover:bg-[#5c3bcf] ${styles.logOut}`}>
+              <Link href="/signup" className={`hover:shadow-[2px_4px_10px_rgba(33,0,150,0.2)] border border-[#293072] bg-[#293072] hover:bg-[#5c3bcf] hover:border-[#5c3bcf] ${styles.logOut}`}>
                 <svg
                   stroke="currentColor"
                   fill="currentColor"

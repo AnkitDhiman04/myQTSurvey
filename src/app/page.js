@@ -8,10 +8,14 @@ import RewardsSection from "../Components/homeSection/RewardSection/RewardsSecti
 import FaqSection from "../Components/commonComponents/FaqSection";
 import LiveCashouts from "../Components/homeSection/LiveCashout/LiveCashOut";
 import MobileSlider from "../Components/homeSection/mobileSlider/slider";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useRouter } from 'next/navigation';
+
 
 export default function Home() {
+   const router = useRouter();
+  
   const [openIndex, setOpenIndex] = useState(null);
 
   const handleToggle = (index) => {
@@ -19,6 +23,11 @@ export default function Home() {
   };
 
   const { user,loading } = useSelector((state) => state.LoadUser);
+  useEffect(() => {
+        if (user) {
+          router.push('/offers/complete_serveys');
+        }
+      }, [user]);
 
 
   const faqData = [
@@ -113,18 +122,14 @@ export default function Home() {
       <div
         className={`w-full max-w-[1080px] mx-auto flex flex-col lg:flex-row items-center  ${main.first_sec}`}
       >
-        {/* <img
-          src="/images/bg-opaque.webp"
-          alt="Logo"
-          className={main.firstimg}
-        /> */}
+       
 
         <div className={main.left}>
           <h1
             className={`text-[40px] md:text-[56px] font-bold leading-[114%] ${main.get_paid_title}`}
           >
             Earn Free Cash and Gift <br className="md:block hidden" /> Cards by
-            <span className="text-[var(--text-color-red)]">Taking Surveys</span>
+            <span className="text-[var(--text-color-red)]"> Taking Surveys</span>
           </h1>
           <p className={main.info}>
             Join millions of users and make money by just taking surveys!

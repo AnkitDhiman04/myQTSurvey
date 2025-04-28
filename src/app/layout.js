@@ -18,13 +18,17 @@ export default function RootLayout({ children }) {
   const forgeneral = pathname === "/general";
   const forwelcome = pathname === "/welcome-page";
 
-  
   return (
-   <ReduxProvider>
-  
+    <ReduxProvider>
       <html lang="en">
         <head>
-          <link rel="icon" href="/images/redserveylog.svg" />
+          <link rel="icon" href="/images/QT.svg" />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+            rel="stylesheet"
+          ></link>
           {/* Font Awesome CDN */}
         </head>
         <body>
@@ -38,9 +42,9 @@ export default function RootLayout({ children }) {
             !forearn &&
             !forgeneral &&
             !forwelcome && <Header />}
-          
+
           {children}
-        
+
           {/* Footer  */}
           {!forLg &&
             !forSu &&
@@ -52,7 +56,6 @@ export default function RootLayout({ children }) {
             !forwelcome && <Footer />}
         </body>
       </html>
-    
     </ReduxProvider>
   );
 }

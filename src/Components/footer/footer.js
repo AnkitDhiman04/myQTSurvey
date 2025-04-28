@@ -5,31 +5,19 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1A1A1A] text-white py-10 px-6 max-w-8xl">
+    <footer className="bg-[#1A1A1A] text-white pt-10 pb-5 px-6 max-w-8xl">
           <div className="max-w-[68rem] mx-auto gap-8 text-sm">
 
             <img src="/images/QTSURVEY_LOGO_DARK.svg" alt="Logo" className="w-[100px] md:w-[200px] mb-5" />
           </div>
-      <div className="max-w-[68rem] mx-auto grid grid-cols-2 sm:grid-cols-1 md:grid-cols-5 text-sm">
+      <div className="max-w-[68rem] mx-auto grid grid-cols-2 sm:grid-cols-1 md:grid-cols-3 text-sm">
         {/* Logo + Language */}
-        <div>
-          <div className="flex items-center gap-2">
-          
-          
-            <img
-              src="https://flagcdn.com/w40/gb.png"
-              alt="English"
-              className="w-6 h-6 rounded-full"
-            />
-            <span>English</span>
-            <span className="text-xs">▼</span>
-          </div>
-        </div>
+        
 
         {/* Support */}
         <div>
           <h3 className="text-lg font-semibold mb-3">Support</h3>
-          <ul className="space-y-1 text-white">
+          <ul className="space-y-2 text-gray-300">
             <li><Link href="/faq" className="hover:underline">FAQ</Link></li>
             <li><Link href="/contact" className="hover:underline">Contact</Link></li>
           </ul>
@@ -47,18 +35,16 @@ export default function Footer() {
         {/* Network */}
         <div>
           <h3 className="text-lg font-semibold mb-3">Our Network</h3>
-          <Link href="#" className="text-white hover:underline">ZoomBucks</Link>
-        </div>
-
-        <div></div>
-      </div>
-
-      <div className="max-w-[68rem] mx-auto mt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-300 space-y-2 md:space-y-0">
-        <div className="flex space-x-1">
+          <div className="flex flex-col space-y-2 text-gray-300">
           <Link href="/privacy" className=" hover:underline">Privacy Policy</Link>
-          <span>|</span>
            <Link href="/terms" className="hover:underline">Terms of Service</Link>
         </div>
+        </div>
+
+      </div>
+
+      <div className=" mx-auto mt-8 pt-5 text-center border-t border-gray-600 text-xs text-gray-300 space-y-2 md:space-y-0">
+        
         <div>Copyright © 2025 Reward Holdings Ltd.</div>
       </div>
       

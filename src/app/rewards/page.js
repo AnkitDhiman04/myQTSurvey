@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import FAQ from "../../Components/commonComponents/FaqSection";
 import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
 import FilterModal from "@/Components/homeSection/RewardSection/FilterModal";
+import Link from "next/link";
+
 
 const rewards = [
   { id: "1", name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
@@ -211,7 +213,7 @@ export default function RewardPage() {
     }
   };
 
-  const user = true;
+  const user = false;
 
   return (
     <section className={`pt-30 md:px-5`}>
@@ -222,9 +224,7 @@ export default function RewardPage() {
         {user ? (
           <div className="rounded-2xl bg-gray-100 border border-gray-200 flex flex-col md:flex-row gap-2 text-black mb-[32px] p-[20px]">
             <div className="text-sm md:text-base w-[100%] xl:w-[40%] font-semibold flex flex-wrap items-center gap-1">
-              You need <span>2,250</span>{" "}
-              
-              <img src="/images/QT.svg"/>
+              You need <span>2,250</span> <img src="/images/QT.svg" />
               to redeem your first reward!
             </div>
             <div className="w-[100%] xl:w-[60%] items-center">
@@ -270,28 +270,54 @@ export default function RewardPage() {
           ""
         )}
 
-        {/* first section */}
-        <div className="pro_tip_section flex flex-col gap-7">
-          <div
-            className="border border-dashed p-5 rounded-2xl flex flex-col gap-3"
-            style={{
-              backgroundColor: "rgb(244, 249, 255)",
-              borderColor: "rgb(187, 213, 244)",
-            }}
-          >
-            <div className="flex gap-2 items-center">
-              <img src="/images/proTip.svg" className="w-4 h-4" />
-              <h2 className="text-base font-semibold text-[#5C3BCF]">
-                PRO TIP
+        {/* new section here */}
+        <div className="py-10 px-5 text-white bg-[#293072] text-base leading-7 relative">
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2">
+              <h2 className="text-[25px] md:text-[45px] text-white mb-[20px] font-bold">
+                QTSurvey Survey Rewards
               </h2>
+              <p>
+                Get rewards for every survey you complete and 10 free QTSurvey
+                when you join today!{" "}
+              </p>
+              <p>
+                Discover what QTSurvey has to offer below with our wide range of
+                rewards from top e-commerce brands like PayPal, Flipkart and
+                high street retailers including Pantaloons, and Shoppers Stop.{" "}
+              </p>
+              <p>
+                Whether You&rsquo;re new to QTSurvey or are an existing member
+                of our community, learn how to earn survey rewards and save
+                money on your favourite brands!
+              </p>
             </div>
-            <p className="text-sm">
-              GrabPoints offers hundreds of rewards—including Visa, PayPal, ACH,
-              and Venmo—so you can choose the option that’s right for you. Once
-              you reach 3,000 points (equivalent to $3), you can redeem
-              instantly and start enjoying your earnings right away!
-            </p>
+            <div className="pt-5">
+            <Link
+              href="/signup"
+              className="py-3 px-10 bg-white text-[#293072] cursor-pointer font-semibold rounded-full "
+            >
+              Get Rewards
+            </Link>
+          </div>          
           </div>
+          {/* <div className="absolute left-0 bottom-[-99px] w-full border-t-[100px] border-r-[20vw] border-transparent border-solid border-r-[#303F9E] transform -scale-x-100 sm:border-r-[15vw] md:border-r-[10vw] lg:border-r-[70vw]">
+</div> */}
+        </div>
+
+        {/* first section */}
+        <div className="py-3">
+          <h2 className="text-[45px] md:text-[50px] font-filsonBold text-[#293072] my-[10px] font-bold">
+            India&rsquo;s most popular gift cards
+          </h2>
+          <p className="">
+            At QTSurvey, you&rsquo;ll get rewards and free gift cards across a
+            number of top brands to suit all lifestyles. Whether you&rsquo;re
+            saving on your weekly shopping, earning a free meal or using rewards
+            to pay for a day out, there are so many ways to benefit from being a
+            QTSurvey member. Take a look at the survey rewards you can earn.
+          </p>
+          
         </div>
 
         {/* second section */}
@@ -416,7 +442,6 @@ export default function RewardPage() {
                 currentPage === 1 ? "rgb(234, 235, 237)" : "#293072",
             }}
           >
-            
             <svg
               stroke="currentColor"
               fill="none"
@@ -443,7 +468,6 @@ export default function RewardPage() {
                 currentPage === totalPages ? "rgb(234, 235, 237)" : "#293072",
             }}
           >
-            
             <svg
               stroke="currentColor"
               fill="none"
@@ -491,15 +515,15 @@ export default function RewardPage() {
               </span>{" "}
               <br />
               <p className="pt-1">
-                Once you’ve accumulated enough points, redeem them right
-                away—rewards are delivered quickly, so there’s no long waiting
-                period to access your earnings.
+                Once you&rsquo;ve accumulated enough points, redeem them right
+                away—rewards are delivered quickly, so there&rsquo;s no long
+                waiting period to access your earnings.
               </p>
             </li>
             <p className="py-3">
               Whether you prefer cash or gift cards, pick the reward that best
               suits your lifestyle. With multiple payout methods available,
-              you’re in control of how you enjoy your GrabPoints earnings.
+              you&rsquo;re in control of how you enjoy your GrabPoints earnings.
             </p>
           </ul>
         </div>
