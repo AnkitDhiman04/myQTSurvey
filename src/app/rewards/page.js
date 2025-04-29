@@ -362,7 +362,7 @@ export default function RewardPage() {
                 </form>
               </div>
 
-              <button
+              {/* <button
                 onClick={() => setShowModal(true)}
                 className="filter-btn cursor-pointer p-[8px] bg-gray-100 flex items-center rounded-xl border border-gray-200"
                 tabIndex={0}
@@ -379,7 +379,8 @@ export default function RewardPage() {
                     d="M12.75 12.75h-9a.75.75 0 1 1 0-1.5h9a.75.75 0 1 1 0 1.5m-6.75 6a.75.75 0 0 0-.75-.75h-1.5a.75.75 0 1 0 0 1.5h1.5a.75.75 0 0 0 .75-.75M9 21v-1.5h11.25a.75.75 0 1 0 0-1.5H9v-1.5a.75.75 0 1 0-1.5 0V21A.75.75 0 1 0 9 21M9 5.25a.75.75 0 0 0-.75-.75h-4.5a.75.75 0 0 0 0 1.5h4.5A.75.75 0 0 0 9 5.25m3 2.25V6h8.25a.75.75 0 1 0 0-1.5H12V3a.75.75 0 1 0-1.5 0v4.5a.75.75 0 1 0 1.5 0m4.5 6.75v-1.5h3.75a.75.75 0 1 0 0-1.5H16.5v-1.5a.75.75 0 1 0-1.5 0v4.5a.75.75 0 1 0 1.5 0"
                   />
                 </svg>
-              </button>
+              </button> */}
+
               <FilterModal
                 show={showModal}
                 onClose={() => setShowModal(false)}
@@ -489,7 +490,7 @@ export default function RewardPage() {
         {/* fourth section */}
         <div className="py-5 ">
           <h2 className="font-bold text-2xl">
-            How to Redeem Your GrabPoints Rewards
+            How to Redeem Your QTSurvey Rewards
           </h2>
           <ul className="list-decimal ps-4 pt-1">
             <li className="pt-4">
@@ -505,7 +506,7 @@ export default function RewardPage() {
               <br />
               <p className="pt-1">
                 From digital gift cards to cash options like Visa, PayPal, ACH,
-                and Venmo, GrabPoints provides a wide range of reward choices to
+                and Venmo, QTSurvey provides a wide range of reward choices to
                 fit your preferences.
               </p>
             </li>
@@ -523,7 +524,7 @@ export default function RewardPage() {
             <p className="py-3">
               Whether you prefer cash or gift cards, pick the reward that best
               suits your lifestyle. With multiple payout methods available,
-              you&rsquo;re in control of how you enjoy your GrabPoints earnings.
+              you&rsquo;re in control of how you enjoy your QTSurvey earnings.
             </p>
           </ul>
         </div>

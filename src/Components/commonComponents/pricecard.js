@@ -81,7 +81,7 @@ export default function PriceCard({ time, price, pvalue, rating }) {
           <div className="absolute bottom-0 right-0 border-b-[8px] border-r-[8px] border-[#293072] w-22 h-22"></div>
         </div>
         
-        <div className="flex flex-col items-center gap-2 border border-gray-200 bg-[rgba(255,255,255,0.1)] px-2 py-4 backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.20)]">
+        <div className="flex flex-col items-center gap-2 border border-gray-200 bg-[rgba(255,255,255,0.1)] px-2 pb-4 pt-1 backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.20)]">
           <div
             className={` ${
               user ? "block" : "hidden"

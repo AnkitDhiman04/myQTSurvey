@@ -302,7 +302,7 @@ export default function Servey() {
         {/* sixth section */}
         <div className="pb-5">
           <h2 className="font-bold text-2xl">
-            How to Succeed with GrabPoints Paid Surveys
+            How to Succeed with QTSurvey Paid Surveys
           </h2>
           <ul className="list-disc ps-4 pt-1">
             <li className="pt-4">
@@ -332,7 +332,7 @@ export default function Servey() {
             <li className="pt-4">
               <span className="font-bold">Update Your Profile</span> <br />
               <p className="pt-1">
-                Keep your GrabPoints account information up to date. Detailed
+                Keep your QTSurvey account information up to date. Detailed
                 demographics and current interests improve your eligibility for
                 more paid surveys that fit your lifestyle.
               </p>

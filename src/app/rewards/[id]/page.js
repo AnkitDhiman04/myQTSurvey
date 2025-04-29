@@ -141,10 +141,7 @@ export default function RewardDetails() {
           
         >
           <div className="">
-            <div className="py-[32px] gap-4 p-4" style={{
-            background:
-              "linear-gradient(45deg, rgb(223, 24, 100) 0%, rgb(240, 54, 88) 50%)",
-          }}>
+            <div className="py-[32px] gap-4 p-4 bg-[#293072]">
             <div className="w-full max-w-[1080px] mx-auto">
             <div className="inline-flex items-center gap-[24px]">
               <div className="w-full h-auto max-w-[232px] rounded-xl">
@@ -184,7 +181,7 @@ export default function RewardDetails() {
                       strokeWidth="2"
                       viewBox="0 0 24 24"
                       aria-hidden="true"
-                      className="w-5 h-5 text-red-600"
+                      className="w-5 h-5 text-[#293072]"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path

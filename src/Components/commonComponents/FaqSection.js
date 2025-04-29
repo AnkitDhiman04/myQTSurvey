@@ -4,7 +4,6 @@
 import { useEffect } from 'react';
 
 
-
 export default function FAQ({ question, answer, isOpen, onClick }) {
 
   useEffect(() => {
