@@ -1,6 +1,6 @@
 // lib/features/auth/loadUserSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { loadUser } from '../../api'; 
+// import { loadUser } from '../../api'; 
 import cookies from 'js-cookie';
 
 

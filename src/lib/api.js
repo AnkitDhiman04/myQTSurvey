@@ -1,25 +1,27 @@
 import axios from "axios";
 import cookies from "js-cookie";
 
-const USER_API_URL = "https://dummyjson.com";
+// const USER_API_URL = "https://dummyjson.com";
 
 // Login user
-export async function login({ username, password }) {
+export async function login({ email, password }) {
   try {
     const response = await axios.post(
-      "https://dummyjson.com/user/login",
+      "http://localhost:8585/api/u1/auth/login",
       {
-        username,
+        email,
         password,
       },
       {
         headers: { "Content-Type": "application/json" },
+        // withCredentials: true,
       }
     );
+    
 
     const { ...user } = response.data;
     
-    const token = user.accessToken;
+    const token = user.token;
     cookies.set("access_token", token, { expires: 7 });
     return { token, user };
   } catch (error) {
@@ -30,24 +32,29 @@ export async function login({ username, password }) {
 // Sign up user
 export async function signup({ firstName, lastName, email, password }) {
   try {
-    const response = await axios.post(`${USER_API_URL}/users/add`, {
-      firstName,
-      lastName,
+
+    
+
+    const response = await axios.post(`http://localhost:8585/api/u1/auth/signup`, {
       email,
       password,
+      firstName,
+      lastName,
+    },{
+      headers: { "Content-Type": "application/json" },
+      // withCredentials: true,
     });
 
+    console.log(response);
+    
+
     const user = response.data;
-    console.log(user);
 
-    const token = user.accessToken;
-    console.log(token);
+    const token = user.token;
 
-    if (!token) {
-      throw new Error("Token not received");
-    }
-
-    // localStorage.setItem("token", token);
+    // if (!token) {
+    //   throw new Error("Token not received");
+    // }
 
     return { token, user };
   } catch (error) {
@@ -67,27 +74,27 @@ export async function allUsers() {
 }
 
 // load user
-export async function loadUser() {
-  try {
-    const token = cookies.get("access_token");
+// export async function loadUser() {
+//   try {
+//     const token = cookies.get("access_token");
 
-    if (!token) throw new Error("Token not found");
+//     if (!token) throw new Error("Token not found");
 
-    const response = await axios.get(`https://dummyjson.com/auth/me`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      }
-    });
+//     const response = await axios.get(`https://dummyjson.com/auth/me`, {
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//       }
+//     });
 
-    const user = response.data;
+//     const user = response.data;
     
 
-    return { token, user };
-  } catch (error) {
-    console.error(error);
-    throw new Error("LoadUser Request failed");
-  }
-}
+//     return { token, user };
+//   } catch (error) {
+//     console.error(error);
+//     throw new Error("LoadUser Request failed");
+//   }
+// }
 
 // logout
 export function logout() {

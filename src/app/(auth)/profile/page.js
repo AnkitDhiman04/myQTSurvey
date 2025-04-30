@@ -21,13 +21,13 @@ const Profile = () => {
   });
   const [copied, setCopied] = useState(false);
 
-  const { user } = useSelector((state) => state.LoadUser);
+  // const { user } = useSelector((state) => state.LoadUser);
 
-  useEffect(() => {
-    if (!user) {
-      router.push('/login');
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (!user) {
+  //     router.push('/login');
+  //   }
+  // }, [user]);
 
 
   const [formData, setFormData] = useState({

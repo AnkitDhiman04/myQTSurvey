@@ -16,13 +16,12 @@ export default function SignupForm() {
   const dispatch = useDispatch();
 
   const { loading } = useSelector((state) => state.newUser);
-  const { user } = useSelector((state) => state.LoadUser);
 
-  useEffect(() => {
-    if (user) {
-      router.push("/offers/complete_serveys");
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user) {
+  //     router.push("/offers/complete_serveys");
+  //   }
+  // }, [user]);
 
   const handleSubmit = (e) => {
     e.preventDefault();

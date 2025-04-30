@@ -6,9 +6,9 @@ import Cookies from 'js-cookie';
 
 export const login = createAsyncThunk(
   'auth/login',
-  async ({ username, password }, { rejectWithValue }) => {
+  async ({ email, password }, { rejectWithValue }) => {
     try {
-      const {token, user } = await loginApi({ username, password });
+      const {token, user } = await loginApi({ email, password });
           
       Cookies.set('token', token, {
         expires: 7,

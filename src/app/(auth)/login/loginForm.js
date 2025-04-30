@@ -8,60 +8,54 @@ import {
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";
-import cookies from 'js-cookie';
-import {loadUserThunk} from '../../../lib/reducers/auth/loadUserSlice'
-
+import cookies from "js-cookie";
+import { loadUserThunk } from "../../../lib/reducers/auth/loadUserSlice";
 
 export default function LoginCard() {
   const dispatch = useDispatch();
   const router = useRouter();
-  const { isAuthenticated, error: loginError } = useSelector((state) => state.user);
-  
-  
+  const { isAuthenticated, error: loginError } = useSelector(
+    (state) => state.user
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const username = e.target.username.value.trim();
+    const email = e.target.email.value.trim();
     const password = e.target.password.value.trim();
-  
-    if (!username || !password) {
+
+    if (!email || !password) {
       alert("Please enter both username and password.");
       return;
     }
-  
-    dispatch(login({ username, password }))
-      
+
+    dispatch(login({ email, password }));
   };
-  
 
   useEffect(() => {
     if (isAuthenticated) {
       dispatch(clearError());
-      
+
       router.push("/offers/complete_serveys");
 
-      dispatch(loadUserThunk())
+      dispatch(loadUserThunk());
     }
   }, [isAuthenticated, dispatch, router]);
 
-
   return (
     <div className="max-w-md w-[360px] p-4 mx-auto bg-[rgba(255,255,255,0.1)] backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-3xl z-[1]">
-      <h2 className="text-2xl font-semibold text-center mb-4 text-[#293072]">Welcome back!</h2>
+      <h2 className="text-2xl font-semibold text-center mb-4 text-[#293072]">
+        Welcome back!
+      </h2>
 
       <div className="space-y-3 mb-4">
-        <button
-          className="flex items-center border-[#29307270] w-full border rounded-md px-4 py-2 hover:bg-gray-50"
-        >
+        <button className="flex items-center border-[#29307270] w-full border rounded-md px-4 py-2 hover:bg-gray-50">
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Google
           </span>
         </button>
 
-        <button
-          className="flex items-center w-full border rounded-md px-4 py-2 border-[#29307270] hover:bg-gray-50"
-        >
+        <button className="flex items-center w-full border rounded-md px-4 py-2 border-[#29307270] hover:bg-gray-50">
           <Image
             src="/images/facebook.png"
             alt="Facebook"
@@ -82,11 +76,10 @@ export default function LoginCard() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
-           name="username"
-          type="text"
+          name="email"
+          type="email"
           placeholder="Email Address"
           className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
-          
         />
         <input
           name="password"
@@ -96,7 +89,9 @@ export default function LoginCard() {
         />
 
         {loginError && (
-          <p className="text-sm text-center text-var(--text-color-red)">{loginError}</p>
+          <p className="text-sm text-center text-var(--text-color-red)">
+            {loginError}
+          </p>
         )}
 
         <button

@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { completeSignup } from "../../../lib/reducers/auth/signupSlice";
+import {
+  completeSignup,
+  signupThunk,
+  updateTempUserName,
+} from "../../../lib/reducers/auth/signupSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
@@ -16,11 +20,11 @@ export default function WelcomePage() {
   const { user, loading, isAuthenticated } = useSelector(
     (state) => state.newUser
   );
-  useEffect(() => {
-    if (!user) {
-      router.push("/signup");
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   if (user) {
+  //     router.push("/signup");
+  //   }
+  // }, [user]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,7 +33,6 @@ export default function WelcomePage() {
       setError("Please enter your name.");
       return;
     }
-    console.log(firstName, lastName);
 
     const temp = JSON.parse(sessionStorage.getItem("tempSignup"));
 
@@ -40,14 +43,8 @@ export default function WelcomePage() {
     }
 
     try {
-      dispatch(
-        completeSignup({
-          email: temp.email,
-          password: temp.password,
-          firstName,
-          lastName,
-        })
-      );
+      dispatch(updateTempUserName({ firstName, lastName }));
+      dispatch(signupThunk());
 
       sessionStorage.removeItem("tempSignup");
 

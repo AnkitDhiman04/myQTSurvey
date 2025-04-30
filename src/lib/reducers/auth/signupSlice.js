@@ -1,64 +1,72 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import cookies from 'js-cookie';
-import { signup } from '../../api'; 
+import { signup } from '../../api';
 
-
+// Thunk that completes signup using both tempUser (email, password) and form values (firstName, lastName)
 export const signupThunk = createAsyncThunk(
   'signup/signupThunk',
-  async ({ firstName, lastName, email, password }, { rejectWithValue }) => {
+  async (_, { getState, rejectWithValue }) => {
     try {
-     
-      const existingToken = cookies.get('access_token');
-      
-      if (existingToken) {
-        return rejectWithValue('User is already authenticated');
-      }
-      
-    
-      const { user } = await signup({ firstName, lastName, email, password });
-      
-      const token = cookies.get('access_token');
-      console.log(token);
-      
-      cookies.set('access_token', token, { expires: 7 });  
+      const state = getState().newUser;
+      const { tempUser } = state;
 
-      return { token, user }; 
+      // Ensure that we have email, password, firstName, and lastName
+      if (!tempUser || !tempUser.email || !tempUser.password || !tempUser.firstName || !tempUser.lastName) {
+        return rejectWithValue('Missing required fields');
+      }
+
+      // Now make the API call with the provided data
+      const { token, user } = await signup({
+        email: tempUser.email,
+        password: tempUser.password,
+        firstName: tempUser.firstName,
+        lastName: tempUser.lastName,
+      });
+
+      // If successful, save the token in cookies and return user data
+      cookies.set('access_token', token, { expires: 7 });
+      return { token, user };
     } catch (error) {
-      return rejectWithValue(error.message);  
+      return rejectWithValue(error.message || 'Signup failed');
     }
   }
 );
 
+
 const initialState = {
-  tempUser: null,  
-  user: null,      
-  token: null,     
-  isAuthenticated: false,  
-  error: null,          
+  tempUser: null,
+  user: null,
+  token: null,
+  isAuthenticated: false,
+  error: null,
 };
 
 const signupSlice = createSlice({
   name: 'signup',
   initialState,
   reducers: {
+    // Used after page 1 (store email + password)
     storeTempUser(state, action) {
-      state.tempUser = action.payload;  
+      state.tempUser = action.payload;
     },
-    completeSignup(state, action) {
-      state.user = { ...state.tempUser, ...action.payload }; 
-      state.tempUser = null;
-      state.isAuthenticated = true;
+    // Called in page 2 when firstName + lastName are filled (before signupThunk)
+    updateTempUserName(state, action) {
+      state.tempUser = {
+        ...state.tempUser,
+        ...action.payload, // { firstName, lastName }
+      };
     },
     resetSignup(state) {
       state.tempUser = null;
       state.user = null;
       state.isAuthenticated = false;
+      state.error = null;
+      state.token = null;
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(signupThunk.fulfilled, (state, action) => {
-       
         state.token = action.payload.token;
         state.user = action.payload.user;
         state.isAuthenticated = true;
@@ -66,11 +74,10 @@ const signupSlice = createSlice({
         state.tempUser = null;
       })
       .addCase(signupThunk.rejected, (state, action) => {
-       
         state.error = action.payload;
       });
-  }
+  },
 });
 
-export const { storeTempUser, completeSignup, resetSignup } = signupSlice.actions;
+export const { storeTempUser, updateTempUserName, resetSignup } = signupSlice.actions;
 export default signupSlice.reducer;
