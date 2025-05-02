@@ -22,9 +22,12 @@ export const signupThunk = createAsyncThunk(
         firstName: tempUser.firstName,
         lastName: tempUser.lastName,
       });
+      console.log(token);
+      
 
       // If successful, save the token in cookies and return user data
-      cookies.set('access_token', token, { expires: 7 });
+      cookies.set('token', token, { expires: 7 });
+
       return { token, user };
     } catch (error) {
       return rejectWithValue(error.message || 'Signup failed');
@@ -56,6 +59,7 @@ const signupSlice = createSlice({
         ...action.payload, // { firstName, lastName }
       };
     },
+      
     resetSignup(state) {
       state.tempUser = null;
       state.user = null;

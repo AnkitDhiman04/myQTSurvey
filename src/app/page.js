@@ -22,12 +22,12 @@ export default function Home() {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
-  // const { user,loading } = useSelector((state) => state.LoadUser);
-  // useEffect(() => {
-  //       if (user) {
-  //         router.push('/offers/complete_serveys');
-  //       }
-  //     }, [user]);
+  const { user,loading } = useSelector((state) => state.LoadUser);
+  useEffect(() => {
+        if (user) {
+          router.push('/offers/complete_serveys');
+        }
+      }, [user]);
 
 
   const faqData = [

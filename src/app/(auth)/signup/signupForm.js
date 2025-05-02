@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { storeTempUser } from "../../../lib/reducers/auth/signupSlice";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react"; // Import signIn from next-auth/react
 
 export default function SignupForm() {
   const router = useRouter();
@@ -15,23 +16,24 @@ export default function SignupForm() {
   const [agree, setAgree] = useState(false);
   const dispatch = useDispatch();
 
-  const { loading } = useSelector((state) => state.newUser);
-
-  // useEffect(() => {
-  //   if (user) {
-  //     router.push("/offers/complete_serveys");
-  //   }
-  // }, [user]);
-
+  // Handle form submission for manual signup (email & password)
   const handleSubmit = (e) => {
     e.preventDefault();
 
     dispatch(storeTempUser({ email, password }));
-    console.log(email, password);
-
     sessionStorage.setItem("tempSignup", JSON.stringify({ email, password }));
 
     router.push("/welcome");
+  };
+
+  // Handle Google login
+  const handleGoogleLogin = () => {
+    signIn("google"); // Trigger Google login via NextAuth
+  };
+
+  // Handle Facebook login
+  const handleFacebookLogin = () => {
+    signIn("facebook"); // Trigger Facebook login via NextAuth
   };
 
   return (
@@ -41,14 +43,20 @@ export default function SignupForm() {
       </h2>
 
       <div className="space-y-3 mb-4">
-        <button className="flex items-center w-full border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50">
+        <button
+          onClick={handleGoogleLogin} // Trigger Google login
+          className="flex items-center w-full border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
+        >
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Google
           </span>
         </button>
 
-        <button className="flex items-center w-full border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50">
+        <button
+          onClick={handleFacebookLogin} // Trigger Facebook login
+          className="flex items-center w-full border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
+        >
           <Image
             src="/images/facebook.png"
             alt="Facebook"
@@ -88,11 +96,11 @@ export default function SignupForm() {
 
         <button
           type="submit"
-          disabled={!agree || loading}
+          disabled={!agree}
           className="w-full text-white hover:bg-[#5c3bcf] cursor-pointer font-semibold py-2 rounded-full transition"
-          style={{ backgroundColor: loading ? "#ccc" : "#293072" }}
+          style={{ backgroundColor: "#293072" }}
         >
-          {loading ? "Creating account..." : "Create account"}
+          {"Create account"}
         </button>
 
         <label className="flex items-start space-x-2 text-xs text-gray-500">

@@ -6,7 +6,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
 import {
-  loadUserThunk,
+  getUser,
+  logout,
   resetUser,
 } from "../../lib/reducers/auth/loadUserSlice";
 
@@ -20,13 +21,14 @@ const headerSidebar = () => {
   const closeSidebar = () => setIsOpen(false);
 
   const logoutUser = () => {
-    cookies.remove("access_token");
+     cookies.remove("token");
 
+    dispatch(logout());
     dispatch(resetUser());
 
     router.push("/");
 
-    dispatch(loadUserThunk());
+    dispatch(getUser());
   };
 
   useEffect(() => {

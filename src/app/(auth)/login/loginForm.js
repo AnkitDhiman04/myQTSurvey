@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";
 import cookies from "js-cookie";
-import { loadUserThunk } from "../../../lib/reducers/auth/loadUserSlice";
+import { getUser } from "../../../lib/reducers/auth/loadUserSlice";
 
 export default function LoginCard() {
   const dispatch = useDispatch();
@@ -37,7 +37,7 @@ export default function LoginCard() {
 
       router.push("/offers/complete_serveys");
 
-      dispatch(loadUserThunk());
+      dispatch(getUser());
     }
   }, [isAuthenticated, dispatch, router]);
 

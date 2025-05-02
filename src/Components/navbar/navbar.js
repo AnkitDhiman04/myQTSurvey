@@ -17,14 +17,14 @@ export default function Header() {
   const pathname = usePathname();
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
-  // const { user, isAuthenticated } = useSelector((state) => state.LoadUser);
-  // useEffect(() => {
+  const { user, isAuthenticated, loading } = useSelector((state) => state.LoadUser);
 
-  //       if (!user) {
-  //         router.push('/');
-  //       }
-  //     }, [user]);
-  const isAuthenticated=false
+// useEffect(() => {
+//   if (!loading && !user) {
+//     router.push('/');
+//   }
+// }, [user, loading]);
+  // const isAuthenticated=false
 
   return (
     <>

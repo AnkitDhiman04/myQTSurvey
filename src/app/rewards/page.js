@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState  } from "react";
 import FAQ from "../../Components/commonComponents/FaqSection";
 import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
 import FilterModal from "@/Components/homeSection/RewardSection/FilterModal";

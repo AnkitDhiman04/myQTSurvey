@@ -2,14 +2,14 @@
 
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { loadUserThunk } from "../lib/reducers/auth/loadUserSlice";  
+import { getUser } from "../lib/reducers/auth/loadUserSlice";  
 
 export default function AppInitializer() {
   const dispatch = useDispatch();
 
   useEffect(() => {
    
-  dispatch(loadUserThunk());  
+  dispatch(getUser());  
   }, [dispatch]);
 
   return null;  

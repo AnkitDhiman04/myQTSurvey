@@ -1,35 +1,42 @@
-// lib/features/auth/loadUserSlice.js
+// src/lib/reducers/auth/loadUserSlice.js
+
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-// import { loadUser } from '../../api'; 
+import axios from 'axios';
 import cookies from 'js-cookie';
 
-
-export const loadUserThunk = createAsyncThunk(
+// Thunk to load user using token from cookie
+export const getUser = createAsyncThunk(
   'auth/loadUser',
   async (_, { rejectWithValue }) => {
     try {
-      const token = cookies.get('access_token'); 
-      
+      const token = cookies.get('token'); 
+
       if (!token) {
         throw new Error('Token not found');
       }
-    
-      const { user } = await loadUser();
-       
+
+      const response = await axios.get(`http://localhost:8585/api/u1/auth/loaduser`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        }
+      });
+
+      const user = response.data?.data || null;
+
       return { token, user };
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(error.response?.data?.message || error.message);
     }
   }
 );
 
-const loadUserSlice = createSlice({
+const getUserSlice = createSlice({
   name: 'auth',
   initialState: {
     user: null,
     token: null,
     isAuthenticated: false,
-    loading: false,
+    loading: true,
     error: null,
   },
   reducers: {
@@ -37,6 +44,7 @@ const loadUserSlice = createSlice({
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
+      cookies.remove('token'); 
     },
     resetUser(state) {
       state.user = null;
@@ -46,18 +54,17 @@ const loadUserSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(loadUserThunk.pending, (state) => {
+      .addCase(getUser.pending, (state) => {
         state.loading = true;
         state.error = null;
-        state.token = cookies.get('access_token'); 
       })
-      .addCase(loadUserThunk.fulfilled, (state, action) => {
+      .addCase(getUser.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload.user;
         state.token = action.payload.token;
         state.isAuthenticated = true;
       })
-      .addCase(loadUserThunk.rejected, (state, action) => {
+      .addCase(getUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
         state.isAuthenticated = false;
@@ -65,5 +72,5 @@ const loadUserSlice = createSlice({
   },
 });
 
-export const { logout, resetUser } = loadUserSlice.actions;
-export default loadUserSlice.reducer;
+export const { logout, resetUser } = getUserSlice.actions;
+export default getUserSlice.reducer;

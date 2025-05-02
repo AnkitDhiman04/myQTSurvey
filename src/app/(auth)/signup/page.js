@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SignupForm from "./signupForm";
 
-const LogIn = () => {
+const signup = () => {
   return (
     <section className="min-h-screen w-full p-3 md:p-0 bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">
       <div className="max-w-[78rem] mx-auto">
@@ -22,4 +22,4 @@ const LogIn = () => {
   );
 };
 
-export default LogIn;
+export default signup;
