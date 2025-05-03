@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
 
 export default function FilterModal({ show, onClose, onApply }) {
   const modalRef = useRef(null);
@@ -70,7 +69,7 @@ export default function FilterModal({ show, onClose, onApply }) {
                 onClick={() => setSelectedCategory(null)}
                 className="ml-2 text-white hover:text-red-400"
               >
-                ×
+                X
               </button>
             </span>
           ) : (

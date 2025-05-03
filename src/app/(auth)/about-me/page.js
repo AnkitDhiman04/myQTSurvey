@@ -4,7 +4,6 @@ import React from "react";
 import { useState, useEffect } from "react";
 import { useRouter } from 'next/navigation';
 import { useSelector } from "react-redux";
-import { ChevronDown } from "lucide-react";
 
 const quesData = [
   {
@@ -299,31 +298,40 @@ const quesData = [
 
 const AboutMe = () => {
  const router = useRouter();
+ const [open, setOpen] = useState(false);
 
+
+   // State to manage which question set is currently shown
   const [currentIndex, setCurrentIndex] = useState(0);
   const current = quesData[currentIndex];
 
-  const [dropdownOpen, setDropdownOpen] = useState([]);
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [textAnswers, setTextAnswers] = useState({});
+  const [dropdownOpen, setDropdownOpen] = useState([]); // Tracks open dropdowns
+  const [selectedAnswers, setSelectedAnswers] = useState({}); // Stores selected dropdown answers
+  const [textAnswers, setTextAnswers] = useState({}); // Stores textarea answers
+
+
+    // Track user's progress score
   const [totalScore, setTotalScore] = useState(0);
 
   const { user } = useSelector((state) => state.LoadUser);
   
-    useEffect(() => {
-      if (!user) {
-        router.push('/login');
-      }
-    }, [user]);
+    // useEffect(() => {
+    //   if (!user) {
+    //     router.push('/login');
+    //   }
+    // }, [user]);
 
+      // Initialize dropdown state for current question set
   useEffect(() => {
     setDropdownOpen(Array(current.questions.length).fill(false));
   }, [currentIndex]);
 
+    // Toggle individual dropdown visibility
   const toggleDropdown = (idx) => {
     setDropdownOpen((prev) => prev.map((val, i) => (i === idx ? !val : false)));
   };
 
+    // Handle dropdown option selection
   const handleSelect = (index, value, name) => {
     const isAlreadyAnswered = selectedAnswers.hasOwnProperty(name);
 
@@ -335,10 +343,12 @@ const AboutMe = () => {
     if (!isAlreadyAnswered) {
       setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
     }
+    setOpen(false);
 
     toggleDropdown(index);
   };
 
+    // Handle textarea input change
   const handleTextChange = (name, value) => {
     setTextAnswers((prev) => ({
       ...prev,
@@ -350,6 +360,7 @@ const AboutMe = () => {
     }
   };
 
+    // Translate percentage to transform position for progress label
   const getTransform = (score) => {
     if (score === 0) return "translateX(-10%)";
     if (score >= 100) return "translateX(-60%)";
@@ -381,6 +392,7 @@ const AboutMe = () => {
   return (
     <>
       <div className="w-full max-w-[67rem] mx-auto pt-25 pb-10 flex flex-col gap-8">
+              {/* Survey card section */}
         <div className="flex flex-col gap-8">
           <div className="border border-gray-200 rounded-3xl p-6 flex flex-col gap-5 bg-gray-50">
             <div className="flex justify-between items-center">
@@ -399,6 +411,8 @@ const AboutMe = () => {
             </div>
 
             <h6 className="text-2xl font-bold">{current.title}</h6>
+
+                    {/* Progress bar with label */}
             <div className="flex gap-8 items-center">
               <div className="h-[8px] bg-gray-200 rounded-2xl w-full progress-bar">
                 <div
@@ -430,6 +444,7 @@ const AboutMe = () => {
             </div>
           </div>
 
+      {/* Questions Section */}
           <div
            className="p-[24px] border shadow-md border-gray-200 flex flex-col rounded-3xl bg-gray-50 "
           >
@@ -470,7 +485,13 @@ const AboutMe = () => {
                         {selectedAnswers[item.name] ||
                           "Please select one answer"}
                       </span>
-                      <ChevronDown className="w-4 h-4" />
+                      <span
+          className={`ml-2 w-4 h-4 text-xs transition-transform duration-200 ${
+            open ? 'rotate-180 text-[#5C3BCF]' : 'rotate-0 text-gray-500'
+          }`}
+        >
+          ▼
+        </span>
                     </button>
 
                     {dropdownOpen[index] && (
@@ -511,7 +532,7 @@ const AboutMe = () => {
           </div>
         </div>
 
-        {/* right left btn */}
+              {/* Pagination Controls */}
         <div className="bottom-pagination flex justify-end ">
           <div className="flex gap-3">
             <button

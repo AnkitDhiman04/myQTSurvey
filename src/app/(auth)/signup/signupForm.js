@@ -6,15 +6,19 @@ import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { storeTempUser } from "../../../lib/reducers/auth/signupSlice";
 import { useRouter } from "next/navigation";
+import { usePathname } from 'next/navigation';
 import { signIn } from "next-auth/react"; // Import signIn from next-auth/react
 
-export default function SignupForm() {
+export default function SignupForm({tittle}) {
   const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agree, setAgree] = useState(false);
-  const dispatch = useDispatch();
+  const pathname = usePathname();
+
+  const isHomePage = pathname === '/';
+
 
   // Handle form submission for manual signup (email & password)
   const handleSubmit = (e) => {
@@ -38,8 +42,18 @@ export default function SignupForm() {
 
   return (
     <div className="max-w-md mx-auto bg-[rgba(255,255,255,0.1)] backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-2xl px-[20px] py-[24px]">
+      {
+        isHomePage && (
+        <div className="bg-[#e1d9ff] text-[#293072] text-[12px] p-2 rounded-md flex gap-[8px] items-center justify-center mb-4 font-medium">
+              <Image src="/images/Group5.svg" alt="Google" width={20} height={20} className="w-5 h-5" />
+              
+              Sign Up now and claim your $1 FREE BONUS
+            </div>
+      )}
+      
+      
       <h2 className="text-xl font-semibold text-center mb-4 text-[#293072]">
-        Sign up and earn
+       {tittle}
       </h2>
 
       <div className="space-y-3 mb-4">

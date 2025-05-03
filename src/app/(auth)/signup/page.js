@@ -9,7 +9,7 @@ const signup = () => {
 
         <div className="relative z-10 mx-auto pt-20">
           <div className="relative z-[1] max-w-[360px] mx-auto">
-            <SignupForm />
+            <SignupForm tittle={"Sign up and earn"}/>
             <div className="pb-2 pt-5 text-[#293072] font-bold text-center text-sm ">
               <Link href="/login">Have an account? Sign in</Link>
             </div>

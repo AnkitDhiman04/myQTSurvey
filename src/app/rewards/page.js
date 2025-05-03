@@ -159,22 +159,31 @@ const faqData = [
 ];
 
 export default function RewardPage() {
-  const [openIndex, setOpenIndex] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [priceRange, setPriceRange] = useState({ min: 0, max: 200 });
+  const [openIndex, setOpenIndex] = useState(null);  // For FAQ accordion toggle
+  const [showModal, setShowModal] = useState(false); // For showing/hiding price filter modal
+  // const [priceRange, setPriceRange] = useState({ min: 0, max: 200 }); // For filtering price range
 
+ // Search input value
   const [searchValue, setSearchValue] = useState("");
+
+    // Currently displayed filtered rewards
   const [filteredRewards, setFilteredRewards] = useState(rewards);
+
+   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
 
+  // Get current page's rewards for pagination
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+
+    // Slice filtered rewards to get current page's data
   const currentRewards = filteredRewards.slice(
     indexOfFirstItem,
     indexOfLastItem
   );
 
+   // Search form submit handler
   const handleSubmit = (e) => {
     e.preventDefault();
     const trimmed = searchValue.trim();
@@ -187,14 +196,15 @@ export default function RewardPage() {
       );
       setFilteredRewards(filtered);
     }
-
     setCurrentPage(1);
   };
 
+    // Apply price range filter from modal
   const handleApplyFilters = (min, max) => {
     setPriceRange({ min, max });
   };
 
+    // FAQ accordion toggle
   const handleToggle = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
@@ -432,60 +442,13 @@ export default function RewardPage() {
           </div>
         </div>
 
-        {/* third section right and left button */}
-        <div className="flex justify-end gap-3 items-center pt-5">
-          <button
-            className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
-            onClick={handlePrev}
-            disabled={currentPage === 1}
-            style={{
-              backgroundColor:
-                currentPage === 1 ? "rgb(234, 235, 237)" : "#293072",
-            }}
-          >
-            <svg
-              stroke="currentColor"
-              fill="none"
-              strokeWidth="0"
-              viewBox="0 0 24 24"
-              className="pagination-icon text-[20px] font-bold"
-              height="1em"
-              width="1em"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
-                fill="#fff"
-              ></path>
-            </svg>{" "}
-          </button>
-
-          <button
-            className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
-            onClick={handleNext}
-            disabled={currentPage === totalPages}
-            style={{
-              backgroundColor:
-                currentPage === totalPages ? "rgb(234, 235, 237)" : "#293072",
-            }}
-          >
-            <svg
-              stroke="currentColor"
-              fill="none"
-              strokeWidth="0"
-              viewBox="0 0 24 24"
-              className="pagination-icon text-[20px] font-bold"
-              height="1em"
-              width="1em"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
-                fill="#fff"
-              ></path>
-            </svg>
-          </button>
+        {/* Pagination Controls Repeated */}
+<div className="flex justify-end gap-3 items-center pt-5">
+          <PaginationButton direction="prev" onClick={handlePrev} disabled={currentPage === 1} />
+          <PaginationButton direction="next" onClick={handleNext} disabled={currentPage === totalPages} />
         </div>
+
+    
 
         {/* fourth section */}
         <div className="py-5 ">
@@ -551,5 +514,39 @@ export default function RewardPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+
+
+// Reusable PaginationButton component
+function PaginationButton({ direction, onClick, disabled }) {
+  const isPrev = direction === "prev";
+  const iconPath = isPrev
+    ? "M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
+    : "M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z";
+
+  return (
+    <button
+      className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
+      onClick={onClick}
+      disabled={disabled}
+      style={{
+        backgroundColor: disabled ? "rgb(234, 235, 237)" : "#293072",
+      }}
+    >
+      <svg
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="0"
+        viewBox="0 0 24 24"
+        className="pagination-icon text-[20px] font-bold"
+        height="1em"
+        width="1em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d={iconPath} fill="#fff" />
+      </svg>
+    </button>
   );
 }

@@ -1,5 +1,5 @@
-import axios from "axios";
-import cookies from "js-cookie";
+import axios from "../utils/interceptor";
+import { setToken } from "../utils/auth";
 
 // const USER_API_URL = "https://dummyjson.com";
 
@@ -22,6 +22,7 @@ export async function login({ email, password }) {
     const { ...user } = response.data;
     
     const token = user.token;
+    setToken(token);
     // cookies.set("access_token", token, { expires: 7 });
     return { token, user };
   } catch (error) {
@@ -54,7 +55,7 @@ export async function signup({ firstName, lastName, email, password }) {
     if (!token) {
       throw new Error("Token not received");
     }
-
+    setToken(token);
     return { token, user };
   } catch (error) {
     console.error("Signup error:", error);

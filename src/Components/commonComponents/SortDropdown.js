@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react'; // Make sure lucide-react is installed
 
 export default function SortDropdown({ onChange }) {
   const [selected, setSelected] = useState('Featured');
@@ -14,8 +13,7 @@ export default function SortDropdown({ onChange }) {
     'Lowest Paying',
     'Ratings',
   ];
-  
-  
+
   const handleSelect = (option) => {
     setSelected(option);
     setOpen(false);
@@ -30,12 +28,14 @@ export default function SortDropdown({ onChange }) {
           open ? 'border-red-500' : 'border-gray-300'
         } bg-white `}
       >
-        <span className='font-bold'>Sort </span>
-        <ChevronDown
-          className={`ml-2 w-4 h-4 transition-transform duration-200 ${
+        <span className="font-bold">Sort</span>
+        <span
+          className={`ml-2 text-xs transition-transform duration-200 ${
             open ? 'rotate-180 text-red-500' : 'rotate-0 text-gray-500'
           }`}
-        />
+        >
+          ▼
+        </span>
       </button>
 
       {open && (

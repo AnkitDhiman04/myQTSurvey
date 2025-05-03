@@ -32,10 +32,15 @@ export default function Servey() {
   const [open, setOpen] = useState(false);
   const [filteredPriceCard, setFilteredPriceCard] = useState(PriceCardData);
 
+    // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
+
+    // Get current page data
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+
+  //for fiter data
   const currentPriceCard = filteredPriceCard.slice(
     indexOfFirstItem,
     indexOfLastItem
@@ -74,57 +79,6 @@ export default function Servey() {
   return (
     <section className={` pt-30 pb-10 md:px-5`}>
       <div className="w-full max-w-[67rem] mx-auto p-5 md:p-0">
-        {/* user plan auth section */}
-        {/* {user ? (
-          <>
-            <div className=" flex flex-col gap-[24px] ">
-              <h1 className="text-[28px] md:text-[32px] font-semibold">
-                Quick Tasks
-              </h1>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div className="rounded-3xl flex flex-col gap-[32px] p-[16px] bg-gray-100">
-                  <div className="top flex flex-col gap-3">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      fill="none"
-                    >
-                      <g
-                        stroke="#000"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.75"
-                      >
-                        <path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5" />
-                        <path d="m9 11 3 3L22 4" />
-                      </g>
-                    </svg>
-
-                    <div className="text-container">
-                      <span className="title font-bold text-base md:text-xl text-[#303030]">
-                        Confirm your Email
-                      </span>
-                      <div className="points text-xs md:text-sm text-black flex items-center gap-2">
-                        <span>Earn $0.02 / 20</span>
-                       
-                        <img src="/images/QT.svg"/>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button className="rounded-4xl text-sm md:text-base text-white font-semibold bg-[#293072] cursor-pointer py-[7px] px-[20px]">
-                    Start
-                  </button>
-                </div>
-              </div>
-            </div>
-          </>
-        ) : (
-          ""
-        )} */}
-       
-
         {/* first section */}
         <div className="py-3">
           <h2 className="text-[45px] md:text-[50px] text-[#293072] my-[10px] font-bold">
@@ -214,61 +168,13 @@ export default function Servey() {
           </div>
         </div>
 
-        {/* fourth section right and left button */}
-        <div className="flex justify-end gap-3 items-center pt-5">
-          <button
-            className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
-            onClick={handlePrev}
-            disabled={currentPage === 1}
-            style={{
-              backgroundColor:
-                currentPage === 1 ? "rgb(234, 235, 237)" : "#293072",
-            }}
-          >
-            <svg
-              stroke="currentColor"
-              fill="none"
-              strokeWidth="0"
-              viewBox="0 0 24 24"
-              className="pagination-icon text-[20px] font-bold"
-              height="1em"
-              width="1em"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
-                fill="#fff"
-              ></path>
-            </svg>{" "}
-          </button>
-
-          <button
-            className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
-            onClick={handleNext}
-            disabled={currentPage === totalPages}
-            style={{
-              backgroundColor:
-                currentPage === totalPages ? "rgb(234, 235, 237)" : "#293072",
-            }}
-          >
-            <svg
-              stroke="currentColor"
-              fill="none"
-              strokeWidth="0"
-              viewBox="0 0 24 24"
-              className="pagination-icon text-[20px] font-bold"
-              height="1em"
-              width="1em"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
-                fill="#fff"
-              ></path>
-            </svg>
-          </button>
+{/* Pagination Controls Repeated */}
+<div className="flex justify-end gap-3 items-center pt-5">
+          <PaginationButton direction="prev" onClick={handlePrev} disabled={currentPage === 1} />
+          <PaginationButton direction="next" onClick={handleNext} disabled={currentPage === totalPages} />
         </div>
 
+        
         {/* fifth section */}
 
         <div className="pro_tip_section flex flex-col gap-7 py-10">
@@ -281,21 +187,16 @@ export default function Servey() {
             </span>
           </div>
           <div className="flex gap-10 flex-wrap justify-center md:justify-start">
-            <ServeyImgCard
-              logoImg={"/images/cpx-research.webp"}
-              tittle={"Earn"}
-            />
-            <ServeyImgCard logoImg={"/images/theorm.webp"} tittle={"Earn"} />
-            <ServeyImgCard logoImg={"/images/bitlab.webp"} tittle={"Earn"} />
-            <ServeyImgCard
-              logoImg={"/images/prive_servey.webp"}
-              tittle={"Earn"}
-            />
-            <ServeyImgCard
-              logoImg={"/images/yourserveys.webp"}
-              tittle={"Earn"}
-            />
-            <ServeyImgCard logoImg={"/images/inbrain.webp"} tittle={"Earn"} />
+          {[
+              "/images/cpx-research.webp",
+              "/images/theorm.webp",
+              "/images/bitlab.webp",
+              "/images/prive_servey.webp",
+              "/images/yourserveys.webp",
+              "/images/inbrain.webp",
+            ].map((logo, idx) => (
+              <ServeyImgCard key={idx} logoImg={logo} tittle="Earn" />
+            ))}
           </div>
         </div>
 
@@ -349,5 +250,38 @@ export default function Servey() {
         </div>
       </div>
     </section>
+  );
+}
+
+
+// Reusable PaginationButton component
+function PaginationButton({ direction, onClick, disabled }) {
+  const isPrev = direction === "prev";
+  const iconPath = isPrev
+    ? "M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
+    : "M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z";
+
+  return (
+    <button
+      className="w-[44px] h-[44px] rounded-full flex justify-center items-center"
+      onClick={onClick}
+      disabled={disabled}
+      style={{
+        backgroundColor: disabled ? "rgb(234, 235, 237)" : "#293072",
+      }}
+    >
+      <svg
+        stroke="currentColor"
+        fill="none"
+        strokeWidth="0"
+        viewBox="0 0 24 24"
+        className="pagination-icon text-[20px] font-bold"
+        height="1em"
+        width="1em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d={iconPath} fill="#fff" />
+      </svg>
+    </button>
   );
 }

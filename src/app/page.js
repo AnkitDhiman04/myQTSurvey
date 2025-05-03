@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import main from "./styels.module.css";
-import SignUp from "./(auth)/SignUpForm/SignUp.js";
 import SecondSection from "../Components/homeSection/SecondSection/SecondSection";
 import RewardsSection from "../Components/homeSection/RewardSection/RewardsSection";
 import FaqSection from "../Components/commonComponents/FaqSection";
@@ -11,6 +10,7 @@ import MobileSlider from "../Components/homeSection/mobileSlider/slider";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useRouter } from 'next/navigation';
+import SignupForm from "./(auth)/signup/signupForm";
 
 
 export default function Home() {
@@ -205,7 +205,7 @@ export default function Home() {
 
         <div className={`mt-5 md:mt-0 ${main.right}`}>
           <div className={main.right_inner_section}>
-            <SignUp />
+            <SignupForm tittle={"Join for Free"}/>
           </div>
         </div>
 

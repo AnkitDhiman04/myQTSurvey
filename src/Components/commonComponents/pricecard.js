@@ -1,5 +1,4 @@
-import Rating from "@mui/material/Rating";
-import Stack from "@mui/material/Stack";
+import {CustomStarRating} from "./customRating"
 
 export default function PriceCard({ time, price, pvalue, rating }) {
   const user = false;
@@ -131,7 +130,7 @@ export default function PriceCard({ time, price, pvalue, rating }) {
             <img src="/images/QT.svg" />
           </div>
 
-          <div>
+          {/* <div>
             {rating == 0 ? (
               <p className="text-[#293072]">No Ratings Yet</p>
             ) : (
@@ -148,6 +147,12 @@ export default function PriceCard({ time, price, pvalue, rating }) {
                 />
               </Stack>
             )}
+          </div> */}
+
+          <div className="flex items-center justify-center gap-1">
+          <CustomStarRating average={3.5} />
+          <span className="ml-2 text-sm text-gray-600">({rating})</span>
+
           </div>
         </div>
       </div>

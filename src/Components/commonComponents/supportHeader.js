@@ -1,6 +1,4 @@
-// npm install lucide-react
 
-import { Search } from "lucide-react";
 
 export default function SupportHeader() {
   return (
