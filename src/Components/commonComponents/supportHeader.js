@@ -21,7 +21,7 @@ export default function SupportHeader() {
 
           <div className="flex items-center bg-white rounded-full shadow-md overflow-hidden max-w-3xl mx-auto">
             <div className="px-5 text-gray-500">
-              <Search className="w-5 h-5" />
+              {/* <Search className="w-5 h-5" /> */}
             </div>
             <input
               type="text"

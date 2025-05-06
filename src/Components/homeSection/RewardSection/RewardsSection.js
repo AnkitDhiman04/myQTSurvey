@@ -36,7 +36,7 @@ export default function RewardsSection() {
         Got Points? Claim your reward.
       </h2>
       <p className="text-gray-600 mb-8">
-        We've partnered with the biggest brands to provide the best rewards you
+        We&rsquo;ve partnered with the biggest brands to provide the best rewards you
         can claim.
       </p>
 

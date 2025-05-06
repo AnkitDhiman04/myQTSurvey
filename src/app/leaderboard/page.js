@@ -50,7 +50,7 @@ export default function Leaderboard() {
               </h2>
             </div>
             <p className="text-sm">
-              GrabPoints offers hundreds of rewards—including Visa, PayPal, ACH,
+              QTSurvey offers hundreds of rewards—including Visa, PayPal, ACH,
               and Venmo—so you can choose the option that’s right for you. Once
               you reach 3,000 points (equivalent to $3), you can redeem
               instantly and start enjoying your earnings right away!
@@ -204,7 +204,7 @@ export default function Leaderboard() {
               </h2>
             </div>
             <p className="text-sm">
-              Every Sunday, the top 100 survey participants on GrabPoints split
+              Every Sunday, the top 100 survey participants on QTSurvey split
               a massive prize pool of 231,600 points, which continues to grow
               along with our community. First place grabs 25,000 points (worth
               $25), second place earns 15,000 point s, third place secures

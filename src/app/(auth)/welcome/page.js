@@ -2,13 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  signupThunk,
   updateTempUserName,
-} from "../../../lib/reducers/auth/signupSlice";
+} from "../../../lib/reducers/auth/auth";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
-import { getUser } from "@/lib/reducers/auth/loadUserSlice";
+// import { getUser } from "@/lib/reducers/users/userReducer";
 
 export default function WelcomePage() {
   const [firstName, setFirstName] = useState("");
@@ -18,7 +17,7 @@ export default function WelcomePage() {
   const router = useRouter();
 
   const { user, isAuthenticated } = useSelector(
-    (state) => state.newUser
+    (state) => state.auth
   );
   // useEffect(() => {
   //   if (user) {
@@ -48,11 +47,10 @@ export default function WelcomePage() {
 
     try {
       dispatch(updateTempUserName({ firstName, lastName }));
-      dispatch(signupThunk());
 
       sessionStorage.removeItem("tempSignup");
 
-      router.push("/login");
+      router.push("/about-me");
     } catch (err) {
       setError("Something went wrong. Please try again.");
     }
@@ -69,14 +67,14 @@ export default function WelcomePage() {
         alert("please signup agin");
       }
     }
-    dispatch(getUser())
+    // dispatch(getUser())
   }, [isAuthenticated, router,dispatch ]);
 
   return (
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pink-600 via-red-500 to-yellow-500">
       <div className="text-center">
         <h1 className="text-white text-3xl md:text-4xl font-bold mb-8">
-          Welcome to GrabPoints!
+          Welcome to QTSurvey!
         </h1>
         <form
           onSubmit={handleSubmit}

@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
       <div className="w-full max-w-[70rem] mx-auto px-4 pb-5 pt-30">
         <h1 className="text-3xl text-center font-bold mb-10">Privacy Policy</h1>
         <p className="text-sm mb-4 font-bold">Effective Date: October 1, 2024</p>
-        <p className="text-sm mb-4 font-bold">GrabPoints is committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and disclose personal information when you use our website at grabpoints.com (“Site”), related services (“Services”), and applications (“Applications”).</p>
+        <p className="text-sm mb-4 font-bold"> QTSurvey is committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and disclose personal information when you use our website at QTSurvey.com (“Site”), related services (“Services”), and applications (“Applications”).</p>
         <p className="text-sm mb-8 font-bold">By using our Site, Services, or Applications, you consent to the collection, use, and sharing of your information as described in this Privacy Policy.</p>
 
         <section className="mb-8">
@@ -125,7 +125,7 @@ const PrivacyPolicy = () => {
             Your data may be processed in the U.S. or other countries. By using our services, you consent to the transfer and processing of your information, which may be subject to different data protection laws than your country of residence.
           </p>
           <p className="text-sm mb-2 font-bold">
-            If you're outside the U.S. and submit personal information, you agree to its storage and use as described in this policy.
+            If you&rsquo;re outside the U.S. and submit personal information, you agree to its storage and use as described in this policy.
           </p>
         </section>
 

@@ -4,14 +4,15 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
-import { storeTempUser } from "../../../lib/reducers/auth/signupSlice";
+import { storeTempUser } from "../../../lib/reducers/auth/auth";
 import { useRouter } from "next/navigation";
 import { usePathname } from 'next/navigation';
-import { signIn } from "next-auth/react"; // Import signIn from next-auth/react
+import { signIn } from "next-auth/react"; 
 
 export default function SignupForm({tittle}) {
   const router = useRouter();
-
+  const dispatch = useDispatch();
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agree, setAgree] = useState(false);

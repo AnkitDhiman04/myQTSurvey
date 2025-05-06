@@ -85,7 +85,7 @@ export default function General() {
     {
       question: "Why am I getting a blocked error message when I try to access the site?",
       answer:
-      "You may be receiving this message for two possible reasons. First, the site might currently be unavailable in your country, which restricts access based on your location. Second, you may have been temporarily limited due to too many login attempts. If you believe the issue is related to login attempts, it's best to submit a support ticket so the team can assist you further."
+      "You may be receiving this message for two possible reasons. First, the site might currently be unavailable in your country, which restricts access based on your location. Second, you may have been temporarily limited due to too many login attempts. If you believe the issue is related to login attempts, it&rsquo;s best to submit a support ticket so the team can assist you further."
     },
     {
       question: "How do I hack the system to get more points?",

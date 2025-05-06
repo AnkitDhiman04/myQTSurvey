@@ -5,11 +5,7 @@ import Image from "next/image";
 import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
-import {
-  getUser,
-  logout,
-  resetUser,
-} from "../../lib/reducers/auth/loadUserSlice";
+import { getUser } from "../../lib/reducers/users/userReducer";
 
 const headerSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,15 +17,14 @@ const headerSidebar = () => {
   const closeSidebar = () => setIsOpen(false);
 
   const logoutUser = () => {
-     cookies.remove("token");
-
-    dispatch(logout());
-    dispatch(resetUser());
-
+    cookies.remove("token");
+    
     router.push("/");
 
     dispatch(getUser());
   };
+
+  // const user=false
 
   useEffect(() => {
     const handleBodyClick = (e) => {
@@ -81,7 +76,7 @@ const headerSidebar = () => {
         }`}
         aria-label="Sidebar"
       >
-        <div className="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+        <div className="min-h-screen h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
           <div className="">
             <Link
               href="/profile"

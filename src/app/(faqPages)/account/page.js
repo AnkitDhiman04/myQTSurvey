@@ -34,7 +34,7 @@ export default function Account() {
   
   const myAccount = [
     {
-      question: "I can't log in, what should I do?",
+      question: "I can&rsquo;t log in, what should I do?",
       answer: `
         <p>Logins may sometimes fail due to various reasons. Here are the solutions we can offer.</p>
 
@@ -100,7 +100,7 @@ export default function Account() {
       question: "Access Denied Error",
       answer:
         `
-<p>An access denied error could occur for many reasons, but typically, it's as a result of the user attempting to access their account through countries outside of their origin. Furthermore, it could be due to other suspicious means of access. To assist further, you must <a href="/support" class="text-[#ec2a4d] font-bold underline">submit a ticket</a>.</p>
+<p>An access denied error could occur for many reasons, but typically, it&rsquo;s as a result of the user attempting to access their account through countries outside of their origin. Furthermore, it could be due to other suspicious means of access. To assist further, you must <a href="/support" class="text-[#ec2a4d] font-bold underline">submit a ticket</a>.</p>
 
         `,
     },
@@ -113,7 +113,7 @@ export default function Account() {
 </p>
 
 <p>
-  After you submit your identification, you simply need to wait! Our support staff processes identification checks daily, and you should receive a response within <strong>48 business hours</strong>. If you don't receive a response within <strong>72 business hours</strong>, please feel free to reply to the original verification email sent to you.
+  After you submit your identification, you simply need to wait! Our support staff processes identification checks daily, and you should receive a response within <strong>48 business hours</strong>. If you don&rsquo;t receive a response within <strong>72 business hours</strong>, please feel free to reply to the original verification email sent to you.
 </p>
 
       `
@@ -130,7 +130,7 @@ export default function Account() {
   <li>Log in to <a href="https://www.paypal.com" target="_blank" rel="noopener noreferrer">PayPal.com</a>.</li>
   <li>Click on the <strong>Cog</strong> or <strong>Settings</strong> icon next to the bell on the top right-hand section.</li>
   <li>Click on the <strong>"Data & Privacy"</strong> tab.</li>
-  <li>Go to <strong>"Permissions you've given."</strong></li>
+  <li>Go to <strong>"Permissions you&rsquo;ve given."</strong></li>
   <li>Click <strong>"Remove"</strong> next to <strong>GrabPoints</strong>.</li>
 </ol>
 
@@ -140,7 +140,7 @@ export default function Account() {
       question: "My account is under review, what do I do?",
       answer:
       `
-      <p>Our sign-up process is designed to be as quick and easy as possible. On occasions, there is a minor hiccup that requires a certain account to be manually reviewed. Each account in review will receive an email from our security team. If you can't find the email in your inbox, you may check your Spam folder.</p>
+      <p>Our sign-up process is designed to be as quick and easy as possible. On occasions, there is a minor hiccup that requires a certain account to be manually reviewed. Each account in review will receive an email from our security team. If you can&rsquo;t find the email in your inbox, you may check your Spam folder.</p>
 
 <p>If you are unable to find the email, you may submit a ticket with the email you signed up with, so we can help you. Depending on your account, you may be asked to connect to a PayPal account.</p>
 
@@ -150,9 +150,9 @@ export default function Account() {
 
   const phoneEmail = [
     {
-      question: "I didn't receive the activation email, I cannot activate my account.",
+      question: "I didn&rsquo;t receive the activation email, I cannot activate my account.",
       answer: `
-        <p>We're sorry you're having trouble activating your account. If you are unable to locate the activation email in your Inbox, please check your Spam folder.</p>
+        <p>We&rsquo;re sorry you&rsquo;re having trouble activating your account. If you are unable to locate the activation email in your Inbox, please check your Spam folder.</p>
 
 <p>Once you find our email, choose <strong>"Mark as safe"</strong> or <strong>"Not Spam"</strong> so that you are able to receive emails in the future. You may also refer to this article to learn how to whitelist on specific email providers.</p>
 
@@ -169,7 +169,7 @@ export default function Account() {
   <li>Enter the confirmation PIN sent to your mobile device.</li>
 </ol>
 
-<p>If you haven't received the confirmation PIN, please ensure that your phone number is entered correctly. To receive the confirmation PIN, you must enter your phone number in the correct format:</p>
+<p>If you haven&rsquo;t received the confirmation PIN, please ensure that your phone number is entered correctly. To receive the confirmation PIN, you must enter your phone number in the correct format:</p>
 
 <pre>
      (+)(Country Code)(Phone Number)
@@ -199,7 +199,7 @@ export default function Account() {
         `,
     },
     {
-      question: "Where is my confirmation PIN? I haven't received anything.",
+      question: "Where is my confirmation PIN? I haven&rsquo;t received anything.",
       answer:
         `
 <p>Here are some things you can try if you are having issues confirming your mobile number:</p>
@@ -207,7 +207,7 @@ export default function Account() {
 <ol class="list-decimal ml-8 py-2">
   <li><strong>Double-check the phone number entered in your profile</strong>, as this is the most common issue. If you entered an incorrect number, input the correct number and proceed with the SMS or voice confirmation.</li>
   <li>If you are unable to receive an SMS, try the voice option. Sometimes, networks can experience delays or may preemptively block a message.</li>
-  <li><strong>If you've changed your phone number 3 times in one week</strong>, you must wait 7 days to re-enter a phone number.</li>
+  <li><strong>If you&rsquo;ve changed your phone number 3 times in one week</strong>, you must wait 7 days to re-enter a phone number.</li>
 </ol>
 
 <p>If any of these solutions do not resolve the issue, please <a href="your-ticket-link-here" target="_blank" rel="noopener noreferrer">submit a ticket</a> so we can further assist you.</p>
@@ -243,26 +243,26 @@ export default function Account() {
 
   const pointsData = [
     {
-      question: "Missing Offer Points? Here's How to Contact Offer Walls for Missing Payouts",
+      question: "Missing Offer Points? Here&rsquo;s How to Contact Offer Walls for Missing Payouts",
       answer: `
 <p>If you have missing points or general questions regarding an offerwall, you can typically contact their support team directly through their website or app. Here are the general steps to follow:</p>
 
 <ol class="list-decimal ml-8 py-2">
-  <li>Visit the offerwall provider's website or app and look for a <strong>"Contact Us"</strong> or <strong>"Support"</strong> page. This may be located in the footer or navigation menu.</li>
+  <li>Visit the offerwall provider&rsquo;s website or app and look for a <strong>"Contact Us"</strong> or <strong>"Support"</strong> page. This may be located in the footer or navigation menu.</li>
   <li>Fill out the support form with your name, email address, and a detailed description of your issue. Be sure to include any relevant account or transaction information, such as your user ID, offer ID, and payout amount.</li>
-  <li>Submit your request and wait for a response from the offerwall provider's support team. They may ask for additional information or documentation to help resolve your issue.</li>
+  <li>Submit your request and wait for a response from the offerwall provider&rsquo;s support team. They may ask for additional information or documentation to help resolve your issue.</li>
 </ol>
 
-<p>Alternatively, you may be able to contact the offerwall provider's support team through email. Look for this information on their website or app and use it to reach out to them directly.</p>
+<p>Alternatively, you may be able to contact the offerwall provider&rsquo;s support team through email. Look for this information on their website or app and use it to reach out to them directly.</p>
 
-<p>It's important to be patient when waiting for a response from an offerwall provider's support team, as they may receive a high volume of inquiries. If you don't hear back within a reasonable amount of time (7 business days), you may want to follow up with a second request or try a different method of contacting them.</p>
+<p>It&rsquo;s important to be patient when waiting for a response from an offerwall provider&rsquo;s support team, as they may receive a high volume of inquiries. If you don&rsquo;t hear back within a reasonable amount of time (7 business days), you may want to follow up with a second request or try a different method of contacting them.</p>
 
         `,
     },
     {
       question: "How do I view my points history?",
       answer: `
-        <p>Here's how you can view your points history. At the upper right side corner of the member's page near the hamburger menu, click on the red button showing your current points. You will be redirected to your current level and points history. </p>
+        <p>Here&rsquo;s how you can view your points history. At the upper right side corner of the member&rsquo;s page near the hamburger menu, click on the red button showing your current points. You will be redirected to your current level and points history. </p>
 
 
 <Image
@@ -279,7 +279,7 @@ export default function Account() {
       question: "What are frozen points?",
       answer:
         `
-<p>Frozen points are inaccessible points removed from your points balance. You can't redeem any frozen points. Here are the situations that may result in frozen points:</p>
+<p>Frozen points are inaccessible points removed from your points balance. You can&rsquo;t redeem any frozen points. Here are the situations that may result in frozen points:</p>
 
 <ol class="list-decimal ml-8 py-2">
   <li><strong>Security risks</strong></li>

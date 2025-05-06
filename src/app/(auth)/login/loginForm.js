@@ -3,19 +3,17 @@
 import { useDispatch, useSelector } from "react-redux";
 import {
   login,
-  clearError,
-} from "../../../lib/reducers/auth/loginAndLogoutSlice";
+} from "../../../lib/reducers/auth/auth";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";
-import cookies from "js-cookie";
-import { getUser } from "../../../lib/reducers/auth/loadUserSlice";
+// import { getUser } from "../../../lib/reducers/users/userReducer";
 
 export default function LoginCard() {
   const dispatch = useDispatch();
   const router = useRouter();
   const { isAuthenticated, error: loginError } = useSelector(
-    (state) => state.user
+    (state) => state.auth
   );
 
   const handleSubmit = (e) => {
@@ -33,11 +31,10 @@ export default function LoginCard() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      dispatch(clearError());
 
       router.push("/offers/complete_serveys");
 
-      dispatch(getUser());
+      // dispatch(getUser());
     }
   }, [isAuthenticated, dispatch, router]);
 

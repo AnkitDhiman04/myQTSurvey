@@ -2,8 +2,9 @@
 
 import React from "react";
 import { useState, useEffect } from "react";
-import { useRouter } from 'next/navigation';
-import { useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
+import { useSelector, useDispatch } from "react-redux";
+import { addAboutMeAnswers, signUp } from "@/lib/reducers/auth/auth";
 
 const quesData = [
   {
@@ -297,11 +298,14 @@ const quesData = [
 ];
 
 const AboutMe = () => {
- const router = useRouter();
- const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const dispatch = useDispatch();
 
+  const [open, setOpen] = useState(false);
 
-   // State to manage which question set is currently shown
+  const { user } = useSelector((state) => state.auth);
+
+  // State to manage which question set is currently shown
   const [currentIndex, setCurrentIndex] = useState(0);
   const current = quesData[currentIndex];
 
@@ -309,58 +313,51 @@ const AboutMe = () => {
   const [selectedAnswers, setSelectedAnswers] = useState({}); // Stores selected dropdown answers
   const [textAnswers, setTextAnswers] = useState({}); // Stores textarea answers
 
-
-    // Track user's progress score
+  // Track user's progress score
   const [totalScore, setTotalScore] = useState(0);
 
-  const { user } = useSelector((state) => state.LoadUser);
-  
-    // useEffect(() => {
-    //   if (!user) {
-    //     router.push('/login');
-    //   }
-    // }, [user]);
+  const [submitting, setSubmitting] = useState(false); // Track the submission state (loading or not)
 
-      // Initialize dropdown state for current question set
+  const combinedAnswers = {
+    ...selectedAnswers,
+    ...textAnswers,
+  };
+
+  // useEffect(() => {
+  //   if (!user) {
+  //     router.push('/login');
+  //   }
+  // }, [user]);
+
+  // Initialize dropdown state for current question set
   useEffect(() => {
     setDropdownOpen(Array(current.questions.length).fill(false));
   }, [currentIndex]);
 
-    // Toggle individual dropdown visibility
+  // Toggle individual dropdown visibility
   const toggleDropdown = (idx) => {
     setDropdownOpen((prev) => prev.map((val, i) => (i === idx ? !val : false)));
   };
 
-    // Handle dropdown option selection
+  // Handle dropdown option selection
   const handleSelect = (index, value, name) => {
-    const isAlreadyAnswered = selectedAnswers.hasOwnProperty(name);
-
-    setSelectedAnswers((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
+    const isAlreadyAnswered = selectedAnswers.hasOwnProperty(name); // Check if the answer is already filled
+    setSelectedAnswers((prev) => ({ ...prev, [name]: value })); // Update the selected answer
     if (!isAlreadyAnswered) {
-      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
+      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100)); // Increment progress score
     }
-    setOpen(false);
-
-    toggleDropdown(index);
+    toggleDropdown(index); // Close the dropdown
   };
 
-    // Handle textarea input change
+  // Handle text area answer change
   const handleTextChange = (name, value) => {
-    setTextAnswers((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
+    setTextAnswers((prev) => ({ ...prev, [name]: value })); // Update text answer
     if (value.length > 0 && !textAnswers[name]) {
-      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
+      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100)); // Increment progress score
     }
   };
 
-    // Translate percentage to transform position for progress label
+  // Translate percentage to transform position for progress label
   const getTransform = (score) => {
     if (score === 0) return "translateX(-10%)";
     if (score >= 100) return "translateX(-60%)";
@@ -385,14 +382,59 @@ const AboutMe = () => {
     if (currentIndex > 0) setCurrentIndex((prev) => prev - 1);
   };
 
+  // const goNext = () => {
+  //   if (currentIndex < quesData.length - 1) setCurrentIndex((prev) => prev + 1);
+  // };
+
+  // Go to the next question group
   const goNext = () => {
-    if (currentIndex < quesData.length - 1) setCurrentIndex((prev) => prev + 1);
+    if (isAllComplete && currentIndex < quesData.length - 1) {
+      setCurrentIndex((prev) => prev + 1);
+    } else if (!isAllComplete) {
+      alert("Please answer all questions before proceeding.");
+    }
+  };
+
+  // Handle final submit
+  const handleSubmit = async () => {
+   
+    // Check if all questions in all groups are answered
+    const unanswered = quesData.some((group) =>
+      group.questions.some(
+        (q) => !selectedAnswers[q.name] && !textAnswers[q.name]
+      )
+    );
+
+    if (unanswered) {
+      alert("Please complete all questions before submitting.");
+      return;
+    }
+
+    const payload = {
+      ...user,
+      aboutMeAnswers: combinedAnswers, // Combine user data with answers
+    };
+
+    console.log(payload);
+    
+
+    try {
+      setSubmitting(true); // Start submission process
+      await dispatch(addAboutMeAnswers(payload)); // Dispatch signup action to backend
+      await dispatch(signUp())
+      
+    } catch (err) {
+      console.error("Submission error:", err);
+      alert("Something went wrong while submitting. Please try again.");
+    } finally {
+      setSubmitting(false); // End submission process
+    }
   };
 
   return (
     <>
       <div className="w-full max-w-[67rem] mx-auto pt-25 pb-10 flex flex-col gap-8">
-              {/* Survey card section */}
+        {/* Survey card section */}
         <div className="flex flex-col gap-8">
           <div className="border border-gray-200 rounded-3xl p-6 flex flex-col gap-5 bg-gray-50">
             <div className="flex justify-between items-center">
@@ -403,16 +445,40 @@ const AboutMe = () => {
               />
 
               <div className="text-sm text-gray-400 font-semibold">
-                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>{completed}</span>
-                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>/</span>
-                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>{total}</span>
-                <span className={`${isAllComplete ? "text-black" : "text-gray-500"}`}>{label}</span>
+                <span
+                  className={`${
+                    isAllComplete ? "text-black" : "text-gray-500"
+                  }`}
+                >
+                  {completed}
+                </span>
+                <span
+                  className={`${
+                    isAllComplete ? "text-black" : "text-gray-500"
+                  }`}
+                >
+                  /
+                </span>
+                <span
+                  className={`${
+                    isAllComplete ? "text-black" : "text-gray-500"
+                  }`}
+                >
+                  {total}
+                </span>
+                <span
+                  className={`${
+                    isAllComplete ? "text-black" : "text-gray-500"
+                  }`}
+                >
+                  {label}
+                </span>
               </div>
             </div>
 
             <h6 className="text-2xl font-bold">{current.title}</h6>
 
-                    {/* Progress bar with label */}
+            {/* Progress bar with label */}
             <div className="flex gap-8 items-center">
               <div className="h-[8px] bg-gray-200 rounded-2xl w-full progress-bar">
                 <div
@@ -438,17 +504,15 @@ const AboutMe = () => {
                 <div className="font-bold text-md text-[#101010] tracking-[-0.32px]">
                   $0.75/750
                 </div>
-                
-                <img src="/images/QT.svg"/>
+
+                <img src="/images/QT.svg" />
               </div>
             </div>
           </div>
 
-      {/* Questions Section */}
-          <div
-           className="p-[24px] border shadow-md border-gray-200 flex flex-col rounded-3xl bg-gray-50 "
-          >
-          {current.questions.map((item, index) => (
+          {/* Questions Section */}
+          <div className="p-[24px] border shadow-md border-gray-200 flex flex-col rounded-3xl bg-gray-50 ">
+            {current.questions.map((item, index) => (
               <div key={index} className="flex items-start flex-col gap-2 mb-8">
                 <div className="flex justify-center items-center gap-3 ">
                   <div className="flex justify-center items-center h-[20px] w-[20px] bg-[#5C3BCF] rounded-full">
@@ -486,12 +550,14 @@ const AboutMe = () => {
                           "Please select one answer"}
                       </span>
                       <span
-          className={`ml-2 w-4 h-4 text-xs transition-transform duration-200 ${
-            open ? 'rotate-180 text-[#5C3BCF]' : 'rotate-0 text-gray-500'
-          }`}
-        >
-          ▼
-        </span>
+                        className={`ml-2 w-4 h-4 text-xs transition-transform duration-200 ${
+                          open
+                            ? "rotate-180 text-[#5C3BCF]"
+                            : "rotate-0 text-gray-500"
+                        }`}
+                      >
+                        ▼
+                      </span>
                     </button>
 
                     {dropdownOpen[index] && (
@@ -528,54 +594,72 @@ const AboutMe = () => {
                   ></textarea>
                 ) : null}
               </div>
-          ))}
+            ))}
           </div>
         </div>
 
-              {/* Pagination Controls */}
+        {/* Pagination Controls */}
         <div className="bottom-pagination flex justify-end ">
           <div className="flex gap-3">
-            <button
-              onClick={goPrevious}
-              className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
-            >
-              <svg
-                stroke="currentColor"
-                fill="none"
-                strokeWidth="0"
-                viewBox="0 0 24 24"
-                className="pagination-icon text-[20px]"
-                height="1em"
-                width="1em"
-                xmlns="http://www.w3.org/2000/svg"
+            {currentIndex > 0 && (
+              <button
+                onClick={goPrevious}
+                className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
               >
-                <path
-                  d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
-                  fill="currentColor"
-                ></path>
-              </svg>
-            </button>
+                <svg
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="0"
+                  viewBox="0 0 24 24"
+                  className="pagination-icon text-[20px]"
+                  height="1em"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+            )}
 
-            <button
-              onClick={goNext}
-              className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white h-[45px] w-[45px] flex justify-center items-center"
-            >
-              <svg
-                stroke="currentColor"
-                fill="none"
-                strokeWidth="0"
-                viewBox="0 0 24 24"
-                className="pagination-icon text-[20px]"
-                height="1em"
-                width="1em"
-                xmlns="http://www.w3.org/2000/svg"
+            {/* Next Button */}
+            {currentIndex < quesData.length - 1 && (
+              <button
+                onClick={goNext}
+                className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white h-[45px] w-[45px] flex justify-center items-center"
               >
-                <path
-                  d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
-                  fill="currentColor"
-                ></path>
-              </svg>
-            </button>
+                <svg
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="0"
+                  viewBox="0 0 24 24"
+                  className="pagination-icon text-[20px]"
+                  height="1em"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+            )}
+
+            {/* Submit Button */}
+            {currentIndex === quesData.length - 1 && (
+              <button
+                onClick={handleSubmit}
+                disabled={submitting}
+                className={`rounded-full px-6 py-3 text-white font-bold ${
+                  submitting ? "bg-gray-400" : "bg-[#5C3BCF] hover:bg-[#293072]"
+                }`}
+              >
+                {submitting ? "Submitting..." : "Complete Signup"}
+              </button>
+            )}
           </div>
         </div>
       </div>

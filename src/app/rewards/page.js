@@ -144,7 +144,7 @@ const faqData = [
   {
     question: "Why have I not received an approved rewards?",
     answer:
-      "In cases like this, there's a big chance that the email is in your Junk or Spam folder. Kindly check. If so, mark the email as safe, so this does not occur in the future.",
+      "In cases like this, there&rsquo;s a big chance that the email is in your Junk or Spam folder. Kindly check. If so, mark the email as safe, so this does not occur in the future.",
   },
   {
     question: "Can I cancel my redemption?",

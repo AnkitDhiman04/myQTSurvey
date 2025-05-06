@@ -32,11 +32,11 @@ export default function Earn() {
   const surveysData = [
     {
       question:
-        "Missing Survey Points? Here's How to Contact Survey Providers and Get Help",
+        "Missing Survey Points? Here&rsquo;s How to Contact Survey Providers and Get Help",
       answer: `
-        <p>It can be frustrating to complete a survey and not receive the promised points or rewards. This may occur due to technical issues, incomplete survey responses, or delayed processing times. If this happens, it's best to reach out to the survey company's customer service and provide proof of completion to resolve the issue.</p>
+        <p>It can be frustrating to complete a survey and not receive the promised points or rewards. This may occur due to technical issues, incomplete survey responses, or delayed processing times. If this happens, it&rsquo;s best to reach out to the survey company&rsquo;s customer service and provide proof of completion to resolve the issue.</p>
 
-<p>Once a request is submitted, members can typically expect a response from the provider's support team within an average of <strong>5 business days</strong>, excluding weekends and holidays.</p>
+<p>Once a request is submitted, members can typically expect a response from the provider&rsquo;s support team within an average of <strong>5 business days</strong>, excluding weekends and holidays.</p>
 
 <h2 class="mt-4 font-semibold text-gray-800">BitLabs</h2> <br />
 <p><strong>BitLabs</strong> is a popular platform for earning rewards by completing surveys. However, sometimes users may not receive the expected points for completing a survey. If this happens, it is important to report the missing points to BitLabs Surveys so that they can investigate the issue and rectify it.</p>
@@ -58,7 +58,7 @@ export default function Earn() {
         class="py-5" 
       />
   </li>
-  <li>Scroll down and click 'BitLabs Surveys.'
+  <li>Scroll down and click &rsquo;BitLabs Surveys.'
   <Image
         src="https://grabpoints.zendesk.com/hc/article_attachments/38584190276371"
         alt="Example Image"
@@ -80,7 +80,7 @@ export default function Earn() {
 </ol>
 
 <h3 class="font-semibold text-gray-800">CINT Wall</h3>
-<p><strong>CINT Surveys</strong> is a popular platform for online market research surveys. If you have completed a survey on CINT but did not receive your promised points, there's no need to worry. You can easily contact CINT's customer support team using the link below:</p>
+<p><strong>CINT Surveys</strong> is a popular platform for online market research surveys. If you have completed a survey on CINT but did not receive your promised points, there&rsquo;s no need to worry. You can easily contact CINT&rsquo;s customer support team using the link below:</p>
 
 <p>
   <a href="https://cint.zendesk.com/hc/en-us/requests/new" target="_blank" rel="noopener noreferrer">
@@ -88,7 +88,7 @@ export default function Earn() {
   </a>
 </p>
 
-<p>This link will direct you to the CINT support page, where you can fill out a ticket explaining the issue you encountered. CINT's customer support team will then work to resolve the issue and ensure that you receive your points as soon as possible.</p>
+<p>This link will direct you to the CINT support page, where you can fill out a ticket explaining the issue you encountered. CINT&rsquo;s customer support team will then work to resolve the issue and ensure that you receive your points as soon as possible.</p>
 
 <h3 class="mt-4 font-semibold text-gray-800">Lucid</h3>
 <p><strong>Lucid</strong> is part of the CINT Surveys company. To reach out to their support, members can also use the same link:</p>
@@ -100,7 +100,7 @@ export default function Earn() {
 </p>
 
 <h3 class="mt-4 font-semibold text-gray-800">CPX Research</h3>
-<p>If you completed a survey on <strong>CPX Research</strong> but didn't receive your points, you can easily contact them for assistance. (You may want to include their support link here if available.)</p>
+<p>If you completed a survey on <strong>CPX Research</strong> but didn&rsquo;t receive your points, you can easily contact them for assistance. (You may want to include their support link here if available.)</p>
 
 
 <ol class="list-decimal ml-8 py-2">
@@ -141,7 +141,7 @@ export default function Earn() {
     {
       question: "How do surveys work?",
       answer: `
-      <p>Our sign-up process is designed to be as quick and easy as possible. On occasions, there is a minor hiccup that requires a certain account to be manually reviewed. Each account in review will receive an email from our security team. If you can't find the email in your inbox, you may check your Spam folder.</p>
+      <p>Our sign-up process is designed to be as quick and easy as possible. On occasions, there is a minor hiccup that requires a certain account to be manually reviewed. Each account in review will receive an email from our security team. If you can&rsquo;t find the email in your inbox, you may check your Spam folder.</p>
 
 <p>If you are unable to find the email, you may submit a ticket with the email you signed up with, so we can help you. Depending on your account, you may be asked to connect to a PayPal account.</p>
 
@@ -183,9 +183,9 @@ export default function Earn() {
 <h2 id="step-2" class="text-xl font-bold mt-6 mb-2">Step 2 – Fill out Your Demographics</h2>
 <p><strong>CINT Wall</strong> is a survey wall. You must ensure your <strong>birthdate</strong>, <strong>gender</strong>, and <strong>zip code</strong> are completed in your profile to see available surveys. Also, fill out the <strong>About Me</strong> section to unlock more qualified surveys.</p>
 
-<p>Unlike survey routers, CINT doesn't automatically reroute you to surveys. Instead, you'll see a list of available surveys tailored to your profile. Each listing displays the number of points you can earn.</p>
+<p>Unlike survey routers, CINT doesn&rsquo;t automatically reroute you to surveys. Instead, you&rsquo;ll see a list of available surveys tailored to your profile. Each listing displays the number of points you can earn.</p>
 
-<p>All surveys have a maximum number of completions. To maximize your earnings, refresh the page regularly and take as many surveys as you can while they're still available.</p>
+<p>All surveys have a maximum number of completions. To maximize your earnings, refresh the page regularly and take as many surveys as you can while they&rsquo;re still available.</p>
 
 <h2 id="step-3" class="text-xl font-bold mt-6 mb-2">Step 3 – Complete Surveys and Earn Points</h2>
 <p>Each completed CINT survey can earn you up to <strong>$10 or 10,000 points</strong>. After completing a survey, points are typically credited within <strong>10 minutes</strong>.</p>
@@ -203,7 +203,7 @@ export default function Earn() {
       />
 <h2 id="tips-and-tricks" class="text-xl font-bold mt-6 mb-2">Tips and Tricks</h2>
 <ol class="list-disc list-inside space-y-1 ml-8 py-2">
-  <li>Don't falsify your information to access more surveys — this can result in bans or suspension.</li>
+  <li>Don&rsquo;t falsify your information to access more surveys — this can result in bans or suspension.</li>
   <li>Complete your full profile to access more and better-matched surveys.</li>
   <li>Surveys refresh every <strong>10 minutes</strong> — check back often.</li>
   <li>Enable browser notifications and check your email frequently for new survey alerts.</li>
@@ -263,7 +263,7 @@ export default function Earn() {
 <p><strong>Quality scores</strong> reflect your accuracy in surveys over the last three months of activity. Every user starts with a score of 100.</p>
 <p>Your score remains at 100 or increases when you consistently provide honest responses and complete surveys properly. However, speeding through surveys or providing inaccurate answers will cause your quality score to drop. Panelists with low quality scores are blocked from future participation.</p>
 
-<p>Here's how your score can decrease:</p>
+<p>Here&rsquo;s how your score can decrease:</p>
 <ol class="list-decimal list-inside space-y-1 ml-8 py-2">
   <li>Failing quality checks</li>
   <li>Falsifying information just to qualify for surveys (this can result in a ban or account suspension)</li>
@@ -318,7 +318,7 @@ export default function Earn() {
 <p>To avoid lowering your quality score, make sure to:</p>
 <ol class="list-decimal list-inside space-y-1 ml-8 py-2">
   <li>Read all questions carefully.</li>
-  <li>Ensure your answers match the information you've provided in your profile.</li>
+  <li>Ensure your answers match the information you&rsquo;ve provided in your profile.</li>
   <li>Avoid rushing through surveys or attempting to change your demographics.</li>
 </ol>
 <p>Remember, consistency and honesty are key to maintaining a high quality score!</p>
@@ -331,7 +331,7 @@ export default function Earn() {
   const offersData = [
     {
       question:
-        "I completed an offer or downloaded an app but I haven't received my points.",
+        "I completed an offer or downloaded an app but I haven&rsquo;t received my points.",
       answer: `
         <h2 class="text-xl font-bold mt-6 mb-2">Reasons You May Not Have Received Your Points</h2>
 <p>Here are the following reasons why you may not have received your points:</p>
@@ -343,7 +343,7 @@ export default function Earn() {
   <li><strong>You must follow the instructions carefully.</strong> Some offers require you to join, reach a certain level, confirm your email address, etc. Make sure to read the instructions carefully.</li>
   <li><strong>The app is not compatible with your device.</strong> Ensure that the app is compatible with your device for proper functionality.</li>
 </ol>
-<p>If you've followed all the steps and still have not received your points, please reach out to our support team for further assistance.</p>
+<p>If you&rsquo;ve followed all the steps and still have not received your points, please reach out to our support team for further assistance.</p>
 
         `,
     },
@@ -394,7 +394,7 @@ export default function Earn() {
 <p>See the offers other users are completing via Live Feed and Leaderboard.</p>
 
 <ol class="list-decimal ml-8 py-2">
-  <li><strong>Live Feed</strong>-  At the member's area, you will see a live feed section. Go to "Leaderboard" and scroll down to the bottom of the page. Watch the live feed to see what's converting for other users in real time. Keep in mind that some offers are targeted by country.
+  <li><strong>Live Feed</strong>-  At the member&rsquo;s area, you will see a live feed section. Go to "Leaderboard" and scroll down to the bottom of the page. Watch the live feed to see what&rsquo;s converting for other users in real time. Keep in mind that some offers are targeted by country.
   <Image
               src="https://grabpoints.zendesk.com/hc/article_attachments/17825983948563"
               alt="Example Image"
@@ -464,14 +464,14 @@ export default function Earn() {
 
 <h2 class="text-xl font-bold mt-6 mb-2">How to Get Started Watching Videos and Earning Points</h2>
 
-<p>Our members earn a high number of points by watching multiple videos from different providers daily. Here's a quick step-by-step guide to start earning points:</p>
+<p>Our members earn a high number of points by watching multiple videos from different providers daily. Here&rsquo;s a quick step-by-step guide to start earning points:</p>
 
 <ol class="list-decimal ml-8 py-2">
   <li>Login to GrabPoints.</li>
   <li>In the homepage, scroll down to "Offer Walls".</li>
   <li>Choose a video provider. The amount of points you earn depends on the provider you choose.</li>
-  <li>Watch videos completely and don't skip the ads.</li>
-  <li>Make sure you are getting enough ads. Ads can play before or after the video. We call these pre and post-roll ads. The number of ads determines the points you'll be credited.</li>
+  <li>Watch videos completely and don&rsquo;t skip the ads.</li>
+  <li>Make sure you are getting enough ads. Ads can play before or after the video. We call these pre and post-roll ads. The number of ads determines the points you&rsquo;ll be credited.</li>
 </ol>
 
 <h2 class="text-xl font-bold mt-6 mb-2">Step 3: Watch Videos and Earn Points</h2>
@@ -480,10 +480,10 @@ export default function Earn() {
 <h3 class="font-semibold mt-4">Here are the instructions for completing Hideout.TV offers:</h3>
 <ol class="list-decimal ml-8 py-2">
   <li>Click <strong>Hideout.TV</strong> under Watch in the Menu dropdown.</li>
-  <li>Click the "+7" next to a channel you're interested in. For example, Food, Celebrity, etc.</li>
+  <li>Click the "+7" next to a channel you&rsquo;re interested in. For example, Food, Celebrity, etc.</li>
   <li>Watch videos and click "Rewards" to see how many points are stacking up in your Hideout.TV account. For every 3 videos you watch (with ads), you earn 7 points.</li>
   <li>To transfer these points to your account, you need to have a Hideout.TV account. Click "Rewards" and then "Sign up to Redeem." Sign up and start watching videos again.</li>
-  <li>Once you're ready to transfer the points, click the "Rewards" button and click "Redeem." Then select "Start Redeem Process" and under "Choose a Linked Account," select the relevant site.</li>
+  <li>Once you&rsquo;re ready to transfer the points, click the "Rewards" button and click "Redeem." Then select "Start Redeem Process" and under "Choose a Linked Account," select the relevant site.</li>
   <li>Click "Redeem Balance," and the points will be automatically transferred to your account. Repeat this as many times as needed.</li>
   <li>Once you have enough points, go to <strong>Rewards</strong> to redeem your reward, which will be credited within 48 hours.</li>
 </ol>
@@ -492,7 +492,7 @@ export default function Earn() {
 <ol class="list-decimal ml-8 py-2">
   <li>Check the <strong>Live Feed</strong> daily. It helps you stay updated on which providers have inventory and where other members are cashing out.</li>
   <li>Check the <strong>Leaderboard</strong>. Our top earners make up to $500 worth of points per month. See what they’re watching and how they do it.</li>
-  <li>Don’t use Proxy services or VPNs. Be transparent and consistent to earn the highest amount of points. Using tools that hide IP addresses won't help.</li>
+  <li>Don’t use Proxy services or VPNs. Be transparent and consistent to earn the highest amount of points. Using tools that hide IP addresses won&rsquo;t help.</li>
 </ol>
 
         `,
@@ -501,9 +501,9 @@ export default function Earn() {
 
   const generalData = [
     {
-      question: "I'm not being credited. What should I do?",
+      question: "I&rsquo;m not being credited. What should I do?",
       answer: `
-        <p>If you're not being credited for an offer or survey, first make sure you've followed all the instructions carefully, such as completing necessary tasks or spending the required time on an app. Sometimes, points are delayed in processing, so it may take a bit longer to appear. Also, double-check that your profile is complete with accurate information, as incomplete profiles can cause issues. Ensure that the offer or app is compatible with your device, and avoid using VPNs or proxies, as they can interfere with the process. If the issue persists, reach out to customer support for further assistance.</p>
+        <p>If you&rsquo;re not being credited for an offer or survey, first make sure you&rsquo;ve followed all the instructions carefully, such as completing necessary tasks or spending the required time on an app. Sometimes, points are delayed in processing, so it may take a bit longer to appear. Also, double-check that your profile is complete with accurate information, as incomplete profiles can cause issues. Ensure that the offer or app is compatible with your device, and avoid using VPNs or proxies, as they can interfere with the process. If the issue persists, reach out to customer support for further assistance.</p>
 
         `,
     },
@@ -525,7 +525,7 @@ export default function Earn() {
     },
     {
       question:
-        "Unlocking Rewards and Benefits with GrabPoints' New Level System",
+        "Unlocking Rewards and Benefits with GrabPoints&rsquo; New Level System",
       answer: `
 <p>In the rapidly evolving landscape of online rewards and incentives, GrabPoints has once again proven its commitment to enhancing user experiences by introducing an innovative and engaging leveling system. Departing from the traditional accumulation of points, GrabPoints' new leveling system transforms the rewards journey into an exciting progression, offering users a chance to unlock a variety of benefits and bonuses along the way.</p>
 

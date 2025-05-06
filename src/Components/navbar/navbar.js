@@ -7,31 +7,38 @@ import { usePathname, useRouter } from "next/navigation";
 import { MdAssignment, MdShoppingCart } from "react-icons/md";
 import Image from "next/image";
 import HeaderSidebar from "../commonComponents/headerSidebar";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-
+import { getUser } from "@/lib/reducers/users/userReducer";
 
 export default function Header() {
- const router = useRouter();
-
+  const router = useRouter();
+  const dispatch = useDispatch();
   const pathname = usePathname();
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
-  const { user, isAuthenticated, loading } = useSelector((state) => state.LoadUser);
+  const { user, loading } = useSelector(
+    (state) => state.LoadUser
+  );
 
-// useEffect(() => {
-//   if (!loading && !user) {
-//     router.push('/');
-//   }
-// }, [user, loading]);
-  // const isAuthenticated=false
+  // useEffect(() => {
+  //   // if (!loading && !user) {
+  //   //   router.push('/');
+  //   // }
+  // }, [user, loading]);
+
+  useEffect(() => {
+    dispatch(getUser());
+  }, [dispatch]);
+
+  // const user=false
 
   return (
     <>
       <div
         className={` ${styles.main_header} border-b border-[#e1d9ff] shadow-[0_2px_4px_rgba(41,48,114,0.08)] px-[20px] md:px-[30px] xl:px-[70px]`}
       >
-        {!isAuthenticated ? (
+        {!user ? (
           <div
             className={`container mx-auto flex items-center xl:gap-12 md:gap-2 gap-1`}
           >
@@ -44,54 +51,68 @@ export default function Header() {
                 className={`w-[100px] md:w-[164px] ${styles.immlogo}`}
               />
             </Link>
-            
+
             <div className={styles.log_sign}>
               {/* <Link href="/leaderboard" className={`cursor-pointer text-black hover:bg-[#f1f1f1] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}>
                 <span>Top 100</span>
                 <FaTrophy className="text-yellow-500 text-xl" />
               </Link> */}
               <div className={styles.serv_rew}>
-              <div>
                 <div>
-                  <Link
-                    href="/offers/complete_serveys"
-                    className={`cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}
-                  >
-                    <MdAssignment
-                      className={`${
-                        isActive1 ? "text-[#293072]" : "text-var(--text-color-black)"
-                      } text-xl`}
-                    />
-                    <span
-                      className={`${
-                        isActive1 ? " text-[#293072]" : "text-var(--text-color-black)"
-                      }`}
+                  <div>
+                    <Link
+                      href="/offers/complete_serveys"
+                      className={`cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}
                     >
-                      Surveys
-                    </span>
-                  </Link>
+                      <MdAssignment
+                        className={`${
+                          isActive1
+                            ? "text-[#293072]"
+                            : "text-var(--text-color-black)"
+                        } text-xl`}
+                      />
+                      <span
+                        className={`${
+                          isActive1
+                            ? " text-[#293072]"
+                            : "text-var(--text-color-black)"
+                        }`}
+                      >
+                        Surveys
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <Link
+                      href="/rewards"
+                      className={`cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}
+                    >
+                      <MdShoppingCart
+                        className={`${
+                          isActive2
+                            ? "text-[#293072]"
+                            : "text-var(--text-color-black)"
+                        } text-xl`}
+                      />
+                      <span
+                        className={`  ${
+                          isActive2
+                            ? " text-[#293072]"
+                            : "text-var(--text-color-black)"
+                        }`}
+                      >
+                        Rewards
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               </div>
-              <div>
-                <div>
-                  <Link href="/rewards" className={`cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}>
-                    <MdShoppingCart
-                      className={`${
-                        isActive2 ? "text-[#293072]" : "text-var(--text-color-black)"
-                      } text-xl`}
-                    />
-                    <span
-                      className={`  ${
-                        isActive2 ? " text-[#293072]" : "text-var(--text-color-black)"
-                      }`}
-                    >
-                      Rewards
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-              <Link href="/login" className={`border border-[#293072] hover:border-[#5c3bcf] bg-transparent text-[#293072] hover:text-white hover:bg-[#5c3bcf] ${styles.logIn}`}>
+              <Link
+                href="/login"
+                className={`border border-[#293072] hover:border-[#5c3bcf] bg-transparent text-[#293072] hover:text-white hover:bg-[#5c3bcf] ${styles.logIn}`}
+              >
                 <svg width="20" height="20" viewBox="0 0 36 36">
                   <path
                     fill="currentColor"
@@ -107,7 +128,10 @@ export default function Header() {
                 </svg>
                 <span>Sign In</span>
               </Link>
-              <Link href="/signup" className={`hover:shadow-[2px_4px_10px_rgba(33,0,150,0.2)] border border-[#293072] bg-[#293072] hover:bg-[#5c3bcf] hover:border-[#5c3bcf] ${styles.logOut}`}>
+              <Link
+                href="/signup"
+                className={`hover:shadow-[2px_4px_10px_rgba(33,0,150,0.2)] border border-[#293072] bg-[#293072] hover:bg-[#5c3bcf] hover:border-[#5c3bcf] ${styles.logOut}`}
+              >
                 <svg
                   stroke="currentColor"
                   fill="currentColor"
@@ -151,7 +175,10 @@ export default function Header() {
               </div>
               <div>
                 <div>
-                  <Link href="/rewards" className={`cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072]  rounded-2xl p-3 ${styles.linkComp}`}>
+                  <Link
+                    href="/rewards"
+                    className={`cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072]  rounded-2xl p-3 ${styles.linkComp}`}
+                  >
                     <MdShoppingCart
                       className={` ${
                         isActive2 ? "text-[#293072]" : "text-black"
@@ -170,11 +197,17 @@ export default function Header() {
             </div>
 
             <div className={`text-sm flex md:ml-auto items-center gap-[24px]`}>
-              <Link href="/leaderboard" className={`cursor-pointer mr-[-22px] hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2 block flex gap-2`}>
+              <Link
+                href="/leaderboard"
+                className={`cursor-pointer mr-[-22px] hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2 block flex gap-2`}
+              >
                 <span className="">11231</span>
                 <FaTrophy className="text-yellow-500 text-xl" />
               </Link>
-              <Link href="/login" className="flex gap-2 cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2">
+              <Link
+                href="/login"
+                className="flex gap-2 cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2"
+              >
                 <span className="font-bold text-base">0</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -192,11 +225,10 @@ export default function Header() {
                 <Link
                   href="/signup"
                   className="px-[10px] py-[6px] xl:py-[10px] bg-[#293072] text-white flex items-center gap-1 cursor-pointer rounded-xl "
-                  
                 >
                   <span>20</span>
-                  
-                  <img src="/images/QT.svg"/>
+
+                  <img src="/images/QT.svg" />
                   <span>≈</span>
                   <span>INR 1.71</span>
                 </Link>
