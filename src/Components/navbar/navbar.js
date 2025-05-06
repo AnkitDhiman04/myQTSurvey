@@ -21,6 +21,8 @@ export default function Header() {
     (state) => state.LoadUser
   );
 
+  const isAuthPage = pathname === '/login' || pathname === '/signup';
+
   // useEffect(() => {
   //   // if (!loading && !user) {
   //   //   router.push('/');
@@ -36,7 +38,7 @@ export default function Header() {
   return (
     <>
       <div
-        className={` ${styles.main_header} border-b border-[#e1d9ff] shadow-[0_2px_4px_rgba(41,48,114,0.08)] px-[20px] md:px-[30px] xl:px-[70px]`}
+        className={` ${styles.main_header} ${isAuthPage?"hidden":"block"} border-b border-[#e1d9ff] shadow-[0_2px_4px_rgba(41,48,114,0.08)] px-[20px] md:px-[30px] xl:px-[70px]`}
       >
         {!user ? (
           <div

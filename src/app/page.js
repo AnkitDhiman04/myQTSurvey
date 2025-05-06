@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import main from "./styels.module.css";
+import main from "../css/styels.module.css";
 import SecondSection from "../Components/homeSection/SecondSection/SecondSection";
 import RewardsSection from "../Components/homeSection/RewardSection/RewardsSection";
 import FaqSection from "../Components/commonComponents/FaqSection";

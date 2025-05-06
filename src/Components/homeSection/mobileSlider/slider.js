@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "../../../app/styels.module.css";
+import styles from "../../../css/styels.module.css";
 import Link from "next/link";
 import { FaTrophy } from "react-icons/fa";
 
