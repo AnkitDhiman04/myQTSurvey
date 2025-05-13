@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import { addAboutMeAnswers, signUp } from "@/lib/reducers/auth/auth";
+import Cookies from "js-cookie"; // Add this import at the top
+
 
 const quesData = [
   {
@@ -323,11 +325,13 @@ const AboutMe = () => {
     ...textAnswers,
   };
 
-  // useEffect(() => {
-  //   if (!user) {
-  //     router.push('/login');
-  //   }
-  // }, [user]);
+  useEffect(() => {
+    const token = Cookies.set("token");
+        if (token&&user) {
+          router.push("/offers/complete_serveys");
+          return;
+        }
+  }, [router,user]);
 
   // Initialize dropdown state for current question set
   useEffect(() => {

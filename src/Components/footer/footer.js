@@ -36,8 +36,8 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-semibold mb-3">Our Network</h3>
           <div className="flex flex-col space-y-2 text-gray-300">
-          <Link href="/privacy" className=" hover:underline">Privacy Policy</Link>
-           <Link href="/terms" className="hover:underline">Terms of Service</Link>
+          <Link href="/privacy-policy" className=" hover:underline">Privacy Policy</Link>
+           <Link href="/terms-and-condition" className="hover:underline">Terms of Service</Link>
         </div>
         </div>
 

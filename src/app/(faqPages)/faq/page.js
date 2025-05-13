@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import SupportHeader from "../../../Components/commonComponents/supportHeader";
-import Footer from "../../../Components/commonComponents/supportFooter";
 import Card from "../../../Components/commonComponents/FaqpageCard";
 import Link from "next/link";
 import FAQ from "../../../Components/commonComponents/FaqSection";
@@ -142,7 +141,6 @@ export default function SupportRequestPage() {
         </div>
       </div>
 
-      <Footer />
     </>
   );
 }

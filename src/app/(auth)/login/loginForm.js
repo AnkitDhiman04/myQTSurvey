@@ -7,14 +7,24 @@ import {
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect } from "react";
+import Cookies from "js-cookie"; // Add this import at the top
 // import { getUser } from "../../../lib/reducers/users/userReducer";
 
 export default function LoginCard() {
   const dispatch = useDispatch();
   const router = useRouter();
-  const { isAuthenticated, error: loginError } = useSelector(
+  const { user, error: loginError } = useSelector(
     (state) => state.auth
   );
+
+  useEffect(() => {
+    const token = Cookies.get("token");
+    if (token&&user) {
+      // If token exists, redirect to homepage (or wherever you want)
+      router.push("/offers/complete_serveys");
+      return;
+    }
+  }, [user,router]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -29,14 +39,6 @@ export default function LoginCard() {
     dispatch(login({ email, password }));
   };
 
-  useEffect(() => {
-    if (isAuthenticated) {
-
-      router.push("/offers/complete_serveys");
-
-      // dispatch(getUser());
-    }
-  }, [isAuthenticated, dispatch, router]);
 
   return (
     <div className="max-w-md w-[360px] p-4 mx-auto bg-[rgba(255,255,255,0.1)] backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-3xl z-[1]">

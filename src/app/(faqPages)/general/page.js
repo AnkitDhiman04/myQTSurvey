@@ -1,6 +1,5 @@
 "use client";
 
-import Footer from "../../../Components/commonComponents/supportFooter";
 import SupportHeader from "../../../Components/commonComponents/supportHeader";
 import FaqSection from "../../../Components/commonComponents/FaqSection";
 import Link from "next/link";
@@ -34,7 +33,7 @@ export default function General() {
     {
       question: "Do you have a mobile app?",
       answer:
-        `<p>GrabPoints is a mobile application available for both Android and iOS devices that offers users a convenient and rewarding way to earn points and redeem them for exciting rewards. With its user-friendly interface and diverse earning options, GrabPoints has become a popular choice for individuals looking to make money online. </p>`,
+        `<p>QTSurveys is a mobile application available for both Android and iOS devices that offers users a convenient and rewarding way to earn points and redeem them for exciting rewards. With its user-friendly interface and diverse earning options, QTSurveys has become a popular choice for individuals looking to make money online. </p>`,
     },
     {
       question: "Why do I receive an error message when redeeming a reward?",
@@ -42,17 +41,17 @@ export default function General() {
         "The majority of the rewards are sent within 1-2 business days (excluding holidays and weekends). Once the first 1-2 rewards are sent, each thereafter is sent within minutes.",
     },
     {
-      question: "How does GrabPoints work?",
+      question: "How does QTSurveys work?",
       answer:
       `
-      <p>GrabPoints is a rewards-based community that compensates users for completing actions online.</p>
+      <p>QTSurveys is a rewards-based community that compensates users for completing actions online.</p>
       `
     },
     {
       question: "How do I submit a ticket?",
       answer:
       `
-      <p>While GrabPoints offer a generally good experience for our users, there could be some hiccups from time to time. We are working with multiple survey partners and some issues may arise from either or both sides. In case that you an have issue, our support center is always ready to help.</p>
+      <p>While QTSurveys offer a generally good experience for our users, there could be some hiccups from time to time. We are working with multiple survey partners and some issues may arise from either or both sides. In case that you an have issue, our support center is always ready to help.</p>
       `
     },
     
@@ -121,7 +120,7 @@ export default function General() {
           href="/"
           className="text-sm underline underline-offset-4 text-black"
         >
-          GrabPoints
+          QTSurvey
         </Link>
         <span>
           <img
@@ -192,7 +191,6 @@ export default function General() {
         </div>
       </div>
 
-      <Footer />
     </>
   );
 }

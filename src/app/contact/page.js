@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import SupportHeader from "../../Components/commonComponents/supportHeader";
-import Footer from "../../Components/commonComponents/supportFooter";
 import Link from "next/link";
 
 export default function Contact() {
@@ -42,7 +41,7 @@ export default function Contact() {
           href="/"
           className="text-sm underline underline-offset-4 text-black"
         >
-          GrabPoints
+          QTSurveys
         </Link>
         <span>
           <img
@@ -144,7 +143,6 @@ export default function Contact() {
         </form>
       </div>
 
-      <Footer />
     </>
   );
 }

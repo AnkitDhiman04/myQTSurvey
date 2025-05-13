@@ -1,6 +1,5 @@
 "use client";
 
-import Footer from "../../../Components/commonComponents/supportFooter";
 import SupportHeader from "../../../Components/commonComponents/supportHeader";
 import FaqSection from "../../../Components/commonComponents/FaqSection";
 import Link from "next/link";
@@ -174,7 +173,7 @@ export default function Earn() {
 <h2 id="step-1" class="text-xl font-bold mt-6 mb-2">Step 1 – How to Get Started</h2>
 <p>To access the CINT Wall, you must do the following:</p>
 <ol class="list-decimal list-inside ml-8 py-2">
-  <li>Login to GrabPoints.</li>
+  <li>Login to QTSurveys.</li>
   <li>Complete your <strong>About Me</strong> section under "My Account." Provide basic information needed to match with qualified surveys.</li>
   <li>Make sure to add your <strong>birthday</strong>, <strong>gender</strong>, and <strong>zip code</strong> to your profile.</li>
   <li>Click <strong>CINT</strong> in the homepage under Survey Routers to see a list of surveys that target your demographics. You can also find CINT surveys under <strong>Hot Surveys</strong> on the homepage.</li>
@@ -217,7 +216,7 @@ export default function Earn() {
     {
       question: "How do I complete YourSurveys?",
       answer: `
-<p>YourSurveys remains as one of the most popular survey routers on GrabPoints. You can complete unlimited surveys daily. It is also available worldwide.</p>
+<p>YourSurveys remains as one of the most popular survey routers on QTSurveys. You can complete unlimited surveys daily. It is also available worldwide.</p>
 
 <Image
         src="https://grabpoints.zendesk.com/hc/article_attachments/17787473478547"
@@ -336,7 +335,7 @@ export default function Earn() {
         <h2 class="text-xl font-bold mt-6 mb-2">Reasons You May Not Have Received Your Points</h2>
 <p>Here are the following reasons why you may not have received your points:</p>
 <ol class="list-decimal ml-8 py-2">
-  <li><strong>You did not download the app through GrabPoints.</strong></li>
+  <li><strong>You did not download the app through QTSurveys.</strong></li>
   <li><strong>You have previously downloaded the app and uninstalled it in the past.</strong> Points will not be rewarded if you have already tried the app on the same device.</li>
   <li><strong>You did not spend enough time in the app.</strong> Some offers require that you spend a certain amount of time within the app.</li>
   <li><strong>Points are issued on a delay.</strong> Some advertisers issue points on a delay, so please allow some time for them to be credited.</li>
@@ -467,7 +466,7 @@ export default function Earn() {
 <p>Our members earn a high number of points by watching multiple videos from different providers daily. Here&rsquo;s a quick step-by-step guide to start earning points:</p>
 
 <ol class="list-decimal ml-8 py-2">
-  <li>Login to GrabPoints.</li>
+  <li>Login to QTSurveys.</li>
   <li>In the homepage, scroll down to "Offer Walls".</li>
   <li>Choose a video provider. The amount of points you earn depends on the provider you choose.</li>
   <li>Watch videos completely and don&rsquo;t skip the ads.</li>
@@ -525,9 +524,9 @@ export default function Earn() {
     },
     {
       question:
-        "Unlocking Rewards and Benefits with GrabPoints&rsquo; New Level System",
+        "Unlocking Rewards and Benefits with QTSurveys&rsquo; New Level System",
       answer: `
-<p>In the rapidly evolving landscape of online rewards and incentives, GrabPoints has once again proven its commitment to enhancing user experiences by introducing an innovative and engaging leveling system. Departing from the traditional accumulation of points, GrabPoints' new leveling system transforms the rewards journey into an exciting progression, offering users a chance to unlock a variety of benefits and bonuses along the way.</p>
+<p>In the rapidly evolving landscape of online rewards and incentives, QTSurveys has once again proven its commitment to enhancing user experiences by introducing an innovative and engaging leveling system. Departing from the traditional accumulation of points, QTSurveys' new leveling system transforms the rewards journey into an exciting progression, offering users a chance to unlock a variety of benefits and bonuses along the way.</p>
 
         `,
     },
@@ -549,7 +548,7 @@ export default function Earn() {
           href="/"
           className="text-sm underline underline-offset-4 text-black"
         >
-          GrabPoints
+          QTSurvey
         </Link>
         <span>
           <img
@@ -656,7 +655,6 @@ export default function Earn() {
         </div>
       </div>
 
-      <Footer />
     </>
   );
 }

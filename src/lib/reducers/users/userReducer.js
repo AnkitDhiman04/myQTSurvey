@@ -9,7 +9,7 @@ export const getUser = createAsyncThunk(
   "auth/getUser",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await AxiosInstance.get(`/u1/auth/loaduser`);
+      const response = await AxiosInstance.get(`/u1/users/getUserData`);
       
       const { success, data: user, message } = response.data;
       if (success) {

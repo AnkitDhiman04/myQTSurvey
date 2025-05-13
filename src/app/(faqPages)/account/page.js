@@ -1,6 +1,5 @@
 "use client";
 
-import Footer from "../../../Components/commonComponents/supportFooter";
 import SupportHeader from "../../../Components/commonComponents/supportHeader";
 import { useState } from "react";
 import Link from "next/link";
@@ -119,10 +118,10 @@ export default function Account() {
       `
     },
     {
-      question: "How do I unlink my PayPal email from GrabPoints?",
+      question: "How do I unlink my PayPal email from QTSurveys?",
       answer:
       `
-      <p>You can unlink your PayPal from GrabPoints via the PayPal website.</p>
+      <p>You can unlink your PayPal from QTSurveys via the PayPal website.</p>
 
 <p>To unlink your PayPal email:</p>
 
@@ -131,7 +130,7 @@ export default function Account() {
   <li>Click on the <strong>Cog</strong> or <strong>Settings</strong> icon next to the bell on the top right-hand section.</li>
   <li>Click on the <strong>"Data & Privacy"</strong> tab.</li>
   <li>Go to <strong>"Permissions you&rsquo;ve given."</strong></li>
-  <li>Click <strong>"Remove"</strong> next to <strong>GrabPoints</strong>.</li>
+  <li>Click <strong>"Remove"</strong> next to <strong>QTSurveys</strong>.</li>
 </ol>
 
       `
@@ -292,7 +291,7 @@ export default function Account() {
   <li><strong>Using automated software or other means to get around our system and complete offers</strong></li>
 </ol>
 
-<p>Frozen points are released within 15-45 days in a frozen state, assuming the advertiser compensates GrabPoints.</p>
+<p>Frozen points are released within 15-45 days in a frozen state, assuming the advertiser compensates QTSurveys.</p>
 
         `,
     },
@@ -424,7 +423,7 @@ export default function Account() {
           href="/"
           className="text-sm underline underline-offset-4 text-black"
         >
-          GrabPoints
+          QTSurvey
         </Link>
         <span>
           <img
@@ -538,7 +537,6 @@ export default function Account() {
         </div>
       </div>
 
-      <Footer />
     </>
   );
 }
