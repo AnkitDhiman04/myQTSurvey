@@ -1,44 +1,40 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./styles.module.css";
 import { FaTrophy } from "react-icons/fa";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { MdAssignment, MdShoppingCart } from "react-icons/md";
-import Image from "next/image";
 import HeaderSidebar from "../commonComponents/headerSidebar";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { getUser } from "@/lib/reducers/users/userReducer";
+import Cookies from "js-cookie";  
 
 export default function Header() {
-  const router = useRouter();
   const dispatch = useDispatch();
   const pathname = usePathname();
+
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
-  const { user, loading } = useSelector(
-    (state) => state.LoadUser
-  );
+  const { user, loading } = useSelector((state) => state.user);
 
-  const isAuthPage = pathname === '/login' || pathname === '/signup';
+  const isAuthPage = pathname === "/login" || pathname === "/signup";
 
-  // useEffect(() => {
-  //   // if (!loading && !user) {
-  //   //   router.push('/');
-  //   // }
-  // }, [user, loading]);
-
+  let token=Cookies.get("token");
   useEffect(() => {
-    dispatch(getUser());
-  }, [dispatch]);
-
-  // const user=false
+    if(token){
+      dispatch(getUser());
+    }
+  }, [dispatch,token]);
 
   return (
     <>
       <div
-        className={` ${styles.main_header} ${isAuthPage?"hidden":"block"} border-b border-[#e1d9ff] shadow-[0_2px_4px_rgba(41,48,114,0.08)] px-[20px] md:px-[30px] xl:px-[70px]`}
+        className={` ${styles.main_header} ${
+          isAuthPage ? "hidden" : "block"
+        } border-b border-[#e1d9ff] shadow-[0_2px_4px_rgba(41,48,114,0.08)] px-[20px] md:px-[30px] xl:px-[70px]`}
       >
         {!user ? (
           <div
@@ -50,7 +46,7 @@ export default function Header() {
                 alt="Logo"
                 width={150}
                 height={50}
-                className={`w-[100px] md:w-[164px] ${styles.immlogo}`}
+                className={` ${styles.immlogo}`}
               />
             </Link>
 
@@ -230,7 +226,7 @@ export default function Header() {
                 >
                   <span>20</span>
 
-                  <img src="/images/QT.svg" />
+                  <Image src="/images/QT.svg" alt="AT-image" width={32} height={32}/>
                   <span>≈</span>
                   <span>INR 1.71</span>
                 </Link>

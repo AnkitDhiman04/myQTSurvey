@@ -5,6 +5,7 @@ import FAQ from "../../Components/commonComponents/FaqSection";
 import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
 import FilterModal from "@/Components/homeSection/RewardSection/FilterModal";
 import Link from "next/link";
+import Image from 'next/image';
 
 
 const rewards = [
@@ -338,7 +339,7 @@ export default function RewardPage() {
                 Rewards
               </h1>
               <span>
-                <img src="/images/Qmark.svg" className="w-7 h-7" />
+                <Image src="/images/Qmark.svg" alt="Qmark" width={28} height={28} />
               </span>
             </div>
             <div className="flex gap-3 items-center justify-center md:justify-start">

@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import React, { useEffect } from "react";
-import { useRouter } from 'next/navigation';
+import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { useState } from "react";
 import Link from "next/link";
 
 const Profile = () => {
   const router = useRouter();
+  const { user, loading } = useSelector((state) => state.user);
 
   const [activeTab, setActiveTab] = useState("Profile");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
@@ -20,15 +21,6 @@ const Profile = () => {
     surveyInvite: false,
   });
   const [copied, setCopied] = useState(false);
-
-  // const { user } = useSelector((state) => state.LoadUser);
-
-  // useEffect(() => {
-  //   if (!user) {
-  //     router.push('/login');
-  //   }
-  // }, [user]);
-
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -44,16 +36,28 @@ const Profile = () => {
     birthDate: "",
   });
 
-  const [year, month, day] = formData.birthDate.split("-");
+  const [year, month, day] = formData.birthDate?.split("-") || ["", "", ""];
 
   useEffect(() => {
-    if (user) {
-      setFormData((prev) => ({
-        ...prev,
-        ...user,
-      }));
+    if (user?.data) {
+      const u = user.data;
+      setFormData({
+        firstName: u.firstName || "",
+        lastName: u.lastName || "",
+        email: u.email || "",
+        age: u.age || "",
+        gender: u.gender || "",
+        birthDate: u.birthDate || "",
+        address: {
+          address: u.address?.address || "",
+          city: u.address?.city || "",
+          country: u.address?.country || "",
+        },
+      });
+    } else {
+      router.push("/");
     }
-  }, [user]);
+  }, [router,user]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -123,7 +127,7 @@ const Profile = () => {
             <p className="text-xs font-bold text-gray-500">Your User ID</p>
             <div className="flex items-center space-x-2">
               <h2 className="text-xl font-bold">{number}</h2>
-              <button onClick={handleCopy}>
+              <button className="cursor-pointer" onClick={handleCopy}>
                 <Image
                   src="/images/copy-icon.webp"
                   width={20}
@@ -139,7 +143,7 @@ const Profile = () => {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`text-sm font-semibold underline-offset-8 decoration-2 ${
+                className={`text-sm font-semibold cursor-pointer underline-offset-8 decoration-2 ${
                   activeTab === tab
                     ? "underline decoration-red-500"
                     : "text-gray-400"
@@ -167,7 +171,6 @@ const Profile = () => {
                   <input
                     type="email"
                     className="w-full p-2 border rounded-lg border-gray-300"
-                    defaultValue="example@gmail.com"
                     value={formData.email}
                     onChange={handleChange}
                     disabled
@@ -181,7 +184,6 @@ const Profile = () => {
                       <input
                         type="text"
                         className="w-full p-2 border rounded-lg border-gray-300"
-                        defaultValue="temp"
                         value={formData.firstName}
                         onChange={handleChange}
                       />
@@ -193,7 +195,6 @@ const Profile = () => {
                       <input
                         type="text"
                         className="w-full p-2 border rounded-lg border-gray-300"
-                        defaultValue="temp"
                         value={formData.lastName}
                         onChange={handleChange}
                       />
@@ -380,10 +381,9 @@ const Profile = () => {
                             },
                           })
                         }
-                        
                       />
                     </div>
-                    <div className="mt-2">
+                    {/* <div className="mt-2">
                       <label className="block mb-2 text-xs font-bold text-gray-500">
                         Address Line 2
                       </label>
@@ -395,11 +395,14 @@ const Profile = () => {
                         onChange={(e) =>
                           setFormData({
                             ...formData,
-                            address: JSON.parse(e.target.value),
+                            address: {
+                              ...formData.address,
+                              address: e.target.value,
+                            },
                           })
                         }
                       />
-                    </div>
+                    </div> */}
 
                     <div className="grid grid-cols-1 gap-4">
                       <div className="mt-2">
@@ -414,7 +417,10 @@ const Profile = () => {
                           onChange={(e) =>
                             setFormData({
                               ...formData,
-                              city: JSON.parse(e.target.value),
+                              address: {
+                                ...formData.address,
+                                city: e.target.value,
+                              },
                             })
                           }
                         />
@@ -428,11 +434,14 @@ const Profile = () => {
                           type="text"
                           placeholder="State"
                           className="w-full p-2 border rounded-lg border-gray-300"
-                          value={formData.address.state}
+                          value={formData.address?.state}
                           onChange={(e) =>
                             setFormData({
                               ...formData,
-                              state: JSON.parse(e.target.value),
+                              address: {
+                                ...formData.address,
+                                state: e.target.value,
+                              },
                             })
                           }
                         />
@@ -458,13 +467,15 @@ const Profile = () => {
                         <input
                           type="text"
                           placeholder="Country"
-                          defaultValue="India"
                           className="w-full p-2 border rounded-lg border-gray-300"
                           value={formData.address.country}
                           onChange={(e) =>
                             setFormData({
                               ...formData,
-                              country: JSON.parse(e.target.value),
+                              address: {
+                                ...formData.address,
+                                country: e.target.value,
+                              },
                             })
                           }
                         />
@@ -476,7 +487,7 @@ const Profile = () => {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full bg-gray-400 hover:bg-gray-500 text-white font-semibold mt-5 py-2 px-4 rounded-lg border-gray-300"
+                  className="w-full cursor-pointer bg-gray-400 hover:bg-gray-500 text-white font-semibold mt-5 py-2 px-4 rounded-lg border-gray-300"
                 >
                   Save
                 </button>

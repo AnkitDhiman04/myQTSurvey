@@ -2,13 +2,15 @@
 import { FaFacebookF } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6"; // for 'X' icon
 import Link from "next/link";
+import Image from "next/image";
+
 
 export default function Footer() {
   return (
     <footer className="bg-[#1A1A1A] text-white pt-10 pb-5 px-6 max-w-8xl">
           <div className="max-w-[68rem] mx-auto gap-8 text-sm">
 
-            <img src="/images/QTSURVEY_LOGO_DARK.svg" alt="Logo" className="w-[100px] md:w-[200px] mb-5" />
+            <Image src="/images/QTSURVEY_LOGO_DARK.svg" alt="Logo" width={100} height={100}  className="mb-5" />
           </div>
       <div className="max-w-[68rem] mx-auto grid grid-cols-2 sm:grid-cols-1 md:grid-cols-3 text-sm">
         {/* Logo + Language */}

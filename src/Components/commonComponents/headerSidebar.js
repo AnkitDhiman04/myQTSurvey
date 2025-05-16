@@ -5,23 +5,23 @@ import Image from "next/image";
 import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
-import { getUser } from "../../lib/reducers/users/userReducer";
+import { resetUser } from "@/lib/reducers/users/userReducer";
 
-const headerSidebar = () => {
+
+const HeaderSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dispatch = useDispatch();
   const router = useRouter();
 
-  const { user } = useSelector((state) => state.LoadUser);
+  const { user } = useSelector((state) => state.user);
 
   const closeSidebar = () => setIsOpen(false);
 
   const logoutUser = () => {
     cookies.remove("token");
-    
+    localStorage.removeItem("user");
+    dispatch(resetUser());
     router.push("/");
-
-    dispatch(getUser());
   };
 
   // const user=false
@@ -86,14 +86,14 @@ const headerSidebar = () => {
             >
               <div className="flex gap-2 items-center">
                 <Image
-                  src="https://grabpoints.com/assets/flags/in.svg?url"
-                  alt="Logo"
+                  src="/images/ind-flag.svg"
+                  alt="Support Icon"
                   width={32}
                   height={32}
                   className={`rounded-lg md:w-[32px] xl:w-[32px]`}
                 />
                 <span className="text-base font-bold">
-                  Hi, {user.firstName}!
+                  Hi, {user.data.firstName}!
                 </span>
               </div>
               <div className="flex flex-col">
@@ -352,4 +352,4 @@ const headerSidebar = () => {
   );
 };
 
-export default headerSidebar;
+export default HeaderSidebar;

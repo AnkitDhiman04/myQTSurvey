@@ -3,6 +3,7 @@
 // import { useState } from "react";
 import FAQ from "../../Components/commonComponents/FaqSection";
 import RewardCard from "../../Components/homeSection/RewardSection/RewardCard";
+import Image from "next/image";
 
 export default function Leaderboard() {
   const leaderboardData = [
@@ -64,7 +65,12 @@ export default function Leaderboard() {
             <h1 className="text-[28px] md:text-3xl font-semibold flex gap-3 items-center">
               Weekly Leaderboard{" "}
               <span>
-                <img src="/images/Qmark.svg" className="w-7 h-7" />
+                <Image
+                  src="/images/Qmark.svg"
+                  alt="Question mark icon"
+                  width={28}
+                  height={28}
+                />
               </span>
             </h1>
 
@@ -85,7 +91,12 @@ export default function Leaderboard() {
               </div>
               <div className="flex gap-1 items-center text-xl font-bold">
                 <span>231,060</span>
-                <img src="/images/redserveylog.svg" className="w-[15px] h-[15px]" />
+                <Image
+                  src="/images/redserveylog.svg"
+                  alt="Red Survey Logo"
+                  width={15}
+                  height={15}
+                />
               </div>
             </div>
           </div>
@@ -112,82 +123,101 @@ export default function Leaderboard() {
                   {leaderboardData.map((item, index) => {
                     const isLast = index === leaderboardData.length - 1;
                     return (
-                    <tr
-                      key={index}
-                      className={`${
-                        index === 0
-                          ? "bg-top-yellow"
-                          : index === 1
-                          ? "bg-top-gray"
-                          : index === 2
-                          ? "bg-top-red"
-                          : ""
-                      } `}
-                    >
-                      <td className={`p-[18px] border-l border-t border-gray-300 ${index==0?"rounded-tl-2xl":"rounded-0"} ${isLast ? "rounded-bl-2xl border-b" : ""}`}>
-                        <div className=" flex items-center justify-center w-[24px] h-[24px]">
-                          {item.rank}
-                        </div>
-                      </td>
-                      <td className={`border-t border-gray-300 ${isLast ? " border-b" : ""}`}>
-                        <button className="flex flex-row gap-2">
-                          <img
-                            src="/images/us.svg"
-                            className="w-[20px] h-[20px] rounded-md"
-                          />
-                          <div className="flex flex-row gap-1">
-                            <div>{item.user}</div>
+                      <tr
+                        key={index}
+                        className={`${
+                          index === 0
+                            ? "bg-top-yellow"
+                            : index === 1
+                            ? "bg-top-gray"
+                            : index === 2
+                            ? "bg-top-red"
+                            : ""
+                        } `}
+                      >
+                        <td
+                          className={`p-[18px] border-l border-t border-gray-300 ${
+                            index == 0 ? "rounded-tl-2xl" : "rounded-0"
+                          } ${isLast ? "rounded-bl-2xl border-b" : ""}`}
+                        >
+                          <div className=" flex items-center justify-center w-[24px] h-[24px]">
+                            {item.rank}
+                          </div>
+                        </td>
+                        <td
+                          className={`border-t border-gray-300 ${
+                            isLast ? " border-b" : ""
+                          }`}
+                        >
+                          <button className="flex flex-row gap-2">
+                            <Image
+                              src="/images/us.svg"
+                              alt="User Image"
+                              width={20}
+                              height={20}
+                              className="rounded-md"
+                            />
+                            <div className="flex flex-row gap-1">
+                              <div>{item.user}</div>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 20 20"
+                              >
+                                <path
+                                  fill="#EC2A4D"
+                                  d="M17.5 8.125a.625.625 0 1 1-1.25 0v-3.49l-5.182 5.182a.625.625 0 0 1-.884-.884l5.182-5.183h-3.491a.625.625 0 1 1 0-1.25h5a.625.625 0 0 1 .625.625zM14.375 10a.624.624 0 0 0-.625.625v5.625h-10v-10h5.625a.625.625 0 0 0 0-1.25H3.75A1.25 1.25 0 0 0 2.5 6.25v10a1.25 1.25 0 0 0 1.25 1.25h10A1.25 1.25 0 0 0 15 16.25v-5.625a.624.624 0 0 0-.625-.625"
+                                ></path>
+                              </svg>
+                            </div>
+                          </button>
+                        </td>
+                        <td
+                          className={`border-t border-gray-300 ${
+                            isLast ? " border-b" : ""
+                          }`}
+                        >
+                          <div className="flex gap-1 items-center">
+                            <div className="font-bold">{item.earnings}</div>
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
-                              height="20"
+                              height="16"
                               fill="none"
-                              viewBox="0 0 20 20"
+                              viewBox="0 0 16 16"
+                              className=" text-gray-500"
                             >
                               <path
-                                fill="#EC2A4D"
-                                d="M17.5 8.125a.625.625 0 1 1-1.25 0v-3.49l-5.182 5.182a.625.625 0 0 1-.884-.884l5.182-5.183h-3.491a.625.625 0 1 1 0-1.25h5a.625.625 0 0 1 .625.625zM14.375 10a.624.624 0 0 0-.625.625v5.625h-10v-10h5.625a.625.625 0 0 0 0-1.25H3.75A1.25 1.25 0 0 0 2.5 6.25v10a1.25 1.25 0 0 0 1.25 1.25h10A1.25 1.25 0 0 0 15 16.25v-5.625a.624.624 0 0 0-.625-.625"
+                                fill="currentColor"
+                                d="M8 16A8.001 8.001 0 0 1 8 0a8 8 0 0 1 8 7.999 8 8 0 0 1-8 7.999zm.017-14.882a6.87 6.87 0 0 0-6.738 8.207c.004.026.021.122.057.264.012.047.021.093.035.14h.005c.234.765.97 2.39 3.076 2.39 1.572 0 2.422-1.326 2.688-2.293l1.427-5.177h-.781l-.17.338c-.2-.302-.54-.46-.983-.46-.921 0-1.797.762-2.107 1.88L4.21 7.553c-.3 1.09.159 1.842 1.08 1.842.32 0 .63-.094.908-.254l-.188.685c-.146.533-.634 1.216-1.574 1.216-1.736 0-2.029-1.8-2.029-1.8h-.005A5.75 5.75 0 1 1 6.31 13.48a.562.562 0 1 0-.307 1.077c.636.193 1.312.299 2.012.299a6.867 6.867 0 0 0 6.87-6.87 6.867 6.867 0 0 0-6.867-6.87zm1.819 4.444h-.772l-1.838 6.672h1.081l.524-1.899c.169.206.436.33.755.33.96 0 1.802-.741 2.13-1.936l.365-1.324c.329-1.192-.102-1.944-1.062-1.944-.424 0-.917.254-1.245.565l.062-.46zm.752 3.167c-.167.6-.469.883-.883.883s-.588-.318-.434-.883l.365-1.324c.164-.591.51-.893.924-.893s.559.292.392.893zm-5.26-1.178.317-1.147c.15-.546.448-.809.872-.809.423 0 .585.263.44.79l-.321 1.166c-.146.527-.453.79-.876.79-.424 0-.577-.263-.431-.79"
                               ></path>
                             </svg>
                           </div>
-                        </button>
-                      </td>
-                      <td className={`border-t border-gray-300 ${isLast ? " border-b" : ""}`}>
-                        <div className="flex gap-1 items-center">
-                          <div className="font-bold">{item.earnings}</div>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            height="16"
-                            fill="none"
-                            viewBox="0 0 16 16"
-                            className=" text-gray-500"
-                          >
-                            <path
-                              fill="currentColor"
-                              d="M8 16A8.001 8.001 0 0 1 8 0a8 8 0 0 1 8 7.999 8 8 0 0 1-8 7.999zm.017-14.882a6.87 6.87 0 0 0-6.738 8.207c.004.026.021.122.057.264.012.047.021.093.035.14h.005c.234.765.97 2.39 3.076 2.39 1.572 0 2.422-1.326 2.688-2.293l1.427-5.177h-.781l-.17.338c-.2-.302-.54-.46-.983-.46-.921 0-1.797.762-2.107 1.88L4.21 7.553c-.3 1.09.159 1.842 1.08 1.842.32 0 .63-.094.908-.254l-.188.685c-.146.533-.634 1.216-1.574 1.216-1.736 0-2.029-1.8-2.029-1.8h-.005A5.75 5.75 0 1 1 6.31 13.48a.562.562 0 1 0-.307 1.077c.636.193 1.312.299 2.012.299a6.867 6.867 0 0 0 6.87-6.87 6.867 6.867 0 0 0-6.867-6.87zm1.819 4.444h-.772l-1.838 6.672h1.081l.524-1.899c.169.206.436.33.755.33.96 0 1.802-.741 2.13-1.936l.365-1.324c.329-1.192-.102-1.944-1.062-1.944-.424 0-.917.254-1.245.565l.062-.46zm.752 3.167c-.167.6-.469.883-.883.883s-.588-.318-.434-.883l.365-1.324c.164-.591.51-.893.924-.893s.559.292.392.893zm-5.26-1.178.317-1.147c.15-.546.448-.809.872-.809.423 0 .585.263.44.79l-.321 1.166c-.146.527-.453.79-.876.79-.424 0-.577-.263-.431-.79"
-                            ></path>
-                          </svg>
-                        </div>
-                      </td>
-                      <td className={`border-r border-t  border-gray-300 ${index==0?"rounded-tr-2xl border-b":"rounded-0"} ${isLast ? "rounded-br-2xl border-b" : ""}`}>
-                        <div className="flex gap-1 items-center font-bold">
-                          <div>{item.prize}</div>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            height="16"
-                            fill="none"
-                            viewBox="0 0 16 16"
-                            className=" text-yellow-500"
-                          >
-                            <path
-                              fill="currentColor"
-                              d="M8 16A8.001 8.001 0 0 1 8 0a8 8 0 0 1 8 7.999 8 8 0 0 1-8 7.999zm.017-14.882a6.87 6.87 0 0 0-6.738 8.207c.004.026.021.122.057.264.012.047.021.093.035.14h.005c.234.765.97 2.39 3.076 2.39 1.572 0 2.422-1.326 2.688-2.293l1.427-5.177h-.781l-.17.338c-.2-.302-.54-.46-.983-.46-.921 0-1.797.762-2.107 1.88L4.21 7.553c-.3 1.09.159 1.842 1.08 1.842.32 0 .63-.094.908-.254l-.188.685c-.146.533-.634 1.216-1.574 1.216-1.736 0-2.029-1.8-2.029-1.8h-.005A5.75 5.75 0 1 1 6.31 13.48a.562.562 0 1 0-.307 1.077c.636.193 1.312.299 2.012.299a6.867 6.867 0 0 0 6.87-6.87 6.867 6.867 0 0 0-6.867-6.87zm1.819 4.444h-.772l-1.838 6.672h1.081l.524-1.899c.169.206.436.33.755.33.96 0 1.802-.741 2.13-1.936l.365-1.324c.329-1.192-.102-1.944-1.062-1.944-.424 0-.917.254-1.245.565l.062-.46zm.752 3.167c-.167.6-.469.883-.883.883s-.588-.318-.434-.883l.365-1.324c.164-.591.51-.893.924-.893s.559.292.392.893zm-5.26-1.178.317-1.147c.15-.546.448-.809.872-.809.423 0 .585.263.44.79l-.321 1.166c-.146.527-.453.79-.876.79-.424 0-.577-.263-.431-.79"
-                            ></path>
-                          </svg>
-                        </div>
-                        <div className="text-[10px] mt-[-5px]">($25.00)</div>
-                      </td>
-                    </tr>
-                    )
+                        </td>
+                        <td
+                          className={`border-r border-t  border-gray-300 ${
+                            index == 0 ? "rounded-tr-2xl border-b" : "rounded-0"
+                          } ${isLast ? "rounded-br-2xl border-b" : ""}`}
+                        >
+                          <div className="flex gap-1 items-center font-bold">
+                            <div>{item.prize}</div>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="16"
+                              fill="none"
+                              viewBox="0 0 16 16"
+                              className=" text-yellow-500"
+                            >
+                              <path
+                                fill="currentColor"
+                                d="M8 16A8.001 8.001 0 0 1 8 0a8 8 0 0 1 8 7.999 8 8 0 0 1-8 7.999zm.017-14.882a6.87 6.87 0 0 0-6.738 8.207c.004.026.021.122.057.264.012.047.021.093.035.14h.005c.234.765.97 2.39 3.076 2.39 1.572 0 2.422-1.326 2.688-2.293l1.427-5.177h-.781l-.17.338c-.2-.302-.54-.46-.983-.46-.921 0-1.797.762-2.107 1.88L4.21 7.553c-.3 1.09.159 1.842 1.08 1.842.32 0 .63-.094.908-.254l-.188.685c-.146.533-.634 1.216-1.574 1.216-1.736 0-2.029-1.8-2.029-1.8h-.005A5.75 5.75 0 1 1 6.31 13.48a.562.562 0 1 0-.307 1.077c.636.193 1.312.299 2.012.299a6.867 6.867 0 0 0 6.87-6.87 6.867 6.867 0 0 0-6.867-6.87zm1.819 4.444h-.772l-1.838 6.672h1.081l.524-1.899c.169.206.436.33.755.33.96 0 1.802-.741 2.13-1.936l.365-1.324c.329-1.192-.102-1.944-1.062-1.944-.424 0-.917.254-1.245.565l.062-.46zm.752 3.167c-.167.6-.469.883-.883.883s-.588-.318-.434-.883l.365-1.324c.164-.591.51-.893.924-.893s.559.292.392.893zm-5.26-1.178.317-1.147c.15-.546.448-.809.872-.809.423 0 .585.263.44.79l-.321 1.166c-.146.527-.453.79-.876.79-.424 0-.577-.263-.431-.79"
+                              ></path>
+                            </svg>
+                          </div>
+                          <div className="text-[10px] mt-[-5px]">($25.00)</div>
+                        </td>
+                      </tr>
+                    );
                   })}
                 </tbody>
               </table>
@@ -204,8 +234,8 @@ export default function Leaderboard() {
               </h2>
             </div>
             <p className="text-sm">
-              Every Sunday, the top 100 survey participants on QTSurvey split
-              a massive prize pool of 231,600 points, which continues to grow
+              Every Sunday, the top 100 survey participants on QTSurvey split a
+              massive prize pool of 231,600 points, which continues to grow
               along with our community. First place grabs 25,000 points (worth
               $25), second place earns 15,000 point s, third place secures
               10,000 points, and even the 100th spot walks away with 1,000

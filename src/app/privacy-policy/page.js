@@ -11,8 +11,12 @@ const PrivacyPolicy = () => {
       <div className="w-full max-w-[70rem] mx-auto px-4 pb-5 pt-30">
         <h1 className="text-3xl text-center font-bold mb-10">Privacy Policy</h1>
         <p className="text-sm mb-4 font-bold">Effective Date: October 1, 2024</p>
-        <p className="text-sm mb-4 font-bold"> QTSurvey is committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and disclose personal information when you use our website at QTSurvey.com (“Site”), related services (“Services”), and applications (“Applications”).</p>
-        <p className="text-sm mb-8 font-bold">By using our Site, Services, or Applications, you consent to the collection, use, and sharing of your information as described in this Privacy Policy.</p>
+        <p className="text-sm mb-4 font-bold">
+          QTSurvey is committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and disclose personal information when you use our website at QTSurvey.com (&quot;Site&quot;), related services (&quot;Services&quot;), and applications (&quot;Applications&quot;).
+        </p>
+        <p className="text-sm mb-8 font-bold">
+          By using our Site, Services, or Applications, you consent to the collection, use, and sharing of your information as described in this Privacy Policy.
+        </p>
 
         <section className="mb-8">
           <h2 className="text-md font-semibold mb-2">1. Non-Personally Identifiable Information Collection</h2>
@@ -29,7 +33,7 @@ const PrivacyPolicy = () => {
         <section className="mb-8">
           <h2 className="text-md font-semibold mb-2">3. Cookies</h2>
           <p className="text-sm mb-2 font-bold">
-            Our website uses "Cookies" to identify the areas of our site that you have visited. A Cookie is a small piece of data stored on your device by your web browser. We use Cookies to personalize content and analyze website traffic. You can set your browser to disable Cookies, but some features of our site may not function properly without them.
+            Our website uses &quot;Cookies&quot; to identify the areas of our site that you have visited. A Cookie is a small piece of data stored on your device by your web browser. We use Cookies to personalize content and analyze website traffic. You can set your browser to disable Cookies, but some features of our site may not function properly without them.
           </p>
         </section>
         <section className="mb-8">
@@ -82,7 +86,7 @@ const PrivacyPolicy = () => {
 
        
         <section className="mb-8">
-          <h2 className="text-md font-semibold mb-2">9. Children’s Privacy</h2>
+          <h2 className="text-md font-semibold mb-2">9. Children&rsquo;s Privacy</h2>
           <p className="text-sm mb-2 font-bold">
             Our website is not directed at children under the age of 16 and we do not knowingly collect personally identifiable information from children under the age of 16.
           </p>
@@ -106,7 +110,7 @@ const PrivacyPolicy = () => {
         <section className="mb-8">
           <h2 className="text-md font-semibold mb-2">11. Data Retention and Purpose Limitation</h2>
           <p className="text-sm mb-2 font-bold">
-            Subject to applicable law, we retain personal data only as long as needed to fulfill the purposes for which it was collected or authorized by you, as explained under "Personally Identifiable Information."
+            Subject to applicable law, we retain personal data only as long as needed to fulfill the purposes for which it was collected or authorized by you, as explained under &quot;Personally Identifiable Information.&quot;
           </p>
         </section>
 
@@ -133,7 +137,7 @@ const PrivacyPolicy = () => {
         <section className="mb-8">
           <h2 className="text-md font-semibold mb-2">14. Changes to this Privacy Policy</h2>
           <p className="text-sm mb-2 font-bold">
-            If we make material changes to this Privacy Policy, we’ll notify you by updating this page and posting a notice on our homepage. Continued use of the platform signifies your consent to the updated terms.
+            If we make material changes to this Privacy Policy, we&rsquo;ll notify you by updating this page and posting a notice on our homepage. Continued use of the platform signifies your consent to the updated terms.
           </p>
         </section>
       </div>

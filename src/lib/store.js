@@ -6,7 +6,7 @@ import getUserReducer from "./reducers/users/userReducer"
 export const store = configureStore({
   reducer: {
     auth:authReducer,
-    LoadUser:getUserReducer,
+    user:getUserReducer,
   },
 });
 

@@ -4,6 +4,8 @@ import SupportHeader from "../../../Components/commonComponents/supportHeader";
 import FaqSection from "../../../Components/commonComponents/FaqSection";
 import Link from "next/link";
 import { useState } from "react";
+import Image from 'next/image';
+
 
 export default function Earn() {
   const [openIndex1, setOpenIndex1] = useState(null);
@@ -551,11 +553,14 @@ export default function Earn() {
           QTSurvey
         </Link>
         <span>
-          <img
-            src="/images/rightArrow.svg"
-            className="w-[15] h-[15]"
-            style={{ color: "rgb(188, 195, 200)" }}
-          />
+          
+          <Image
+                      src="/images/rightArrow.svg"
+                      alt="Right arrow"
+                      width={15}
+                      height={15}
+                      style={{ color: "rgb(188, 195, 200)" }}
+                    />
         </span>
         <p className="text-sm text-gray-500">Submit a request</p>
       </div>

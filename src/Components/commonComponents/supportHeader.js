@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 
 export default function SupportHeader() {
   return (
@@ -8,7 +8,9 @@ export default function SupportHeader() {
       <div className="container max-w-[74rem] mx-auto">
         {/* Top left logo and Support */}
         <div className="flex items-center space-x-2 text-white">
-          <img src="/images/QTSURVEY_LOGO_LIGHT.svg" className="w-[150px] h-[41.59px]" />
+          <Image src="/images/QTSURVEY_LOGO_LIGHT.svg" width={150}
+  height={41.59}
+  alt="QT Survey Logo" />
         </div>
 
         {/* Content */}

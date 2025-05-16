@@ -37,13 +37,13 @@ const Achievements = () => {
   
 const router = useRouter();
 
-  const { user } = useSelector((state) => state.LoadUser);
+  const { user } = useSelector((state) => state.user);
 
   useEffect(() => {
     if (!user) {
       router.push('/login');
     }
-  }, [user]);
+  }, [router,user]);
 
   return (
     <div className="w-full max-w-[640px] mx-auto pt-25 pb-10 md:px-0 px-3">

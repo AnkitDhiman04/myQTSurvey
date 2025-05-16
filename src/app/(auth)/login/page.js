@@ -10,13 +10,7 @@ const LogIn = () => {
    const router = useRouter();
   
 
-  // const { user } = useSelector((state) => state.LoadUser);
   
-  // useEffect(() => {
-  //   if (user) {
-  //     router.push('/offers/complete_serveys');
-  //   }
-  // }, [user]);
 
   return (
     <section className="min-h-screen w-full p-3 md:p-0 bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">

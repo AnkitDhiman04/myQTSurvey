@@ -426,11 +426,14 @@ export default function Account() {
           QTSurvey
         </Link>
         <span>
-          <img
-            src="/images/rightArrow.svg"
-            className="w-[15] h-[15]"
-            style={{ color: "rgb(188, 195, 200)" }}
-          />
+          
+          <Image
+                      src="/images/rightArrow.svg"
+                      alt="Right arrow"
+                      width={15}
+                      height={15}
+                      style={{ color: "rgb(188, 195, 200)" }}
+                    />
         </span>
         <p className="text-sm text-gray-500">Submit a request</p>
       </div>

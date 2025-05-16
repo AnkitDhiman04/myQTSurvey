@@ -4,31 +4,46 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
-import { storeTempUser } from "../../../lib/reducers/auth/auth";
+import { signUp } from "../../../lib/reducers/auth/auth";
 import { useRouter } from "next/navigation";
-import { usePathname } from 'next/navigation';
-import { signIn } from "next-auth/react"; 
+import { usePathname } from "next/navigation";
+import { signIn } from "next-auth/react";
+import { getUser } from "@/lib/reducers/users/userReducer";
+import Cookies from "js-cookie";
 
-export default function SignupForm({tittle}) {
+
+export default function SignupForm({ tittle }) {
   const router = useRouter();
   const dispatch = useDispatch();
-  
+
+  const { user } = useSelector((state) => state.user);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agree, setAgree] = useState(false);
   const pathname = usePathname();
 
-  const isHomePage = pathname === '/';
+  const isHomePage = pathname === "/";
 
+  useEffect(() => {
+    if (user) {
+      router.push("/offers/complete_serveys");
+    }
+  }, [router,user]); 
 
   // Handle form submission for manual signup (email & password)
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    dispatch(storeTempUser({ email, password }));
-    sessionStorage.setItem("tempSignup", JSON.stringify({ email, password }));
-
-    router.push("/welcome");
+    dispatch(signUp({ email, password })).then((res) => {
+          if (res.payload?.success) {
+            Cookies.set("token", res.payload?.token, { expires: 1 });
+            localStorage.setItem("user", JSON.stringify(res.payload?.data));
+            dispatch(getUser());
+            router.push("/offers/complete_serveys");
+          }
+        });;
+   
   };
 
   // Handle Google login
@@ -43,24 +58,28 @@ export default function SignupForm({tittle}) {
 
   return (
     <div className="max-w-md mx-auto bg-[rgba(255,255,255,0.1)] backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-2xl px-[20px] py-[24px]">
-      {
-        isHomePage && (
+      {isHomePage && (
         <div className="bg-[#e1d9ff] text-[#293072] text-[12px] p-2 rounded-md flex gap-[8px] items-center justify-center mb-4 font-medium">
-              <Image src="/images/Group5.svg" alt="Google" width={20} height={20} className="w-5 h-5" />
-              
-              Sign Up now and claim your $1 FREE BONUS
-            </div>
+          <Image
+            src="/images/Group5.svg"
+            alt="Google"
+            width={20}
+            height={20}
+            className="w-5 h-5"
+          />
+          Sign Up now and claim your $1 FREE BONUS
+        </div>
       )}
-      
-      
+
       <h2 className="text-xl font-semibold text-center mb-4 text-[#293072]">
-       {tittle}
+        {tittle}
       </h2>
 
       <div className="space-y-3 mb-4">
         <button
+        checked={agree}
           onClick={handleGoogleLogin} // Trigger Google login
-          className="flex items-center w-full border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
+          className="flex items-center w-full cursor-pointer border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
         >
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
@@ -69,8 +88,9 @@ export default function SignupForm({tittle}) {
         </button>
 
         <button
+        checked={agree}
           onClick={handleFacebookLogin} // Trigger Facebook login
-          className="flex items-center w-full border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
+          className="flex items-center w-full cursor-pointer border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
         >
           <Image
             src="/images/facebook.png"
@@ -94,6 +114,7 @@ export default function SignupForm({tittle}) {
         <input
           name="email"
           type="email"
+          value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email Address"
           className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
@@ -101,6 +122,7 @@ export default function SignupForm({tittle}) {
         <input
           name="password"
           type="password"
+          value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
           className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
@@ -126,7 +148,7 @@ export default function SignupForm({tittle}) {
             className="mt-1"
           />
           <span className="text-[#5c5d5d] text-xs font-medium">
-            By signing up, you are agreeing to our{" "}
+            By signing up, you are agreeing to our
             <Link href="/privacy" className="underline underline-offset-2">
               Privacy Policy
             </Link>{" "}

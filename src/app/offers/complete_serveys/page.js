@@ -4,6 +4,8 @@ import { useState } from "react";
 import SortDropdown from "@/Components/commonComponents/SortDropdown";
 import ServeyImgCard from "@/Components/commonComponents/serveyimgcard";
 import PriceCard from "@/Components/commonComponents/pricecard";
+import Image from 'next/image';
+
 
 const PriceCardData = [
   { Time: 17, Price: 2.06, Points: "2055", Ratings: 15 },
@@ -45,20 +47,6 @@ export default function Servey() {
     indexOfFirstItem,
     indexOfLastItem
   );
-
-  const options = [
-    "Featured",
-    "Fastest",
-    "Highest Paying",
-    "Lowest Paying",
-    "Ratings",
-  ];
-
-  const handleSelect = (option) => {
-    setSelected(option);
-    setOpen(false);
-    onChange?.(option); // Trigger parent callback if provided
-  };
 
   const totalPages = Math.ceil(filteredPriceCard.length / itemsPerPage);
 

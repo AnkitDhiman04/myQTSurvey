@@ -7,6 +7,8 @@ import FaqSection from "../Components/commonComponents/FaqSection";
 import MobileSlider from "../Components/homeSection/mobileSlider/slider";
 import SignupForm from "./(auth)/signup/signupForm";
 import { useState } from "react";
+import Image from 'next/image';
+
 
 export default function Home() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -95,7 +97,7 @@ export default function Home() {
               Earn Free Cash and Gift <br className="md:block hidden" /> Cards
               by
               <span className="text-[var(--text-color-red)]">
-                Taking Surveys
+                {" "} Taking Surveys
               </span>
             </h1>
             <p className={main.info}>
@@ -103,7 +105,7 @@ export default function Home() {
             </p>
             <div className={` ${main.stats} ${main.desktop}`}>
               <div className={main.stat_item}>
-                <img
+                <Image
                   src="/images/Frame.svg"
                   alt="Logo"
                   width={32}
@@ -114,7 +116,7 @@ export default function Home() {
                   <div>
                     Earn up to
                     <span className="text-[var(--text-color-red)] font-bold">
-                      ₹430
+                     {" "} ₹430 {" "}
                     </span>
                     per survey
                   </div>
@@ -122,7 +124,7 @@ export default function Home() {
                 </div>
               </div>
               <div className={main.stat_item}>
-                <img
+                <Image
                   src="/images/Group4.svg"
                   alt="Logo"
                   width={32}
@@ -133,7 +135,7 @@ export default function Home() {
                   <div>
                     Average user earnings yesterday:
                     <span className="text-[var(--text-color-red)] font-bold">
-                      ₹1,040
+                     {" "} ₹1,040 {" "}
                     </span>
                   </div>
                   <div>Payouts starting from ₹300</div>
@@ -142,7 +144,7 @@ export default function Home() {
               <div
                 className={`items-center md:items-start ${main.trustpilot} ${main.desktop}`}
               >
-                <img
+                <Image
                   src="/images/stars.png"
                   alt="Logo"
                   width={150}
@@ -155,7 +157,7 @@ export default function Home() {
                     <span>
                       See our <strong>5,118</strong> reviews on
                     </span>
-                    <img
+                    <Image
                       src="/images/single-star.png"
                       alt="Logo"
                       width={80}
@@ -189,9 +191,11 @@ export default function Home() {
               className="min-w-[200px] mx-[3px] px-2 py-1 flex justify-between  bg-gray-50 rounded-xl shadow-sm border border-gray-200"
             >
               <div className="flex items-center justify-center gap-3 ">
-                <img
+                <Image
                   src={item.flag}
                   alt="flag"
+                  width={32}    
+  height={24}
                   className="w-8 h-6 rounded-md"
                 />
                 <span className="text-sm font-semibold text-gray-800">

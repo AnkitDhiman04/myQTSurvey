@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const rewards = [
   { id: "1", name: "PayPal", img: "/images/paypal.jpg", range: "$3 – $200" },
@@ -124,7 +125,6 @@ const rewards = [
 export default function RewardDetails() {
   const { id } = useParams();
   const [reward, setReward] = useState(null);
-  
 
   useEffect(() => {
     const found = rewards.find((r) => r.id === id);
@@ -136,29 +136,28 @@ export default function RewardDetails() {
   return (
     <>
       <section className={`pt-18`}>
-        <div
-          className=""
-          
-        >
+        <div className="">
           <div className="">
             <div className="py-[32px] gap-4 p-4 bg-[#293072]">
-            <div className="w-full max-w-[1080px] mx-auto">
-            <div className="inline-flex items-center gap-[24px]">
-              <div className="w-full h-auto max-w-[232px] rounded-xl">
-                <img
-                  src={reward.img}
-                  alt="PayPal International"
-                  className="w-full h-full rounded-xl"
-                />
+              <div className="w-full max-w-[1080px] mx-auto">
+                <div className="inline-flex items-center gap-[24px]">
+                  <div className="w-full h-auto max-w-[232px] rounded-xl">
+                    <Image
+                      src={reward.img}
+                      alt="PayPal International"
+                      width={400}
+                      height={300}
+                      className="rounded-xl"
+                    />
+                  </div>
+                  <div className="">
+                    <h1 className="text-[32px] text-white font-semibold">
+                      {reward.name}
+                    </h1>
+                    <h4 className="text-[16px] text-white">{reward.name}</h4>
+                  </div>
+                </div>
               </div>
-              <div className="">
-                <h1 className="text-[32px] text-white font-semibold">
-                  {reward.name}
-                </h1>
-                <h4 className="text-[16px] text-white">{reward.name}</h4>
-              </div>
-            </div>
-            </div>
             </div>
 
             <div className="w-full max-w-[1080px] mx-auto py-[2rem]">
@@ -174,7 +173,9 @@ export default function RewardDetails() {
                     href="/rewards"
                     className="inline-flex items-center text-black font-medium transition"
                   >
-                    <span className="mr-2 text-[18px] md:text-[24px]">Return to Rewards</span>
+                    <span className="mr-2 text-[18px] md:text-[24px]">
+                      Return to Rewards
+                    </span>
                     <svg
                       stroke="currentColor"
                       fill="none"

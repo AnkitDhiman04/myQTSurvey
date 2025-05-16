@@ -1,5 +1,5 @@
 // components/Footer.jsx
-
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Card({ logoImg, tittle, subTittle,cardUrl }) {
@@ -11,7 +11,7 @@ export default function Card({ logoImg, tittle, subTittle,cardUrl }) {
     >
       
         <div className={`container-fluid mx-auto flex flex-col items-center`}>
-          <img src={logoImg} name={logoImg} />
+          <Image src={logoImg} alt="faq-altName" name={logoImg} />
 
           <h5 className="text-2xl font-bold pt-5 pb-2">{tittle}</h5>
           <p className="text-center text-sm">{subTittle}</p>

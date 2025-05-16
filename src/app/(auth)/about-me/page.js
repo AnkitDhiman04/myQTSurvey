@@ -5,7 +5,9 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import { addAboutMeAnswers, signUp } from "@/lib/reducers/auth/auth";
-import Cookies from "js-cookie"; // Add this import at the top
+import Cookies from "js-cookie"; 
+import { getUser } from "@/lib/reducers/users/userReducer";
+import Image from 'next/image';
 
 
 const quesData = [
@@ -305,7 +307,7 @@ const AboutMe = () => {
 
   const [open, setOpen] = useState(false);
 
-  const { user } = useSelector((state) => state.auth);
+  // const { user } = useSelector((state) => state.auth);
 
   // State to manage which question set is currently shown
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -325,18 +327,10 @@ const AboutMe = () => {
     ...textAnswers,
   };
 
-  useEffect(() => {
-    const token = Cookies.set("token");
-        if (token&&user) {
-          router.push("/offers/complete_serveys");
-          return;
-        }
-  }, [router,user]);
-
   // Initialize dropdown state for current question set
   useEffect(() => {
     setDropdownOpen(Array(current.questions.length).fill(false));
-  }, [currentIndex]);
+  }, [currentIndex,current.questions.length]);
 
   // Toggle individual dropdown visibility
   const toggleDropdown = (idx) => {
@@ -386,9 +380,7 @@ const AboutMe = () => {
     if (currentIndex > 0) setCurrentIndex((prev) => prev - 1);
   };
 
-  // const goNext = () => {
-  //   if (currentIndex < quesData.length - 1) setCurrentIndex((prev) => prev + 1);
-  // };
+ 
 
   // Go to the next question group
   const goNext = () => {
@@ -424,8 +416,8 @@ const AboutMe = () => {
 
     try {
       setSubmitting(true); // Start submission process
-      await dispatch(addAboutMeAnswers(payload)); // Dispatch signup action to backend
       await dispatch(signUp())
+      router.push("/offers/complete_serveys");
       
     } catch (err) {
       console.error("Submission error:", err);
@@ -435,6 +427,18 @@ const AboutMe = () => {
     }
   };
 
+  // useEffect(() => {
+  //   const token = Cookies.get("token");
+  
+  //   if (token) {
+  //     dispatch(getUser());
+  //   }
+  
+  //   if (token && user) {
+  //     router.push("/offers/complete_serveys");
+  //   }
+  // }, [dispatch, user, router]);
+
   return (
     <>
       <div className="w-full max-w-[67rem] mx-auto pt-25 pb-10 flex flex-col gap-8">
@@ -442,10 +446,12 @@ const AboutMe = () => {
         <div className="flex flex-col gap-8">
           <div className="border border-gray-200 rounded-3xl p-6 flex flex-col gap-5 bg-gray-50">
             <div className="flex justify-between items-center">
-              <img
+              <Image
                 src={current.titleImg}
                 alt="Card cap"
-                className="category-image border border-gray-300 rounded-2xl w-[56px] h-[56px]"
+                width={56}
+                height={56}
+                className="category-image border border-gray-300 rounded-2xl "
               />
 
               <div className="text-sm text-gray-400 font-semibold">
@@ -509,7 +515,7 @@ const AboutMe = () => {
                   $0.75/750
                 </div>
 
-                <img src="/images/QT.svg" />
+                <Image src="/images/QT.svg" alt="QT-image" width={32} height={32} />
               </div>
             </div>
           </div>

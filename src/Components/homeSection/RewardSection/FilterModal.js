@@ -53,7 +53,8 @@ export default function FilterModal({ show, onClose, onApply }) {
       >
         {/* Close Button */}
         <button onClick={onClose} className="absolute right-4 top-4">
-          <X size={24} />
+          {/* <X size={24} /> */}
+          X
         </button>
 
         {/* Filters Header */}

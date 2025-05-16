@@ -3,6 +3,8 @@
 import { useState } from "react";
 import SupportHeader from "../../Components/commonComponents/supportHeader";
 import Link from "next/link";
+import Image from 'next/image';
+
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -44,9 +46,11 @@ export default function Contact() {
           QTSurveys
         </Link>
         <span>
-          <img
+          <Image
             src="/images/rightArrow.svg"
-            className="w-[15] h-[15]"
+            alt="Right arrow"
+  width={15}
+  height={15}
             style={{ color: "rgb(188, 195, 200)" }}
           />
         </span>
