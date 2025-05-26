@@ -22,32 +22,6 @@ export const signUp = createAsyncThunk(
   }
 );
 
-export const welcome = createAsyncThunk(
-  "auth/welcomeUpdate",
-  async ({ firstName, lastName }, { rejectWithValue }) => {
-    try {
-      const response = await AxiosInstance.post(
-        "/u1/auth/welcome",
-        { firstName, lastName }
-      );
-
-      console.log("response from welcome", response);
-      
-      
-      const { success, message, data } = response.data;
-      
-      if (success) {
-        toast.success(message);
-        return data.user; 
-      }
-    } catch (error) {
-      toast.error(error.response?.data?.message || error.message);
-      return rejectWithValue(error.response?.data?.message || error.message);
-    }
-  }
-);
-
-
 export const login = createAsyncThunk(
   "auth/login",
   async ({email,password}, { rejectWithValue }) => {

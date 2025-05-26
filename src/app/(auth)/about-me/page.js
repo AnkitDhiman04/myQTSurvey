@@ -4,11 +4,8 @@ import React from "react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
-import { addAboutMeAnswers, signUp } from "@/lib/reducers/auth/auth";
-import Cookies from "js-cookie"; 
-import { getUser } from "@/lib/reducers/users/userReducer";
-import Image from 'next/image';
-
+import { getUser, updateAnswers } from "@/lib/reducers/users/userReducer";
+import Image from "next/image";
 
 const quesData = [
   {
@@ -307,7 +304,7 @@ const AboutMe = () => {
 
   const [open, setOpen] = useState(false);
 
-  // const { user } = useSelector((state) => state.auth);
+  const { user } = useSelector((state) => state.user);
 
   // State to manage which question set is currently shown
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -320,6 +317,13 @@ const AboutMe = () => {
   // Track user's progress score
   const [totalScore, setTotalScore] = useState(0);
 
+  var userAnswers;
+  var length = 0;
+  if (user && user.data) {
+    userAnswers = user?.data?.answers?.[0] || {};
+    length = Object.keys(userAnswers).length;
+  }
+
   const [submitting, setSubmitting] = useState(false); // Track the submission state (loading or not)
 
   const combinedAnswers = {
@@ -330,7 +334,12 @@ const AboutMe = () => {
   // Initialize dropdown state for current question set
   useEffect(() => {
     setDropdownOpen(Array(current.questions.length).fill(false));
-  }, [currentIndex,current.questions.length]);
+    if (!user) {
+      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
+    } else {
+      setTotalScore(length * 14.3);
+    }
+  }, [currentIndex, length, user, current.questions.length]);
 
   // Toggle individual dropdown visibility
   const toggleDropdown = (idx) => {
@@ -341,9 +350,11 @@ const AboutMe = () => {
   const handleSelect = (index, value, name) => {
     const isAlreadyAnswered = selectedAnswers.hasOwnProperty(name); // Check if the answer is already filled
     setSelectedAnswers((prev) => ({ ...prev, [name]: value })); // Update the selected answer
+
     if (!isAlreadyAnswered) {
       setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100)); // Increment progress score
     }
+
     toggleDropdown(index); // Close the dropdown
   };
 
@@ -380,8 +391,6 @@ const AboutMe = () => {
     if (currentIndex > 0) setCurrentIndex((prev) => prev - 1);
   };
 
- 
-
   // Go to the next question group
   const goNext = () => {
     if (isAllComplete && currentIndex < quesData.length - 1) {
@@ -393,32 +402,16 @@ const AboutMe = () => {
 
   // Handle final submit
   const handleSubmit = async () => {
-   
-    // Check if all questions in all groups are answered
-    const unanswered = quesData.some((group) =>
-      group.questions.some(
-        (q) => !selectedAnswers[q.name] && !textAnswers[q.name]
-      )
-    );
-
-    if (unanswered) {
-      alert("Please complete all questions before submitting.");
-      return;
-    }
-
     const payload = {
       ...user,
       aboutMeAnswers: combinedAnswers, // Combine user data with answers
     };
 
-    console.log(payload);
-    
-
     try {
       setSubmitting(true); // Start submission process
-      await dispatch(signUp())
+      await dispatch(updateAnswers(payload)).unwrap();
+      await dispatch(getUser());
       router.push("/offers/complete_serveys");
-      
     } catch (err) {
       console.error("Submission error:", err);
       alert("Something went wrong while submitting. Please try again.");
@@ -427,17 +420,30 @@ const AboutMe = () => {
     }
   };
 
-  // useEffect(() => {
-  //   const token = Cookies.get("token");
-  
-  //   if (token) {
-  //     dispatch(getUser());
-  //   }
-  
-  //   if (token && user) {
-  //     router.push("/offers/complete_serveys");
-  //   }
-  // }, [dispatch, user, router]);
+  useEffect(() => {
+    const filledDropdowns = {};
+    const filledTexts = {};
+
+    const backendAnswers = user?.data?.answers?.[0];
+
+    if (backendAnswers) {
+      current.questions.forEach((question) => {
+        const key = question.name;
+        const value = backendAnswers[key];
+
+        if (value) {
+          if (question.input === "dropdown") {
+            filledDropdowns[key] = value;
+          } else if (question.input === "textarea") {
+            filledTexts[key] = value;
+          }
+        }
+      });
+
+      setSelectedAnswers((prev) => ({ ...prev, ...filledDropdowns }));
+      setTextAnswers((prev) => ({ ...prev, ...filledTexts }));
+    }
+  }, [user, current.questions]);
 
   return (
     <>
@@ -492,11 +498,9 @@ const AboutMe = () => {
             <div className="flex gap-8 items-center">
               <div className="h-[8px] bg-gray-200 rounded-2xl w-full progress-bar">
                 <div
-                  className={`h-[8px] relative rounded-2xl transition-[width] duration-[600ms] ease-in-out`}
+                  className={`h-[8px] relative rounded-2xl transition-[width] duration-[600ms] border border-gray-300 ease-in-out bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]`}
                   style={{
                     width: `${Math.min(Math.floor(totalScore), 300)}%`,
-                    background:
-                      "linear-gradient(90deg, rgb(187, 41, 151) 0%, rgb(255, 56, 92) 50%, rgb(243, 145, 34) 100%)",
                   }}
                 >
                   <div
@@ -515,7 +519,12 @@ const AboutMe = () => {
                   $0.75/750
                 </div>
 
-                <Image src="/images/QT.svg" alt="QT-image" width={32} height={32} />
+                <Image
+                  src="/images/QT.svg"
+                  alt="QT-image"
+                  width={32}
+                  height={32}
+                />
               </div>
             </div>
           </div>
@@ -609,7 +618,20 @@ const AboutMe = () => {
         </div>
 
         {/* Pagination Controls */}
-        <div className="bottom-pagination flex justify-end ">
+        <div className="bottom-pagination flex justify-between ">
+          <div>
+            {/* Submit Button */}
+
+            <button
+              onClick={handleSubmit}
+              disabled={submitting}
+              className={`rounded-full cursor-pointer px-6 py-3 text-white font-bold ${
+                submitting ? "bg-gray-400" : "bg-[#5C3BCF] hover:bg-[#293072]"
+              }`}
+            >
+              {submitting ? "Submitting..." : "Submit"}
+            </button>
+          </div>
           <div className="flex gap-3">
             {currentIndex > 0 && (
               <button
@@ -655,19 +677,6 @@ const AboutMe = () => {
                     fill="currentColor"
                   ></path>
                 </svg>
-              </button>
-            )}
-
-            {/* Submit Button */}
-            {currentIndex === quesData.length - 1 && (
-              <button
-                onClick={handleSubmit}
-                disabled={submitting}
-                className={`rounded-full px-6 py-3 text-white font-bold ${
-                  submitting ? "bg-gray-400" : "bg-[#5C3BCF] hover:bg-[#293072]"
-                }`}
-              >
-                {submitting ? "Submitting..." : "Complete Signup"}
               </button>
             )}
           </div>

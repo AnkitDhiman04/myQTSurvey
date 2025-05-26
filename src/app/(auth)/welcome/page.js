@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import cookies from "js-cookie";
 import Image from "next/image";
+import { getUser, updateName } from "@/lib/reducers/users/userReducer";
 
 // import { getUser } from "@/lib/reducers/users/userReducer";
 
@@ -16,12 +17,15 @@ export default function WelcomePage() {
   const dispatch = useDispatch();
   const router = useRouter();
 
-  // const { user, isAuthenticated } = useSelector((state) => state.auth);
-  // useEffect(() => {
-  //   if (user) {
-  //     router.push("/signup");
-  //   }
-  // }, [user]);
+  const { user } = useSelector((state) => state.user);
+  
+   useEffect(() => {
+    if (user && user.data) {
+      setFirstName(user.data.firstName || ''); 
+      setLastName(user.data.lastName || '');
+    }
+  }, [user]); 
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,12 +36,12 @@ export default function WelcomePage() {
     }
 
     try {
-      dispatch(welcome({ firstName, lastName })).then((res) => {
+      dispatch(updateName({ firstName, lastName })).then((res) => {
         if (res.payload?.success) {
           // Cookies.set("token", res.payload?.token, { expires: 1 });
           localStorage.setItem("user", JSON.stringify(res.payload?.data));
           dispatch(getUser());
-          router.push("/offers/complete_serveys");
+          router.push("/about-me");
         }
       });
     } catch (err) {
@@ -45,17 +49,7 @@ export default function WelcomePage() {
     }
   };
 
-  // useEffect(() => {
-  //   if (isAuthenticated) {
-  //     if (cookies.get("token") !== "") {
-  //       router.push("/offers/complete_serveys");
-  //     } else {
-  //       router.push("/signup");
-  //       alert("please signup agin");
-  //     }
-  //   }
-  //   // dispatch(getUser())
-  // }, [isAuthenticated, router, dispatch]);
+
 
   return (
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">

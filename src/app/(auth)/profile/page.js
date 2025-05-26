@@ -3,13 +3,15 @@
 import Image from "next/image";
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import Link from "next/link";
+import { getUser, updateProfile } from "@/lib/reducers/users/userReducer";
 
 const Profile = () => {
   const router = useRouter();
-  const { user, loading } = useSelector((state) => state.user);
+  const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.user);
 
   const [activeTab, setActiveTab] = useState("Profile");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
@@ -28,6 +30,7 @@ const Profile = () => {
     email: "",
     age: "",
     gender: "",
+    phone: "",
     address: {
       address: "",
       city: "",
@@ -36,7 +39,13 @@ const Profile = () => {
     birthDate: "",
   });
 
-  const [year, month, day] = formData.birthDate?.split("-") || ["", "", ""];
+  // const [year, month, day] = formData.birthDate?.split("-") || ["", "", ""];
+
+  // Extract date parts safely from formData.birthDate
+  const [year, month, day] =
+    typeof formData.birthDate === "string" && formData.birthDate.includes("-")
+      ? formData.birthDate.split("-")
+      : ["", "", ""];
 
   useEffect(() => {
     if (user?.data) {
@@ -47,6 +56,7 @@ const Profile = () => {
         email: u.email || "",
         age: u.age || "",
         gender: u.gender || "",
+        phone: u.phone || "",
         birthDate: u.birthDate || "",
         address: {
           address: u.address?.address || "",
@@ -57,7 +67,7 @@ const Profile = () => {
     } else {
       router.push("/");
     }
-  }, [router,user]);
+  }, [router, user]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -119,6 +129,12 @@ const Profile = () => {
     }, 3000);
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await dispatch(updateProfile({...formData}));
+    await dispatch(getUser());
+  };
+
   return (
     <>
       <div className="w-full max-w-[640px] mx-auto pt-25 pb-10">
@@ -158,7 +174,7 @@ const Profile = () => {
         {activeTab === "Profile" && (
           <div className="mx-auto bg-white space-y-6">
             <div className="mx-auto bg-white space-y-6">
-              <form className="">
+              <form onSubmit={handleSubmit} className="">
                 {/* Personal Info */}
                 <div>
                   <h2 className="text-xl font-semibold mb-4">
@@ -227,98 +243,62 @@ const Profile = () => {
                         {/* Month */}
                         <select
                           className="p-2 border rounded-lg border-gray-300"
-                          value={
-                            formData.birthDate
-                              ? formData.birthDate.split("-")[1]
-                              : ""
-                          }
+                          value={month}
                           onChange={(e) => {
-                            const [y, , d] = formData.birthDate?.split("-") || [
-                              "",
-                              "",
-                              "",
-                            ];
+                            const m = e.target.value.padStart(2, "0");
                             setFormData((prev) => ({
                               ...prev,
-                              birthDate: `${y || ""}-${e.target.value}-${
-                                d || ""
-                              }`,
+                              birthDate: `${year}-${m}-${day}`,
                             }));
                           }}
                         >
                           <option value="" disabled>
                             Month
                           </option>
-                          {[
-                            "1",
-                            "2",
-                            "3",
-                            "4",
-                            "5",
-                            "6",
-                            "7",
-                            "8",
-                            "9",
-                            "10",
-                            "11",
-                            "12",
-                          ].map((month) => (
-                            <option key={month} value={month}>
-                              {month}
-                            </option>
-                          ))}
+                          {[...Array(12)].map((_, i) => {
+                            const m = String(i + 1).padStart(2, "0");
+                            return (
+                              <option key={m} value={m}>
+                                {m}
+                              </option>
+                            );
+                          })}
                         </select>
 
                         {/* Day */}
                         <select
                           className="p-2 border rounded-lg border-gray-300"
-                          value={
-                            formData.birthDate
-                              ? formData.birthDate.split("-")[2]
-                              : ""
-                          }
+                          value={day}
                           onChange={(e) => {
-                            const [y, m] = formData.birthDate?.split("-") || [
-                              "",
-                              "",
-                            ];
+                            const d = e.target.value.padStart(2, "0");
                             setFormData((prev) => ({
                               ...prev,
-                              birthDate: `${y || ""}-${m || ""}-${
-                                e.target.value
-                              }`,
+                              birthDate: `${year}-${month}-${d}`,
                             }));
                           }}
                         >
                           <option value="" disabled>
                             Day
                           </option>
-                          {[...Array(31)].map((_, i) => (
-                            <option key={i + 1} value={i + 1}>
-                              {i + 1}
-                            </option>
-                          ))}
+                          {[...Array(31)].map((_, i) => {
+                            const d = String(i + 1).padStart(2, "0");
+                            return (
+                              <option key={d} value={d}>
+                                {d}
+                              </option>
+                            );
+                          })}
                         </select>
 
                         {/* Year */}
                         <select
                           className="p-2 border rounded-lg border-gray-300"
-                          value={
-                            formData.birthDate
-                              ? formData.birthDate.split("-")[0]
-                              : ""
-                          }
+                          value={year}
                           onChange={(e) => {
-                            const [, m, d] = formData.birthDate?.split("-") || [
-                              "",
-                              "",
-                              "",
-                            ];
+                            const y = e.target.value;
                             setFormData((prev) => ({
                               ...prev,
-                              birthDate: `${e.target.value}-${m || ""}-${
-                                d || ""
-                              }`,
+                              birthDate: `${y}-${month}-${day}`,
                             }));
                           }}
                         >
@@ -326,10 +306,10 @@ const Profile = () => {
                             Year
                           </option>
                           {[...Array(100)].map((_, i) => {
-                            const year = new Date().getFullYear() - i;
+                            const y = String(new Date().getFullYear() - i);
                             return (
-                              <option key={year} value={year}>
-                                {year}
+                              <option key={y} value={y}>
+                                {y}
                               </option>
                             );
                           })}

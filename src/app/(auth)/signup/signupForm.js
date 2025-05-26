@@ -27,7 +27,7 @@ export default function SignupForm({ tittle }) {
 
   useEffect(() => {
     if (user) {
-      router.push("/offers/complete_serveys");
+      router.push("/welcome");
     }
   }, [router,user]); 
 
@@ -40,7 +40,7 @@ export default function SignupForm({ tittle }) {
             Cookies.set("token", res.payload?.token, { expires: 1 });
             localStorage.setItem("user", JSON.stringify(res.payload?.data));
             dispatch(getUser());
-            router.push("/offers/complete_serveys");
+            router.push("/welcome");
           }
         });;
    

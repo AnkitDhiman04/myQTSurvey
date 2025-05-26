@@ -76,7 +76,7 @@ const HeaderSidebar = () => {
         }`}
         aria-label="Sidebar"
       >
-        <div className="min-h-screen h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+        <div className="min-h-screen h-full px-3 py-4 overflow-y-auto bg-gray-50 ">
           <div className="">
             <Link
               href="/profile"
