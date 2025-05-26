@@ -53,7 +53,7 @@ export default function Leaderboard() {
             <p className="text-sm">
               QTSurvey offers hundreds of rewards—including Visa, PayPal, ACH,
               and Venmo—so you can choose the option that’s right for you. Once
-              you reach 3,000 points (equivalent to $3), you can redeem
+              you reach 3,000 points (equivalent to $3.66), you can redeem
               instantly and start enjoying your earnings right away!
             </p>
           </div>

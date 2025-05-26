@@ -10,7 +10,7 @@ export default function TermsOfService() {
       </Head>
       <main className="w-full max-w-[70rem] mx-auto px-4 pb-5 pt-30">
         <h1 className="text-4xl font-bold mb-4 ">Terms</h1>
-        <p className="text-md mb-2 font-bold">June 27, 2018</p>
+        <p className="text-md mb-2 font-bold">May 05 2025</p>
 
         <section className="mb-8">
           <h2 className="text-md font-semibold mb-2">Acknowledgment & Acceptance</h2>

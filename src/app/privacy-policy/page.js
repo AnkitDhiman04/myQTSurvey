@@ -10,7 +10,7 @@ const PrivacyPolicy = () => {
       </Head>
       <div className="w-full max-w-[70rem] mx-auto px-4 pb-5 pt-30">
         <h1 className="text-3xl text-center font-bold mb-10">Privacy Policy</h1>
-        <p className="text-sm mb-4 font-bold">Effective Date: October 1, 2024</p>
+        <p className="text-sm mb-4 font-bold">Effective Date: May 05 2025</p>
         <p className="text-sm mb-4 font-bold">
           QTSurvey is committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and disclose personal information when you use our website at QTSurvey.com (&quot;Site&quot;), related services (&quot;Services&quot;), and applications (&quot;Applications&quot;).
         </p>

@@ -460,7 +460,7 @@ export default function RewardPage() {
             <li className="pt-4">
               <span className="font-bold">Profile Mismatch</span> <br />
               <p className="pt-1">
-                You only need 3,000 points to cash out, which translates to $3.
+                You only need 3,000 points to cash out, which translates to $3.66.
                 Hitting this goal is quick and straightforward, so you can enjoy
                 your rewards sooner.
               </p>

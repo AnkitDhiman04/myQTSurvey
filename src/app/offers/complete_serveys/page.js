@@ -8,26 +8,27 @@ import Image from 'next/image';
 
 
 const PriceCardData = [
-  { Time: 17, Price: 2.06, Points: "2055", Ratings: 15 },
-  { Time: 20, Price: 2.95, Points: "2947", Ratings: 25 },
-  { Time: 10, Price: 1.54, Points: "1536", Ratings: 13 },
-  { Time: 16, Price: 1.45, Points: "1449", Ratings: 29 },
-  { Time: 19, Price: 1.44, Points: "1438", Ratings: 11 },
-  { Time: 15, Price: 2.6, Points: "2600", Ratings: 0 },
-  { Time: 19, Price: 2.36, Points: "2364", Ratings: 22 },
-  { Time: 13, Price: 2.26, Points: "2260", Ratings: 26 },
-  { Time: 18, Price: 2.94, Points: "2942", Ratings: 24 },
-  { Time: 15, Price: 1.58, Points: "1578", Ratings: 27 },
-  { Time: 20, Price: 2.93, Points: "2930", Ratings: 0 },
-  { Time: 13, Price: 1.28, Points: "1284", Ratings: 30 },
-  { Time: 17, Price: 2.23, Points: "2232", Ratings: 26 },
-  { Time: 20, Price: 1.67, Points: "1666", Ratings: 14 },
-  { Time: 16, Price: 2.89, Points: "2888", Ratings: 14 },
-  { Time: 20, Price: 2.91, Points: "2910", Ratings: 0 },
-  { Time: 11, Price: 1.14, Points: "1135", Ratings: 24 },
-  { Time: 19, Price: 2.25, Points: "2248", Ratings: 28 },
-  { Time: 20, Price: 0.91, Points: "911", Ratings: 23 },
+  { Time: 17, Points: "2055", Price: 205.5, Ratings: 15 },
+  { Time: 20, Points: "2947", Price: 294.7, Ratings: 25 },
+  { Time: 10, Points: "1536", Price: 153.6, Ratings: 13 },
+  { Time: 16, Points: "1449", Price: 144.9, Ratings: 29 },
+  { Time: 19, Points: "1438", Price: 143.8, Ratings: 11 },
+  { Time: 15, Points: "2600", Price: 260.0, Ratings: 0 },
+  { Time: 19, Points: "2364", Price: 236.4, Ratings: 22 },
+  { Time: 13, Points: "2260", Price: 226.0, Ratings: 26 },
+  { Time: 18, Points: "2942", Price: 294.2, Ratings: 24 },
+  { Time: 15, Points: "1578", Price: 157.8, Ratings: 27 },
+  { Time: 20, Points: "2930", Price: 293.0, Ratings: 0 },
+  { Time: 13, Points: "1284", Price: 128.4, Ratings: 30 },
+  { Time: 17, Points: "2232", Price: 223.2, Ratings: 26 },
+  { Time: 20, Points: "1666", Price: 166.6, Ratings: 14 },
+  { Time: 16, Points: "2888", Price: 288.8, Ratings: 14 },
+  { Time: 20, Points: "2910", Price: 291.0, Ratings: 0 },
+  { Time: 11, Points: "1135", Price: 113.5, Ratings: 24 },
+  { Time: 19, Points: "2248", Price: 224.8, Ratings: 28 },
+  { Time: 20, Points: "911", Price: 91.1, Ratings: 23 },
 ];
+
 
 export default function Servey() {
   const [selected, setSelected] = useState("Featured");
@@ -177,11 +178,11 @@ export default function Servey() {
           <div className="flex gap-10 flex-wrap justify-center md:justify-start">
           {[
               "/images/cpx-research.webp",
-              "/images/theorm.webp",
+              // "/images/theorm.webp",
               "/images/bitlab.webp",
-              "/images/prive_servey.webp",
-              "/images/yourserveys.webp",
-              "/images/inbrain.webp",
+              // "/images/prive_servey.webp",
+              // "/images/yourserveys.webp",
+              // "/images/inbrain.webp",
             ].map((logo, idx) => (
               <ServeyImgCard key={idx} logoImg={logo} tittle="Earn" />
             ))}

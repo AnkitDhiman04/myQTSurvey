@@ -29,8 +29,8 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-semibold mb-3">Connect</h3>
           <div className="flex items-center gap-4 text-xl">
-            <Link href="#"><FaXTwitter /></Link>
-            <Link href="#"><FaFacebookF /></Link>
+            <Link href="mailTo:rajesh@quintustech.co.in">Email:rajesh@quintustech.co.in</Link>
+            {/* <Link href="#"></Link> */}
           </div>
         </div>
 
@@ -47,7 +47,7 @@ export default function Footer() {
 
       <div className=" mx-auto mt-8 pt-5 text-center border-t border-gray-600 text-xs text-gray-300 space-y-2 md:space-y-0">
         
-        <div>Copyright © 2025 Reward Holdings Ltd.</div>
+        <div>Copyright © 2025 QT Surveys.</div>
       </div>
       
     </footer>
