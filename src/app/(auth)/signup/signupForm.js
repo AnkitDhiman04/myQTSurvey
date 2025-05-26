@@ -87,7 +87,7 @@ export default function SignupForm({ tittle }) {
           </span>
         </button>
 
-        <button
+        {/* <button
         checked={agree}
           onClick={handleFacebookLogin} // Trigger Facebook login
           className="flex items-center w-full cursor-pointer border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
@@ -101,7 +101,7 @@ export default function SignupForm({ tittle }) {
           <span className="mx-auto text-sm font-medium">
             Sign up with Facebook
           </span>
-        </button>
+        </button> */}
       </div>
 
       <div className="flex items-center mb-4">
@@ -149,11 +149,11 @@ export default function SignupForm({ tittle }) {
           />
           <span className="text-[#5c5d5d] text-xs font-medium">
             By signing up, you are agreeing to our
-            <Link href="/privacy" className="underline underline-offset-2">
+            <Link href="/privacy-policy" className="underline underline-offset-2">
               Privacy Policy
             </Link>{" "}
             and{" "}
-            <Link href="/terms" className="underline underline-offset-2">
+            <Link href="/terms-and-condition" className="underline underline-offset-2">
               Terms of Services
             </Link>
             .

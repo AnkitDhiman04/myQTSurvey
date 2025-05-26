@@ -68,7 +68,7 @@ export default function LoginCard() {
           </span>
         </button>
 
-        <button className="flex items-center w-full cursor-pointer border rounded-md px-4 py-2 border-[#29307270] hover:bg-gray-50">
+        {/* <button className="flex items-center w-full cursor-pointer border rounded-md px-4 py-2 border-[#29307270] hover:bg-gray-50">
           <Image
             src="/images/facebook.png"
             alt="Facebook"
@@ -78,7 +78,7 @@ export default function LoginCard() {
           <span className="mx-auto text-sm font-medium">
             Sign up with Facebook
           </span>
-        </button>
+        </button> */}
       </div>
 
       <div className="flex items-center mb-4">
