@@ -171,7 +171,7 @@ export default function Home() {
           </div>
 
           <div className={`mt-5 md:mt-0 ${main.right}`}>
-            <div className={main.right_inner_section}>
+            <div className={`w-auto md-w-[360px] ${main.right_inner_section}`}>
               <SignupForm tittle={"Join for Free"} />
             </div>
           </div>

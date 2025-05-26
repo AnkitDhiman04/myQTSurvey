@@ -58,23 +58,16 @@ export default function WelcomePage() {
   // }, [isAuthenticated, router, dispatch]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-tr from-pink-600 via-red-500 to-yellow-500">
+    <div className="min-h-screen flex items-center justify-center overflow-hidden bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">
       <div className="text-center">
-        <h1 className="text-white text-3xl md:text-4xl font-bold mb-8">
+        <h1 className="text-black text-3xl md:text-4xl font-bold mb-8">
           Welcome to QTSurvey!
         </h1>
         <form
           onSubmit={handleSubmit}
           className="bg-white relative rounded-3xl p-8 shadow-lg max-w-full"
         >
-          <div className="relative overflow-hidden h-[200px] md:h-[500px] left-[200px] md:left-[-600px] top-[10px] md:top-[-150px] z-[1] opacity-80">
-            <Image
-              src="/images/bg-tilt-light.webp"
-              alt="Background"
-              fill
-              style={{ objectFit: "cover" }}
-            />
-          </div>
+          
           <h2 className="text-lg font-semibold mb-4 text-left">
             What’s your first name?
           </h2>
