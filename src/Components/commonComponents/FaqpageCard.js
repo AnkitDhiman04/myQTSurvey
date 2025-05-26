@@ -11,7 +11,7 @@ export default function Card({ logoImg, tittle, subTittle,cardUrl }) {
     >
       
         <div className={`container-fluid mx-auto flex flex-col items-center`}>
-          <Image src={logoImg} alt="faq-altName" name={logoImg} />
+          <Image src={logoImg} alt="faq-altName" name={logoImg} width={80} height={80} />
 
           <h5 className="text-2xl font-bold pt-5 pb-2">{tittle}</h5>
           <p className="text-center text-sm">{subTittle}</p>

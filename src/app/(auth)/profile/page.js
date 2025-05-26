@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import Link from "next/link";
-import { getUser, updateProfile } from "@/lib/reducers/users/userReducer";
+import { updateProfile } from "@/lib/reducers/users/userReducer";
 
 const Profile = () => {
   const router = useRouter();
@@ -129,10 +129,16 @@ const Profile = () => {
     }, 3000);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    await dispatch(updateProfile({...formData}));
-    await dispatch(getUser());
+  const handleSubmit = () => {
+    const payload = {
+      ...formData,
+      address: {
+        ...formData.address,
+        state: formData.address.state || "",
+      },
+    };
+
+    dispatch(updateProfile(payload));
   };
 
   return (
@@ -199,6 +205,7 @@ const Profile = () => {
                       </label>
                       <input
                         type="text"
+                        name="firstName"
                         className="w-full p-2 border rounded-lg border-gray-300"
                         value={formData.firstName}
                         onChange={handleChange}
@@ -210,6 +217,7 @@ const Profile = () => {
                       </label>
                       <input
                         type="text"
+                        name="lastName"
                         className="w-full p-2 border rounded-lg border-gray-300"
                         value={formData.lastName}
                         onChange={handleChange}
@@ -363,7 +371,7 @@ const Profile = () => {
                         }
                       />
                     </div>
-                    {/* <div className="mt-2">
+                    <div className="mt-2">
                       <label className="block mb-2 text-xs font-bold text-gray-500">
                         Address Line 2
                       </label>
@@ -382,7 +390,7 @@ const Profile = () => {
                           })
                         }
                       />
-                    </div> */}
+                    </div>
 
                     <div className="grid grid-cols-1 gap-4">
                       <div className="mt-2">
