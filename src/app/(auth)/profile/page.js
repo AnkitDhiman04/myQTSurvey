@@ -14,6 +14,8 @@ const Profile = () => {
   const { user } = useSelector((state) => state.user);
 
   const [activeTab, setActiveTab] = useState("Profile");
+  const [birthDate, setBirthDate] = useState(null);
+
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [preferences, setPreferences] = useState({
     promotional: false,
@@ -32,24 +34,25 @@ const Profile = () => {
     gender: "",
     phone: "",
     address: {
-      address: "",
+      addressLine1: "",
+      addressLine2: "",
       city: "",
       country: "",
+      state: "",
+      zip: "",
     },
     birthDate: "",
   });
 
   // const [year, month, day] = formData.birthDate?.split("-") || ["", "", ""];
-
-  // Extract date parts safely from formData.birthDate
-  const [year, month, day] =
-    typeof formData.birthDate === "string" && formData.birthDate.includes("-")
-      ? formData.birthDate.split("-")
-      : ["", "", ""];
+  const [day, setDay] = useState("day");
+  const [month, setMonth] = useState("month");
+  const [year, setYear] = useState("year");
 
   useEffect(() => {
     if (user?.data) {
       const u = user.data;
+
       setFormData({
         firstName: u.firstName || "",
         lastName: u.lastName || "",
@@ -57,24 +60,68 @@ const Profile = () => {
         age: u.age || "",
         gender: u.gender || "",
         phone: u.phone || "",
-        birthDate: u.birthDate || "",
+        birthDate: typeof u.birthDate === "string" ? u.birthDate : "",
         address: {
-          address: u.address?.address || "",
+          addressLine1: u.address?.addressLine1 || "",
+          addressLine2: u.address?.addressLine2 || "",
           city: u.address?.city || "",
           country: u.address?.country || "",
+          state: u.address?.state || "",
+          zip: u.address?.zip || "",
         },
       });
-    } else {
-      router.push("/");
-    }
+
+      // Safely parse birthDate
+      //
+
+      // Parse birthDate string "YYYY-MM-DD"
+      if (u.birthDate && typeof u.birthDate === "string") {
+        const [y, m, d] = u.birthDate.split("-");
+        setYear(y);
+        setMonth(m);
+        setDay(d);
+      } else {
+        setYear("");
+        setMonth("");
+        setDay("");
+      }
+    } 
   }, [router, user]);
+
+//   useEffect(() => {
+//   if (birthDate) {
+//     const date = new Date(birthDate);
+//     setDay(String(date.getDate()).padStart(2, "0"));
+//     setMonth(String(date.getMonth() + 1).padStart(2, "0")); // Months are 0-based
+//     setYear(String(date.getFullYear()));
+//   }
+// }, [birthDate]);
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+
+    // Handle nested address fields separately
+    if (
+      name === "addressLine1" ||
+      name === "addressLine2" ||
+      name === "city" ||
+      name === "state" ||
+      name === "country"
+    ) {
+      setFormData((prev) => ({
+        ...prev,
+        address: {
+          ...prev.address,
+          [name]: value,
+        },
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
   };
 
   const number = "39375231";
@@ -129,17 +176,77 @@ const Profile = () => {
     }, 3000);
   };
 
-  const handleSubmit = () => {
-    const payload = {
-      ...formData,
-      address: {
-        ...formData.address,
-        state: formData.address.state || "",
-      },
-    };
-
-    dispatch(updateProfile(payload));
+  // Call this function whenever any part of birth date changes
+  const updateBirthDate = (d, m, y) => {
+    if (d && m && y) {
+      const birthDate = `${y}-${m}-${d}`;
+      setFormData((prev) => ({
+        ...prev,
+        birthDate,
+      }));
+    }
   };
+  // const updateBirthDate = (d, m, y) => {
+  //   if (d && m && y) {
+  //     // Pad month and day to 2 digits
+  //     const day = d.toString().padStart(2, "0");
+  //     const month = m.toString().padStart(2, "0");
+  //     const year = y.toString();
+
+  //     // Basic validation using Date object
+  //     const date = new Date(`${year}-${month}-${day}`);
+  //     if (
+  //       date.getFullYear() === Number(year) &&
+  //       date.getMonth() === Number(month) - 1 &&
+  //       date.getDate() === Number(day)
+  //     ) {
+  //       const birthDate = `${year}-${month}-${day}`;
+  //       setFormData((prev) => ({
+  //         ...prev,
+  //         birthDate,
+  //       }));
+  //       return;
+  //     }
+  //   }
+
+  //   // If invalid or incomplete, clear birthDate
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     birthDate: "",
+  //   }));
+  // };
+
+//   function updateBirthDate(day, month, year) {
+//   if (day && month && year) {
+//     const date = new Date(`${year}-${month}-${day}`);
+//     setBirthDate(date.getTime()); // or .toISOString() if storing string
+//   }
+// }
+
+
+  const handleSubmit = (e) => {
+  e.preventDefault();
+
+  const payload = {
+    ...formData,
+    birthDate: new Date(
+      parseInt(year),
+      parseInt(month, 10) - 1,
+      parseInt(day, 10)
+    ).getTime(),
+  };
+
+  dispatch(updateProfile(payload));
+};
+
+
+  //   const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   const birthDate = `${year}-${month}-${day}`;
+  //     console.log("Submitting form with data:", { ...formData, birthDate }); // 👈 DEBUG LOG
+
+  //   dispatch(updateProfile({ ...formData, birthDate }));
+  // };
 
   return (
     <>
@@ -246,83 +353,72 @@ const Profile = () => {
                     <label className="block mb-2 text-xs font-bold text-gray-500">
                       Birthday
                     </label>
-                    <div className="grid grid-cols-1 gap-2">
-                      <div className="grid grid-cols-3 gap-2">
-                        {/* Month */}
-                        <select
-                          className="p-2 border rounded-lg border-gray-300"
-                          value={month}
-                          onChange={(e) => {
-                            const m = e.target.value.padStart(2, "0");
-                            setFormData((prev) => ({
-                              ...prev,
-                              birthDate: `${year}-${m}-${day}`,
-                            }));
-                          }}
-                        >
-                          <option value="" disabled>
-                            Month
-                          </option>
-                          {[...Array(12)].map((_, i) => {
-                            const m = String(i + 1).padStart(2, "0");
-                            return (
-                              <option key={m} value={m}>
-                                {m}
-                              </option>
-                            );
-                          })}
-                        </select>
+                    <div className="grid grid-cols-3 gap-2">
+                      <select
+                        className="p-2 border rounded-lg border-gray-300"
+                        value={month}
+                        onChange={(e) => {
+                          const m = e.target.value.padStart(2, "0");
+                          setMonth(m);
+                          updateBirthDate(day, m, year);
+                        }}
+                      >
+                        <option value="" disabled>
+                          Month
+                        </option>
+                        {[...Array(12)].map((_, i) => {
+                          const val = String(i + 1).padStart(2, "0");
+                          return (
+                            <option key={val} value={val}>
+                              {val}
+                            </option>
+                          );
+                        })}
+                      </select>
 
-                        {/* Day */}
-                        <select
-                          className="p-2 border rounded-lg border-gray-300"
-                          value={day}
-                          onChange={(e) => {
-                            const d = e.target.value.padStart(2, "0");
-                            setFormData((prev) => ({
-                              ...prev,
-                              birthDate: `${year}-${month}-${d}`,
-                            }));
-                          }}
-                        >
-                          <option value="" disabled>
-                            Day
-                          </option>
-                          {[...Array(31)].map((_, i) => {
-                            const d = String(i + 1).padStart(2, "0");
-                            return (
-                              <option key={d} value={d}>
-                                {d}
-                              </option>
-                            );
-                          })}
-                        </select>
+                      <select
+                        className="p-2 border rounded-lg border-gray-300"
+                        value={day}
+                        onChange={(e) => {
+                          const d = e.target.value.padStart(2, "0");
+                          setDay(d);
+                          updateBirthDate(d, month, year);
+                        }}
+                      >
+                        <option value="" disabled>
+                          Day
+                        </option>
+                        {[...Array(31)].map((_, i) => {
+                          const val = String(i + 1).padStart(2, "0");
+                          return (
+                            <option key={val} value={val}>
+                              {val}
+                            </option>
+                          );
+                        })}
+                      </select>
 
-                        {/* Year */}
-                        <select
-                          className="p-2 border rounded-lg border-gray-300"
-                          value={year}
-                          onChange={(e) => {
-                            const y = e.target.value;
-                            setFormData((prev) => ({
-                              ...prev,
-                              birthDate: `${y}-${month}-${day}`,
-                            }));
-                          }}
-                        >
-                          <option value="" disabled>
-                            Year
+                      <select
+                        className="p-2 border rounded-lg border-gray-300"
+                        value={year}
+                        onChange={(e) => {
+                          const y = e.target.value;
+                          setYear(y);
+                          updateBirthDate(day, month, y);
+                        }}
+                      >
+                        <option value="" disabled>
+                          Year
+                        </option>
+                        {Array.from(
+                          { length: 2025 - 1900 + 1 },
+                          (_, i) => 2025 - i
+                        ).map((yr) => (
+                          <option key={yr} value={String(yr)}>
+                            {yr}
                           </option>
-                          {[...Array(100)].map((_, i) => {
-                            const y = String(new Date().getFullYear() - i);
-                            return (
-                              <option key={y} value={y}>
-                                {y}
-                              </option>
-                            );
-                          })}
-                        </select>
-                      </div>
+                        ))}
+                      </select>
                     </div>
                   </div>
 
@@ -338,6 +434,7 @@ const Profile = () => {
                     </label>
                     <input
                       type="tel"
+                      name="phone"
                       className="w-full p-2 border rounded-lg border-gray-300"
                       placeholder="+91"
                       value={formData.phone}
@@ -359,13 +456,13 @@ const Profile = () => {
                         type="text"
                         placeholder="Address Line 1"
                         className="w-full p-2 border rounded-lg border-gray-300"
-                        value={formData.address.address}
+                        value={formData.address.addressLine1}
                         onChange={(e) =>
                           setFormData({
                             ...formData,
                             address: {
                               ...formData.address,
-                              address: e.target.value,
+                              addressLine1: e.target.value,
                             },
                           })
                         }
@@ -379,13 +476,13 @@ const Profile = () => {
                         type="text"
                         placeholder="Address Line 2"
                         className="w-full p-2 border rounded-lg border-gray-300"
-                        value={formData.address.address}
+                        value={formData.address.addressLine2}
                         onChange={(e) =>
                           setFormData({
                             ...formData,
                             address: {
                               ...formData.address,
-                              address: e.target.value,
+                              addressLine2: e.target.value,
                             },
                           })
                         }
@@ -420,9 +517,9 @@ const Profile = () => {
                         </label>
                         <input
                           type="text"
-                          placeholder="State"
+                          name="State"
                           className="w-full p-2 border rounded-lg border-gray-300"
-                          value={formData.address?.state}
+                          value={formData.address.state}
                           onChange={(e) =>
                             setFormData({
                               ...formData,
@@ -444,8 +541,17 @@ const Profile = () => {
                           type="text"
                           placeholder="Zip Code"
                           className="w-full p-2 border rounded-lg border-gray-300"
-                          value={formData.ein}
-                          onChange={handleChange}
+                          value={formData.address.zip}
+                          // onChange={handleChange}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              address: {
+                                ...formData.address,
+                                zip: e.target.value,
+                              },
+                            })
+                          }
                         />
                       </div>
                       <div className="mt-2">
