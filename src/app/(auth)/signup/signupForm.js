@@ -48,7 +48,7 @@ export default function SignupForm({ tittle }) {
 
   // Handle Google login
   const handleGoogleLogin = () => {
-    signIn("google"); // Trigger Google login via NextAuth
+    window.location.href = "http://localhost:8585/api/u1/auth/google";
   };
 
   // Handle Facebook login

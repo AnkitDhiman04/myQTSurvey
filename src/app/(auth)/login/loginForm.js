@@ -54,6 +54,10 @@ export default function LoginCard() {
     }));
   };
 
+  const handleGoogleSignIn = () => {
+    window.location.href = "http://localhost:8585/api/u1/auth/google";
+  };
+
   return (
     <div className="max-w-md w-[360px] p-4 mx-auto bg-[rgba(255,255,255,0.1)] backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-3xl z-[1]">
       <h2 className="text-2xl font-semibold text-center mb-4 text-[#293072]">
@@ -61,10 +65,19 @@ export default function LoginCard() {
       </h2>
 
       <div className="space-y-3 mb-4">
-        <button className="flex items-center cursor-pointer border-[#29307270] w-full border rounded-md px-4 py-2 hover:bg-gray-50">
+        {/* <button className="flex items-center cursor-pointer border-[#29307270] w-full border rounded-md px-4 py-2 hover:bg-gray-50">
           <Image src="/images/google.png" alt="Google" width={20} height={20} />
           <span className="mx-auto text-sm font-medium">
             Sign up with Google
+          </span>
+        </button> */}
+        <button
+          onClick={handleGoogleSignIn}
+          className="flex items-center cursor-pointer border-[#29307270] w-full border rounded-md px-4 py-2 hover:bg-gray-50"
+        >
+          <Image src="/images/google.png" alt="Google" width={20} height={20} />
+          <span className="mx-auto text-sm font-medium">
+            Sign in with Google
           </span>
         </button>
 
@@ -76,7 +89,7 @@ export default function LoginCard() {
             height={20}
           />
           <span className="mx-auto text-sm font-medium">
-            Sign up with Facebook
+            Sign in with Facebook
           </span>
         </button> */}
       </div>
