@@ -7,11 +7,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import Link from "next/link";
 import { updateProfile } from "@/lib/reducers/users/userReducer";
+import { toast } from "react-toastify";
 
 const Profile = () => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
+  const { user,message } = useSelector((state) => state.user);
 
   const [activeTab, setActiveTab] = useState("Profile");
   const [birthDate, setBirthDate] = useState(null);
@@ -44,7 +45,6 @@ const Profile = () => {
     birthDate: "",
   });
 
-  // const [year, month, day] = formData.birthDate?.split("-") || ["", "", ""];
   const [day, setDay] = useState("day");
   const [month, setMonth] = useState("month");
   const [year, setYear] = useState("year");
@@ -71,9 +71,6 @@ const Profile = () => {
         },
       });
 
-      // Safely parse birthDate
-      //
-
       // Parse birthDate string "YYYY-MM-DD"
       if (u.birthDate && typeof u.birthDate === "string") {
         const [y, m, d] = u.birthDate.split("-");
@@ -87,15 +84,6 @@ const Profile = () => {
       }
     } 
   }, [router, user]);
-
-//   useEffect(() => {
-//   if (birthDate) {
-//     const date = new Date(birthDate);
-//     setDay(String(date.getDate()).padStart(2, "0"));
-//     setMonth(String(date.getMonth() + 1).padStart(2, "0")); // Months are 0-based
-//     setYear(String(date.getFullYear()));
-//   }
-// }, [birthDate]);
 
 
   const handleChange = (e) => {
@@ -186,42 +174,6 @@ const Profile = () => {
       }));
     }
   };
-  // const updateBirthDate = (d, m, y) => {
-  //   if (d && m && y) {
-  //     // Pad month and day to 2 digits
-  //     const day = d.toString().padStart(2, "0");
-  //     const month = m.toString().padStart(2, "0");
-  //     const year = y.toString();
-
-  //     // Basic validation using Date object
-  //     const date = new Date(`${year}-${month}-${day}`);
-  //     if (
-  //       date.getFullYear() === Number(year) &&
-  //       date.getMonth() === Number(month) - 1 &&
-  //       date.getDate() === Number(day)
-  //     ) {
-  //       const birthDate = `${year}-${month}-${day}`;
-  //       setFormData((prev) => ({
-  //         ...prev,
-  //         birthDate,
-  //       }));
-  //       return;
-  //     }
-  //   }
-
-  //   // If invalid or incomplete, clear birthDate
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     birthDate: "",
-  //   }));
-  // };
-
-//   function updateBirthDate(day, month, year) {
-//   if (day && month && year) {
-//     const date = new Date(`${year}-${month}-${day}`);
-//     setBirthDate(date.getTime()); // or .toISOString() if storing string
-//   }
-// }
 
 
   const handleSubmit = (e) => {
@@ -236,8 +188,17 @@ const Profile = () => {
     ).getTime(),
   };
 
-  dispatch(updateProfile(payload));
+  dispatch(updateProfile(payload)).then((response) => {
+    if (response.status === "fulfilled") {
+      toast.success(message);
+    } else {
+      toast.success(message);
+    }
+    router.push("/profile")
+  })
 };
+
+
 
 
   //   const handleSubmit = (e) => {

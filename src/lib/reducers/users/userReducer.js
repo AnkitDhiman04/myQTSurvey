@@ -90,6 +90,7 @@ const getUserSlice = createSlice({
     user: null,
     loading: false,
     error: null,
+    message: null,
   },
   reducers: {
     resetUser: (state) => {
@@ -149,6 +150,7 @@ const getUserSlice = createSlice({
       .addCase(updateProfile.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload;
+        state.message = action.payload.message || "Profile updated successfully";
       })
       .addCase(updateProfile.rejected, (state, action) => {
         state.loading = false;
