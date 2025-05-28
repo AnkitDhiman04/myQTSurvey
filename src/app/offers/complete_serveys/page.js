@@ -4,8 +4,7 @@ import { useState } from "react";
 import SortDropdown from "@/Components/commonComponents/SortDropdown";
 import ServeyImgCard from "@/Components/commonComponents/serveyimgcard";
 import PriceCard from "@/Components/commonComponents/pricecard";
-import Image from 'next/image';
-
+import Image from "next/image";
 
 const PriceCardData = [
   { Time: 17, Points: "2055", Price: 205.5, Ratings: 15 },
@@ -29,17 +28,16 @@ const PriceCardData = [
   { Time: 20, Points: "911", Price: 91.1, Ratings: 23 },
 ];
 
-
 export default function Servey() {
   const [selected, setSelected] = useState("Featured");
   const [open, setOpen] = useState(false);
   const [filteredPriceCard, setFilteredPriceCard] = useState(PriceCardData);
 
-    // Pagination state
+  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
-    // Get current page data
+  // Get current page data
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
 
@@ -157,13 +155,20 @@ export default function Servey() {
           </div>
         </div>
 
-{/* Pagination Controls Repeated */}
-<div className="flex justify-end gap-3 items-center pt-5">
-          <PaginationButton direction="prev" onClick={handlePrev} disabled={currentPage === 1} />
-          <PaginationButton direction="next" onClick={handleNext} disabled={currentPage === totalPages} />
-        </div>
+        {/* Pagination Controls Repeated */}
+        {/* <div className="flex justify-end gap-3 items-center pt-5">
+          <PaginationButton
+            direction="prev"
+            onClick={handlePrev}
+            disabled={currentPage === 1}
+          />
+          <PaginationButton
+            direction="next"
+            onClick={handleNext}
+            disabled={currentPage === totalPages}
+          />
+        </div> */}
 
-        
         {/* fifth section */}
 
         <div className="pro_tip_section flex flex-col gap-7 py-10">
@@ -176,7 +181,7 @@ export default function Servey() {
             </span>
           </div>
           <div className="flex gap-10 flex-wrap justify-center md:justify-start">
-          {[
+            {[
               "/images/cpx-research.webp",
               // "/images/theorm.webp",
               "/images/bitlab.webp",
@@ -230,8 +235,8 @@ export default function Servey() {
             <li className="py-4">
               <span className="font-bold">Keep Trying</span> <br />
               <p className="pt-1">
-                If you don&rsquo;t qualify for a particular survey, don&rsquo;t be
-                discouraged. New paid surveys are added regularly, so staying
+                If you don&rsquo;t qualify for a particular survey, don&rsquo;t
+                be discouraged. New paid surveys are added regularly, so staying
                 persistent will lead to better results and higher earnings.
               </p>
             </li>
@@ -241,7 +246,6 @@ export default function Servey() {
     </section>
   );
 }
-
 
 // Reusable PaginationButton component
 function PaginationButton({ direction, onClick, disabled }) {
