@@ -1,1 +1,1 @@
-export const BACKEND_URL="http://localhost:8585/api/"
+export const BACKEND_URL="https://qtsurvey.rajeshnagar.site/api/"
