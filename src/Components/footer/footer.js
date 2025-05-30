@@ -12,7 +12,7 @@ export default function Footer() {
 
             <Image src="/images/QTSURVEY_LOGO_DARK.svg" alt="Logo" width={100} height={100}  className="mb-5" />
           </div>
-      <div className="max-w-[68rem] mx-auto grid grid-cols-2 sm:grid-cols-1 md:grid-cols-3 text-sm">
+      <div className="max-w-[68rem] mx-auto grid grid-cols-1 sm:grid-cols-1 md:grid-cols-3 space-y-5 text-sm">
         {/* Logo + Language */}
         
 
@@ -29,7 +29,7 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-semibold mb-3">Connect</h3>
           <div className="flex items-center gap-4 text-xl">
-            <Link href="mailTo:rajesh@quintustech.co.in">Email:rajesh@quintustech.co.in</Link>
+            <Link href="mailTo:rajesh@quintustech.co.in" >Email:rajesh@quintustech.co.in</Link>
             {/* <Link href="#"></Link> */}
           </div>
         </div>
