@@ -55,7 +55,8 @@ export default function LoginCard() {
   };
 
   const handleGoogleSignIn = () => {
-    window.location.href = "http://localhost:8585/api/u1/auth/google";
+    window.location.href = "https://qtsurvey.rajeshnagar.site/api/u1/auth/google";
+    // window.location.href = "http://localhost:8585/api/u1/auth/google";
   };
 
   return (
