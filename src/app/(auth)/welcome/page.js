@@ -14,6 +14,8 @@ export default function WelcomePage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [error, setError] = useState("");
+  // const [loading, setLoading] = useState(true);
+  // const [showVerifyPopup, setShowVerifyPopup] = useState(false);
   const dispatch = useDispatch();
   const router = useRouter();
 
@@ -24,7 +26,34 @@ export default function WelcomePage() {
       setFirstName(user.data.firstName || ''); 
       setLastName(user.data.lastName || '');
     }
-  }, [user]); 
+  }, [user]);
+  
+  //   useEffect(() => {
+  //   const checkUser = async () => {
+  //     const res = await dispatch(getUser());
+
+  //     const u = res?.payload?.data;
+
+  //     // If no user or no token, redirect to signup
+  //     if (!res.payload?.success || !u) {
+  //       router.push("/signup");
+  //       return;
+  //     }
+
+  //     // If not verified, show popup
+  //     if (!u.isVerified) {
+  //       setShowVerifyPopup(true);
+  //     }
+
+  //     // Set initial name values
+  //     setFirstName(u.firstName || "");
+  //     setLastName(u.lastName || "");
+  //     setLoading(false);
+  //   };
+
+  //   checkUser();
+  // }, [dispatch, router]);
+
   
 
   const handleSubmit = async (e) => {
@@ -49,6 +78,21 @@ export default function WelcomePage() {
     }
   };
 
+  // const handleReload = async () => {
+  //   const res = await dispatch(getUser());
+
+  //   const u = res?.payload?.data;
+
+  //   if (u?.isVerified) {
+  //     setShowVerifyPopup(false);
+  //   } else {
+  //     router.push("/signup");
+  //   }
+  // };
+
+  // if (loading) {
+  //   return null; // or a loading spinner
+  // }
 
 
   return (
@@ -93,6 +137,28 @@ export default function WelcomePage() {
           </button>
         </form>
       </div>
+            {/* Verification Popup Modal */}
+{/*{showVerifyPopup && (
+        <div className="fixed inset-0 z-50 bg-black bg-opacity-40 flex items-center justify-center">
+          <div className="bg-white w-[90%] max-w-md rounded-xl shadow-lg p-6 text-center">
+            <h2 className="text-xl font-bold mb-4 text-[#293072]">
+              Please Verify Your Email
+            </h2>
+            <p className="mb-4 text-gray-700">
+              Please verify your account using the link sent to your email.
+              <br />
+              After verifying, click the button below to continue.
+            </p>
+            <button
+              onClick={handleReload}
+              className="bg-[#293072] text-white font-semibold py-2 px-6 rounded-full hover:bg-[#1e265e] transition"
+            >
+              Reload
+            </button>
+          </div>
+        </div>
+      )}
+*/}
     </div>
   );
 }
