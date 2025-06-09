@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SortDropdown from "@/Components/commonComponents/SortDropdown";
 import ServeyImgCard from "@/Components/commonComponents/serveyimgcard";
 import PriceCard from "@/Components/commonComponents/pricecard";
-import Image from "next/image";
+import { fetchSurveys } from "@/lib/reducers/cpx/cpx";
+import { useDispatch, useSelector } from "react-redux";
 
 const PriceCardData = [
   { Time: 17, Points: "2055", Price: 205.5, Ratings: 15 },
@@ -29,9 +30,19 @@ const PriceCardData = [
 ];
 
 export default function Servey() {
+  const dispatch = useDispatch();
   const [selected, setSelected] = useState("Featured");
   const [open, setOpen] = useState(false);
   const [filteredPriceCard, setFilteredPriceCard] = useState(PriceCardData);
+
+  const { surveys } = useSelector((state) => state.cpx);
+
+  console.log("surveys",surveys);
+  
+
+  useEffect(() => {
+    dispatch(fetchSurveys());
+  }, [dispatch]);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -61,12 +72,21 @@ export default function Servey() {
     }
   };
 
-  const user = true;
+  // const user = true;
 
   return (
     <section className={` pt-30 pb-10 md:px-5`}>
       <div className="w-full max-w-[67rem] mx-auto p-5 md:p-0">
         {/* first section */}
+        { surveys.length !== 0 ? (
+          surveys.map((res, i) => (
+            <p key={i}>{JSON.stringify(res)}</p>
+          ))
+        ) : (
+          <p>No surveys found.</p>
+        )}
+
+
         <div className="py-3">
           <h2 className="text-[45px] md:text-[50px] text-[#293072] my-[10px] font-bold">
             India&rsquo;s most popular gift cards
