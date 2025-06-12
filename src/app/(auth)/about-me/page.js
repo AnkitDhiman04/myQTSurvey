@@ -302,12 +302,14 @@ const AboutMe = () => {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const [open, setOpen] = useState(false);
+  // const [open, setOpen] = useState(false);
 
   const { user } = useSelector((state) => state.user);
 
   // State to manage which question set is currently shown
   const [currentIndex, setCurrentIndex] = useState(0);
+
+
   const current = quesData[currentIndex];
 
   const [dropdownOpen, setDropdownOpen] = useState([]); // Tracks open dropdowns
@@ -316,6 +318,8 @@ const AboutMe = () => {
 
   // Track user's progress score
   const [totalScore, setTotalScore] = useState(0);
+
+
 
   var userAnswers;
   var length = 0;
@@ -326,20 +330,63 @@ const AboutMe = () => {
 
   const [submitting, setSubmitting] = useState(false); // Track the submission state (loading or not)
 
-  const combinedAnswers = {
-    ...selectedAnswers,
-    ...textAnswers,
-  };
 
   // Initialize dropdown state for current question set
   useEffect(() => {
     setDropdownOpen(Array(current.questions.length).fill(false));
-    if (!user) {
-      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100));
-    } else {
-      setTotalScore(length * 14.3);
-    }
   }, [currentIndex, length, user, current.questions.length]);
+
+  // Fill inputs from API answers (autofill)
+  useEffect(() => {
+    if (!user || !current || !current.questions) return;
+
+    const filledDropdowns = {};
+    const filledTexts = {};
+
+    const backendAnswers = user?.data?.answers?.[0];
+    if (backendAnswers) {
+      current.questions.forEach((question) => {
+        const key = question.name;
+        const value = backendAnswers[key];
+
+        if (value) {
+          if (question.input === "dropdown") {
+            filledDropdowns[key] = value;
+          } else if (question.input === "textarea") {
+            filledTexts[key] = value;
+          }
+        }
+      });
+
+      setSelectedAnswers((prev) => ({ ...prev, ...filledDropdowns }));
+      setTextAnswers((prev) => ({ ...prev, ...filledTexts }));
+    }
+  }, [user, currentIndex]);
+
+  // 🔥 Progress calculation from all steps
+  useEffect(() => {
+    const allQuestions = quesData.flatMap((step) => step.questions);
+    const total = allQuestions.length;
+
+    let completed = 0;
+    allQuestions.forEach((q) => {
+      const key = q.name;
+      const selected = selectedAnswers[key];
+      const typed = textAnswers[key];
+
+      if (
+        (typeof selected === "string" && selected.trim() !== "") ||
+        (typeof typed === "string" && typed.trim() !== "")
+      ) {
+        completed++;
+      }
+    });
+
+    const percentage = Math.min((completed / total) * 100, 100);
+    setTotalScore(percentage);
+  }, [selectedAnswers, textAnswers, quesData]);
+
+
 
   // Toggle individual dropdown visibility
   const toggleDropdown = (idx) => {
@@ -352,19 +399,26 @@ const AboutMe = () => {
     setSelectedAnswers((prev) => ({ ...prev, [name]: value })); // Update the selected answer
 
     if (!isAlreadyAnswered) {
-      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100)); // Increment progress score
+      setTotalScore((prevScore) => Math.min(prevScore + 12.3, 100)); // Increment progress score
     }
 
     toggleDropdown(index); // Close the dropdown
   };
 
-  // Handle text area answer change
+
   const handleTextChange = (name, value) => {
-    setTextAnswers((prev) => ({ ...prev, [name]: value })); // Update text answer
-    if (value.length > 0 && !textAnswers[name]) {
-      setTotalScore((prevScore) => Math.min(prevScore + 14.3, 100)); // Increment progress score
-    }
+    setTextAnswers((prev) => {
+      const alreadyAnswered = !!prev[name];
+      const updated = { ...prev, [name]: value };
+
+      if (!alreadyAnswered && value.trim().length > 0) {
+        setTotalScore((prevScore) => Math.min(prevScore + 12.3, 100));
+      }
+
+      return updated;
+    });
   };
+
 
   // Translate percentage to transform position for progress label
   const getTransform = (score) => {
@@ -402,48 +456,31 @@ const AboutMe = () => {
 
   // Handle final submit
   const handleSubmit = async () => {
-    const payload = {
-      ...user,
-      aboutMeAnswers: combinedAnswers, // Combine user data with answers
-    };
+  const backendAnswers = user?.data?.answers?.[0] || {};
 
-    try {
-      setSubmitting(true); // Start submission process
-      await dispatch(updateAnswers(payload)).unwrap();
-      await dispatch(getUser());
-      router.push("/offers/complete_serveys");
-    } catch (err) {
-      console.error("Submission error:", err);
-      alert("Something went wrong while submitting. Please try again.");
-    } finally {
-      setSubmitting(false); // End submission process
-    }
+  const updatedAnswers = {
+    ...backendAnswers,             
+    ...selectedAnswers,            
+    ...textAnswers,              
   };
 
-  useEffect(() => {
-    const filledDropdowns = {};
-    const filledTexts = {};
+  const payload = {
+    ...user,
+    aboutMeAnswers: updatedAnswers,  // ✅ Send full updated answers
+  };
 
-    const backendAnswers = user?.data?.answers?.[0];
-
-    if (backendAnswers) {
-      current.questions.forEach((question) => {
-        const key = question.name;
-        const value = backendAnswers[key];
-
-        if (value) {
-          if (question.input === "dropdown") {
-            filledDropdowns[key] = value;
-          } else if (question.input === "textarea") {
-            filledTexts[key] = value;
-          }
-        }
-      });
-
-      setSelectedAnswers((prev) => ({ ...prev, ...filledDropdowns }));
-      setTextAnswers((prev) => ({ ...prev, ...filledTexts }));
-    }
-  }, [user, current.questions]);
+  try {
+    setSubmitting(true);
+    await dispatch(updateAnswers(payload)).unwrap();
+    await dispatch(getUser());
+    router.push("/offers/complete_serveys");
+  } catch (err) {
+    console.error("Submission error:", err);
+    alert("Something went wrong while submitting. Please try again.");
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <>
@@ -462,30 +499,26 @@ const AboutMe = () => {
 
               <div className="text-sm text-gray-400 font-semibold">
                 <span
-                  className={`${
-                    isAllComplete ? "text-black" : "text-gray-500"
-                  }`}
+                  className={`${isAllComplete ? "text-black" : "text-gray-500"
+                    }`}
                 >
                   {completed}
                 </span>
                 <span
-                  className={`${
-                    isAllComplete ? "text-black" : "text-gray-500"
-                  }`}
+                  className={`${isAllComplete ? "text-black" : "text-gray-500"
+                    }`}
                 >
                   /
                 </span>
                 <span
-                  className={`${
-                    isAllComplete ? "text-black" : "text-gray-500"
-                  }`}
+                  className={`${isAllComplete ? "text-black" : "text-gray-500"
+                    }`}
                 >
                   {total}
                 </span>
                 <span
-                  className={`${
-                    isAllComplete ? "text-black" : "text-gray-500"
-                  }`}
+                  className={`${isAllComplete ? "text-black" : "text-gray-500"
+                    }`}
                 >
                   {label}
                 </span>
@@ -500,7 +533,7 @@ const AboutMe = () => {
                 <div
                   className={`h-[8px] relative rounded-2xl transition-[width] duration-[600ms] border border-gray-300 ease-in-out bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]`}
                   style={{
-                    width: `${Math.min(Math.floor(totalScore), 300)}%`,
+                    width: `${Math.min(Math.floor(totalScore), 100)}%`
                   }}
                 >
                   <div
@@ -508,6 +541,11 @@ const AboutMe = () => {
                       left: "100%",
                       transform: getTransform(totalScore),
                     }}
+                    // style={{
+                    //   right: 0,
+                    //   transform: "translateX(50%)",
+                    // }}
+
                     className={`absolute top-[-8] text-xs text-white font-bold bg-black py-1 px-2 rounded-md`}
                   >
                     {Math.floor(totalScore)}%
@@ -569,11 +607,8 @@ const AboutMe = () => {
                           "Please select one answer"}
                       </span>
                       <span
-                        className={`ml-2 w-4 h-4 text-xs transition-transform duration-200 ${
-                          open
-                            ? "rotate-180 text-[#5C3BCF]"
-                            : "rotate-0 text-gray-500"
-                        }`}
+                        className={`ml-2 w-4 h-4 text-xs transition-transform duration-200 
+                          ${dropdownOpen[index] ? "rotate-180 text-[#5C3BCF]" : "rotate-0 text-gray-500"}`}
                       >
                         ▼
                       </span>
@@ -621,64 +656,71 @@ const AboutMe = () => {
         <div className="bottom-pagination flex justify-between ">
           <div>
             {/* Submit Button */}
-
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className={`rounded-full cursor-pointer px-6 py-3 text-white font-bold ${
-                submitting ? "bg-gray-400" : "bg-[#5C3BCF] hover:bg-[#293072]"
-              }`}
+              className={`rounded-full cursor-pointer px-6 py-3 text-white font-bold ${submitting ? "bg-gray-400" : "bg-[#5C3BCF] hover:bg-[#293072]"
+                }`}
             >
               {submitting ? "Submitting..." : "Submit"}
             </button>
           </div>
           <div className="flex gap-3">
-            {currentIndex > 0 && (
-              <button
-                onClick={goPrevious}
-                className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
+
+            <button
+              onClick={goPrevious}
+              disabled={currentIndex == 0}
+              className={`rounded-full h-[45px] w-[45px] flex justify-center items-center font-bold text-white
+  ${currentIndex === 0 ? "bg-gray-400 cursor-not-allowed" : "bg-[#293072] hover:bg-[#5C3BCF]"}
+`}
+
+            // className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white font-bold h-[45px] w-[45px] flex justify-center items-center"
+            >
+              <svg
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="0"
+                viewBox="0 0 24 24"
+                className="pagination-icon text-[20px]"
+                height="1em"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
               >
-                <svg
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="0"
-                  viewBox="0 0 24 24"
-                  className="pagination-icon text-[20px]"
-                  height="1em"
-                  width="1em"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
-                    fill="currentColor"
-                  ></path>
-                </svg>
-              </button>
-            )}
+                <path
+                  d="M16.2426 6.34317L14.8284 4.92896L7.75739 12L14.8285 19.0711L16.2427 17.6569L10.5858 12L16.2426 6.34317Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </button>
+
 
             {/* Next Button */}
-            {currentIndex < quesData.length - 1 && (
-              <button
-                onClick={goNext}
-                className="rounded-full bg-[#293072] hover:bg-[#5C3BCF] text-white h-[45px] w-[45px] flex justify-center items-center"
+
+            <button
+              onClick={goNext}
+              disabled={currentIndex === quesData.length - 1}
+              className={`rounded-full h-[45px] w-[45px] flex justify-center items-center font-bold text-white
+  ${currentIndex === quesData.length - 1 ? "bg-gray-400 cursor-not-allowed" : "bg-[#293072] hover:bg-[#5C3BCF]"}
+`}
+            // className="rounded-full cursor-pointer bg-[#293072] hover:bg-[#5C3BCF] text-white h-[45px] w-[45px] flex justify-center items-center"
+            >
+              <svg
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="0"
+                viewBox="0 0 24 24"
+                className="pagination-icon text-[20px]"
+                height="1em"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
               >
-                <svg
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="0"
-                  viewBox="0 0 24 24"
-                  className="pagination-icon text-[20px]"
-                  height="1em"
-                  width="1em"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
-                    fill="currentColor"
-                  ></path>
-                </svg>
-              </button>
-            )}
+                <path
+                  d="M10.5858 6.34317L12 4.92896L19.0711 12L12 19.0711L10.5858 17.6569L16.2427 12L10.5858 6.34317Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </button>
+
           </div>
         </div>
       </div>
