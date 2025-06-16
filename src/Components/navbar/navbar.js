@@ -32,7 +32,7 @@ export default function Header() {
   return (
     <>
       <div
-        className={` ${styles.main_header} ${
+        className={`${styles.main_header} ${
           isAuthPage ? "hidden" : "block"
         } border-b border-[#e1d9ff] shadow-[0_2px_4px_rgba(41,48,114,0.08)] px-[20px] md:px-[30px] xl:px-[70px]`}
       >
@@ -51,11 +51,7 @@ export default function Header() {
             </Link>
 
             <div className={styles.log_sign}>
-              {/* <Link href="/leaderboard" className={`cursor-pointer text-black hover:bg-[#f1f1f1] hover:text-[#293072] rounded-2xl p-3 ${styles.linkComp}`}>
-                <span>Top 100</span>
-                <FaTrophy className="text-yellow-500 text-xl" />
-              </Link> */}
-              <div className={styles.serv_rew}>
+              <div className={` ${styles.loggedOutMobile} ${styles.serv_rew}`}>
                 <div>
                   <div>
                     <Link
@@ -70,7 +66,7 @@ export default function Header() {
                         } text-xl`}
                       />
                       <span
-                        className={`${
+                        className={`${styles.mobileHide} ${
                           isActive1
                             ? " text-[#293072]"
                             : "text-var(--text-color-black)"
@@ -95,7 +91,7 @@ export default function Header() {
                         } text-xl`}
                       />
                       <span
-                        className={`  ${
+                        className={`${styles.mobileHide} ${
                           isActive2
                             ? " text-[#293072]"
                             : "text-var(--text-color-black)"
@@ -162,7 +158,7 @@ export default function Header() {
                       } text-xl`}
                     />
                     <span
-                      className={`text-xs xl:text-base ${
+                      className={`${styles.mobileHide} text-xs xl:text-base ${
                         isActive1 ? " text-[#293072]" : "text-black"
                       }`}
                     >
@@ -183,7 +179,7 @@ export default function Header() {
                       } text-xl`}
                     />
                     <span
-                      className={`text-xs xl:text-base ${
+                      className={`${styles.mobileHide} text-xs xl:text-base ${
                         isActive2 ? " text-[#293072]" : "text-black"
                       }`}
                     >
@@ -195,11 +191,15 @@ export default function Header() {
             </div>
 
             <div className={`text-sm flex md:ml-auto items-center gap-[24px]`}>
+              <div className={`${styles.mobileButton}`}>
+                <HeaderSidebar />
+              </div>
               <Link
                 href="/leaderboard"
                 className={`cursor-pointer mr-[-22px] hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2 block flex gap-2`}
               >
-                <span className="">11231</span>
+                {/* <span className="">11231</span> */}
+                <span className={`${styles.mobileHide}`}>11231</span>
                 <FaTrophy className="text-yellow-500 text-xl" />
               </Link>
               <Link
@@ -221,7 +221,7 @@ export default function Header() {
               </Link>
               <div className="md:block hidden">
                 <Link
-                  href="/signup"
+                  href="/wallet"
                   className="px-[10px] py-[6px] xl:py-[10px] bg-[#293072] text-white flex items-center gap-1 cursor-pointer rounded-xl "
                 >
                   <span>20</span>
@@ -231,7 +231,7 @@ export default function Header() {
                   <span>INR 1.71</span>
                 </Link>
               </div>
-              <div className="xl:block hidden">
+              <div className={`${styles.mobileHide}`}>
                 <HeaderSidebar />
               </div>
             </div>

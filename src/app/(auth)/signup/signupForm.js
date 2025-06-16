@@ -20,6 +20,7 @@ export default function SignupForm({ tittle }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [agree, setAgree] = useState(false);
   const pathname = usePathname();
 
@@ -34,6 +35,11 @@ export default function SignupForm({ tittle }) {
   // Handle form submission for manual signup (email & password)
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!agree) {
+      setError("Please agree to the terms and conditions.");
+      return;
+    }
 
     dispatch(signUp({ email, password })).then((res) => {
           if (res.payload?.success) {
@@ -129,12 +135,12 @@ export default function SignupForm({ tittle }) {
           className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
         />
 
-        {/* {error && <p className="text-sm text-center text-red-600">{error}</p>} */}
+        {error && <p className="text-sm text-center text-red-600">{error}</p>} 
         {/* {signupError && <p className="text-sm text-center text-red-600">{signupError}</p>} */}
 
         <button
           type="submit"
-          disabled={!agree}
+          // disabled={!agree}
           className="w-full text-white hover:bg-[#5c3bcf] cursor-pointer font-semibold py-2 rounded-full transition"
           style={{ backgroundColor: "#293072" }}
         >

@@ -64,7 +64,13 @@
   ) ;
 }
 
+.mobileHide {
+  display: inline;
+}
 
+.mobileButton {
+  display: none;
+}
 
 @media screen and (max-width:820px) {
 
@@ -78,25 +84,144 @@
 
 
 @media screen and (max-width:768px) {
+  .main_header {
+    padding: 0 15px;
+    height: 60px;
+  }
 
-    .logIn>i, .logOut>i{display: none;}
+  .mobileHide {
+    display: none !important;
+  }
 
-    .logIn, .logOut{
-        padding: 8px 12px;
-        border-radius: 32px;
-    }
+  .mobileButton {
+    display: block  ;
+  }
 
-    .serv_rew, .linkComp{display: none;}
-    .main_header {
-        padding: 0 20px;
-    }
+  .loggedOutMobile {
+    display: none !important;
+  }
 
-    
+  .main_header .container {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .main_header img {
+    width: 100px !important;
+    height: auto !important;
+  }
+
+  .main_header .text-sm {
+    order: -1;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+
+  .main_header .text-sm > div:last-child {
+    order: -1;
+    flex-shrink: 0;
+    margin-right: 15px;
+  }
+
+  .serv_rew {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    order: 1;
+  }
+
+  .linkComp {
+    padding: 8px;
+    gap: 0;
+    border-radius: 10px;
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+
+  .main_header .text-sm > a[href="/leaderboard"],
+  .main_header .text-sm > a[href="/login"] {
+    margin-right: 0 !important;
+    padding: 6px 8px;
+    border-radius: 8px;
+    min-width: 40px;
+    min-height: 32px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 4px;
+  }
+
+  .main_header .text-sm a[href="/wallet"] {
+    padding: 6px 10px !important;
+    border-radius: 8px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .main_header .text-sm {
+    gap: 12px !important;
+    align-items: center;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+  .logIn,
+  .logOut {
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logIn > svg,
+  .logOut > svg {
+    display: none;
+  }
+
+  .log_sign {
+    gap: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .main_header .container:has(.text-sm) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .main_header .container:has(.text-sm) .serv_rew {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .main_header {
+    padding: 10px;
   }
   
-  @media screen and (max-width:600px) {
-    
-    .main_header {
-    padding: 10px;
-}
+  .serv_rew {
+    gap: 2px;
+  }
+  
+  .linkComp {
+    padding: 6px;
+  }
 }
