@@ -190,7 +190,7 @@ export default function Header() {
               </div>
             </div>
 
-            <div className={`text-sm flex md:ml-auto items-center gap-[24px]`}>
+            <div className={`text-sm flex md:ml-auto items-center gap-[5px] md:gap-[24px]`}>
               <div className={`${styles.mobileButton}`}>
                 <HeaderSidebar />
               </div>
@@ -204,7 +204,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/login"
-                className="flex gap-2 cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2"
+                className="flex gap-2 ml-7 md:ml-0 cursor-pointer hover:bg-[#e1d9ff] hover:text-[#293072] rounded-xl p-2"
               >
                 <span className="font-bold text-base">0</span>
                 <svg
