@@ -32,26 +32,6 @@ export default function SignupForm({ tittle }) {
     }
   }, [router, user]);
 
-  // Handle form submission for manual signup (email & password)
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-
-  //   if (!agree) {
-  //     setError("Please agree to the terms and conditions.");
-  //     return;
-  //   }
-
-  //   dispatch(signUp({ email, password })).then((res) => {
-  //     if (res.payload?.success) {
-  //       Cookies.set("token", res.payload?.token, { expires: 1 });
-  //       localStorage.setItem("user", JSON.stringify(res.payload?.data));
-  //       dispatch(getUser());
-  //       router.push("/welcome");
-  //     }
-  //   });
-
-  // };
-
   const handleSubmit = async (e) => {
   e.preventDefault();
 
@@ -94,8 +74,8 @@ export default function SignupForm({ tittle }) {
 
   // Handle Google login
   const handleGoogleLogin = () => {
-    // window.location.href = "https://qtsurvey.rajeshnagar.site/api/u1/auth/google";
-    window.location.href = "http://localhost:8585/api/u1/auth/google";
+    window.location.href = "https://qtsurvey.rajeshnagar.site/api/u1/auth/google";
+    // window.location.href = "http://localhost:8585/api/u1/auth/google";
   };
 
   // Handle Facebook login

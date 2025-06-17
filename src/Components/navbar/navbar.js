@@ -18,6 +18,9 @@ export default function Header() {
 
   const isActive1 = pathname === "/offers/complete_serveys";
   const isActive2 = pathname === "/rewards";
+
+  const hideOnRoutes = ["/welcome"];
+
   const { user, loading } = useSelector((state) => state.user);
 
   const isAuthPage = pathname === "/login" || pathname === "/signup";
@@ -28,6 +31,8 @@ export default function Header() {
       dispatch(getUser());
     }
   }, [dispatch,token]);
+
+  if (hideOnRoutes.includes(pathname)) return null;
 
   return (
     <>
