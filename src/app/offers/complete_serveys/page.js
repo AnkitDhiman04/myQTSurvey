@@ -72,7 +72,7 @@ export default function Servey() {
     }
   };
 
-  // const user = true;
+  const user = true;
 
   return (
     <section className={` pt-30 pb-10 md:px-5`}>

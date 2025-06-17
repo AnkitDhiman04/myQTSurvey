@@ -1,20 +1,13 @@
 "use client"
 import Link from "next/link";
 import LoginForm from "./loginForm";
-import { useSelector } from "react-redux";
-import { useEffect } from "react";
-import { useRouter } from 'next/navigation';
 
 
 const LogIn = () => {
-   const router = useRouter();
-  
-
-  
 
   return (
     <section className="min-h-screen w-full p-3 md:p-0 bg-[linear-gradient(257.47deg,_#E9F8FF_0%,_#F3F1FD_100%)]">
-      <div className="max-w-[78rem] mx-auto">
+      <div className="max-w-[78rem] mx-auto pt-18">
 
     <p className="pt-4 block text-[#293072] font-bold">←<Link href="/" className="underline underline-offset-4 cursor-pointer"> Back</Link></p>
       
