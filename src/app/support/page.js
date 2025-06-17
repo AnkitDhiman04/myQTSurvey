@@ -86,11 +86,11 @@ const Page = () => {
         <h1 className="text-6xl font-bold">Need Help?</h1>
       </div>
 
-      <div className="max-w-7xl m-auto pt-30 md:px-8 py-16 flex flex-col lg:flex-row gap-10">
+      <div className="max-w-7xl m-auto pt-30 px-5 md:px-8 py-16 flex flex-col lg:flex-row gap-10">
         {/* Info */}
         <div className="lg:w-1/2 space-y-6">
           <h6 className="text-1xl font-extrabold text-[#293072]">CONTACT</h6>
-          <h2 className="text-6xl font-extrabold text-[#1c1c1c]">How can we help you?</h2>
+          <h2 className="text-3xl md:text-6xl font-extrabold text-[#1c1c1c]">How can we help you?</h2>
           <p className="text-gray-600">
             We welcome your inquiries, feedback, and collaboration opportunities. For any assistance or information, please feel free to reach out to our team.
           </p>

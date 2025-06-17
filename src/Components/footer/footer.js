@@ -21,7 +21,7 @@ export default function Footer() {
           <h3 className="text-lg font-semibold mb-3">Support</h3>
           <ul className="space-y-2 text-gray-300">
             <li><Link href="/faq" className="hover:underline">FAQ</Link></li>
-            <li><Link href="/contact" className="hover:underline">Contact</Link></li>
+            <li><Link href="/support" className="hover:underline">Support</Link></li>
           </ul>
         </div>
 
