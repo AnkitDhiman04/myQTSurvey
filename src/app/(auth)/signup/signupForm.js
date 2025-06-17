@@ -30,32 +30,72 @@ export default function SignupForm({ tittle }) {
     if (user) {
       router.push("/welcome");
     }
-  }, [router,user]); 
+  }, [router, user]);
 
   // Handle form submission for manual signup (email & password)
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
 
-    if (!agree) {
-      setError("Please agree to the terms and conditions.");
-      return;
+  //   if (!agree) {
+  //     setError("Please agree to the terms and conditions.");
+  //     return;
+  //   }
+
+  //   dispatch(signUp({ email, password })).then((res) => {
+  //     if (res.payload?.success) {
+  //       Cookies.set("token", res.payload?.token, { expires: 1 });
+  //       localStorage.setItem("user", JSON.stringify(res.payload?.data));
+  //       dispatch(getUser());
+  //       router.push("/welcome");
+  //     }
+  //   });
+
+  // };
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (!agree) {
+    setError("Please agree to the terms and conditions.");
+    return;
+  }
+
+  try {
+    const res = await dispatch(signUp({ email, password }));
+    if (res.payload?.success) {
+      const userId = res.payload?.data?.response._id; 
+      const userEmail = res.payload?.data?.response.email; 
+
+      Cookies.set("token", res.payload?.token, { expires: 1 });
+      localStorage.setItem("user", JSON.stringify(res.payload?.data));
+      dispatch(getUser());
+
+      // Send verification email
+      const verificationLink = `https://qtsurvey.rajeshnagar.site/api/u1/email/verify-email/${userId}`;
+      // const verificationLink = `http://localhost:8585/api/u1/email/verify-email/${userId}`;
+
+      await fetch("https://qtsurvey.rajeshnagar.site/api/u1/email/send-verification", {
+      // await fetch("http://localhost:8585/api/u1/email/send-verification", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ to: userEmail, link: verificationLink }),
+      })
+
+      router.push("/welcome");
     }
+  } catch (err) {
+    console.error("Signup error:", err);
+    setError("Something went wrong. Please try again.");
+  }
+};
 
-    dispatch(signUp({ email, password })).then((res) => {
-          if (res.payload?.success) {
-            Cookies.set("token", res.payload?.token, { expires: 1 });
-            localStorage.setItem("user", JSON.stringify(res.payload?.data));
-            dispatch(getUser());
-            router.push("/welcome");
-          }
-        });;
-   
-  };
 
   // Handle Google login
   const handleGoogleLogin = () => {
-    window.location.href = "https://qtsurvey.rajeshnagar.site/api/u1/auth/google";
-    // window.location.href = "http://localhost:8585/api/u1/auth/google";
+    // window.location.href = "https://qtsurvey.rajeshnagar.site/api/u1/auth/google";
+    window.location.href = "http://localhost:8585/api/u1/auth/google";
   };
 
   // Handle Facebook login
@@ -84,7 +124,7 @@ export default function SignupForm({ tittle }) {
 
       <div className="space-y-3 mb-4">
         <button
-        checked={agree}
+          checked={agree}
           onClick={handleGoogleLogin} // Trigger Google login
           className="flex items-center w-full cursor-pointer border border-[#29307270] rounded-md px-4 py-2 hover:bg-gray-50"
         >
@@ -135,7 +175,7 @@ export default function SignupForm({ tittle }) {
           className="w-full border border-[#29307270] rounded-xl px-[12px] py-[16px] text-sm focus:outline-none"
         />
 
-        {error && <p className="text-sm text-center text-red-600">{error}</p>} 
+        {error && <p className="text-sm text-center text-red-600">{error}</p>}
         {/* {signupError && <p className="text-sm text-center text-red-600">{signupError}</p>} */}
 
         <button
