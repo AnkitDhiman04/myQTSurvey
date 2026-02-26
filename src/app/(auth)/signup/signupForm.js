@@ -40,35 +40,35 @@ export default function SignupForm({ tittle }) {
     return;
   }
 
-  try {
-    const res = await dispatch(signUp({ email, password }));
-    if (res.payload?.success) {
-      const userId = res.payload?.data?.response._id; 
-      const userEmail = res.payload?.data?.response.email; 
+  // try {
+  //   const res = await dispatch(signUp({ email, password }));
+  //   if (res.payload?.success) {
+  //     const userId = res.payload?.data?.response._id; 
+  //     const userEmail = res.payload?.data?.response.email; 
 
-      Cookies.set("token", res.payload?.token, { expires: 1 });
-      localStorage.setItem("user", JSON.stringify(res.payload?.data));
-      dispatch(getUser());
+  //     Cookies.set("token", res.payload?.token, { expires: 1 });
+  //     localStorage.setItem("user", JSON.stringify(res.payload?.data));
+  //     dispatch(getUser());
 
-      // Send verification email
-      const verificationLink = `https://qtsurvey.rajeshnagar.site/api/u1/email/verify-email/${userId}`;
-      // const verificationLink = `http://localhost:8585/api/u1/email/verify-email/${userId}`;
+  //     // Send verification email
+  //     const verificationLink = `https://qtsurvey.rajeshnagar.site/api/u1/email/verify-email/${userId}`;
+  //     // const verificationLink = `http://localhost:8585/api/u1/email/verify-email/${userId}`;
 
-      await fetch("https://qtsurvey.rajeshnagar.site/api/u1/email/send-verification", {
-      // await fetch("http://localhost:8585/api/u1/email/send-verification", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ to: userEmail, link: verificationLink }),
-      })
+  //     await fetch("https://qtsurvey.rajeshnagar.site/api/u1/email/send-verification", {
+  //     // await fetch("http://localhost:8585/api/u1/email/send-verification", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ to: userEmail, link: verificationLink }),
+  //     })
 
-      router.push("/welcome");
-    }
-  } catch (err) {
-    console.error("Signup error:", err);
-    setError("Something went wrong. Please try again.");
-  }
+  //     router.push("/welcome");
+  //   }
+  // } catch (err) {
+  //   console.error("Signup error:", err);
+  //   setError("Something went wrong. Please try again.");
+  // }
 };
 
 
@@ -158,7 +158,7 @@ export default function SignupForm({ tittle }) {
         {error && <p className="text-sm text-center text-red-600">{error}</p>}
         {/* {signupError && <p className="text-sm text-center text-red-600">{signupError}</p>} */}
 
-        <button
+        <button 
           type="submit"
           // disabled={!agree}
           className="w-full text-white hover:bg-[#5c3bcf] cursor-pointer font-semibold py-2 rounded-full transition"

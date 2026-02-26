@@ -36,14 +36,14 @@ export default function LoginCard() {
       return;
     }
 
-    dispatch(login({ email, password })).then((res) => {
-      if (res.payload?.success) {
-        Cookies.set("token", res.payload?.token, { expires: 1 });
-        localStorage.setItem("user", JSON.stringify(res.payload?.data));
-        dispatch(getUser());
-        router.push("/offers/complete_serveys");
-      }
-    });
+    // dispatch(login({ email, password })).then((res) => {
+    //   if (res.payload?.success) {
+    //     Cookies.set("token", res.payload?.token, { expires: 1 });
+    //     localStorage.setItem("user", JSON.stringify(res.payload?.data));
+    //     dispatch(getUser());
+    //     router.push("/offers/complete_serveys");
+    //   }
+    // });
   };
 
   const handleChange = (e) => {
